@@ -1,0 +1,711 @@
+Antennakövetés: irodalomkutatási segédlet
+Katona Attila Zoltán szakdolgozatához, 2026. december 1.
+A javasolt főforrás Lindner TUM-on készült dolgozata [F1], mert a WARR rakétaprojekt
+igényeiből indul ki, és végigvezeti a követő tervezését. Mellé Fischer TU Wien-i disszertációja
+[F2] ad működő rendszerből származó mérési tapasztalatot; a NASA kézikönyve [F3] a rakétás
+alkalmazási környezetet támasztja alá. A gyártói és nyílt projektforrások összehasonlításra, az
+alkatrész-adatlapok és alkalmazási jegyzetek a konkrét megvalósítás indoklására szolgálnak.
+
+Hogyan használd?
+A következő öt oldal egy összefüggő, szerkeszthető fejezetszöveg-javaslat. A teljes
+irodalomkutatás három témájára készült: földi követő rendszerek, motorvezérlés, beágyazott
+rendszerek. Utána részletes forráselemzés és állítás–hivatkozás térkép következik. A segédlet
+egésze szándékosan hosszabb öt oldalnál; a részletes jegyzeteket nem kell átvenned a
+szakdolgozatba. A LaTeX-sablonba illesztés megváltoztathatja az ötoldalas szöveg tördelését.
+Javasolt fejezetrész     Terjedelem                          Feladat
+Földi követő rendszerek kb. 2 oldal                          Követési elvek; TUM, TU Wien; rövid
+                                                             ipari és nyílt összevetés.
+Motorok és               kb. 1 oldal                         Hajtásválasztás, visszacsatolás, PWM,
+motorvezérlés                                                fékezés és védelem.
+
+Beágyazott rendszerek    kb. 1 oldal                         Feladatmegosztás, időzítés, adatkezelés,
+és szoftverek                                                diagnosztika.
+Összevetés és            kb. 1 oldal                         A saját feladat elhelyezése és az
+következtetések                                              értékelési szempontok.
+Az [F…] jelölések a forrásjegyzékben megadott BibTeX-kulcsokra cserélhetők. Példa: [F1, 30–
+32. o.] → \cite[30--32.~o.]{lindner2016tracker}. Az oldalszám mindenhol a dokumentum
+nyomtatott oldalszáma, nem a PDF-néző sorszáma. Weboldalnál a szakaszcím azonosítja a
+forráshelyet.
+Bizonyítékok: a „tervezett”, „gyártó által megadott” és „méréssel bemutatott” értékek külön
+kategóriák. A saját követelmény, alkatrészválasztás és védelmi küszöb saját mérnöki döntés; egy
+kapcsolódó forrás önmagában nem igazolja annak megfelelőségét.
+
+
+
+
+                                                1
+Szövegtervezet 1/5 – Földi követő rendszerek
+A földi antennakövető feladata, hogy a mozgó cél irányát az antenna iránykarakterisztikájának
+megfelelő pontossággal kövesse. A követési megoldásokat ezért a célhelyzet meghatározásának
+módja, a hajtás dinamikája és a rendelkezésre álló visszacsatolás szerint célszerű
+összehasonlítani. Lindner a rakéták és pilóta nélküli repülőeszközök követését vizsgáló
+munkájában elkülöníti a helyzetadatokra épülő programkövetést, a rádiófrekvenciás iránymérést
+és az optikai követést. A helyzetadat-alapú megoldásnál a cél és a földi állomás ismert
+koordinátáiból számítható a kívánt antennabeállítás; a rádiófrekvenciás módszereknél a vett
+jelből határozható meg az irányhiba. [F1, 1.2.2. szakasz, 8–9. o.]
+Rakétás alkalmazásra a NASA Sounding Rockets User Handbook üzemi példát is ismertet: a
+fedélzetről lesugárzott GPS-adatok földi feldolgozás után követőradarok és antennák külső
+irányítására használhatók. Ez alátámasztja a telemetriai helyzetadatokra épülő követés
+alkalmazhatóságát, ugyanakkor nem jelenti azt, hogy az adatkapcsolat kimaradása vagy
+késleltetése figyelmen kívül hagyható. A saját rendszerben ezért külön kezelendő az aktuális
+célhelyzet, annak időbélyege és az adat érvényessége. [F3, 5.10.3. szakasz, 60. o.; a
+megvalósításra vonatkozó következtetés saját értékelés.]
+A feladathoz közeli egyetemi előzmény Andreas Bernhard Lindner TUM-on készített munkája,
+amely hordozható követőt tervezett a WARR Ex-3 rakéta és UAV-k követésére. A követési
+számítás a WGS84 helyzetadatokat földközéppontú koordinátákká alakítja, majd a cél és az
+állomás különbségvektorát az állomáshoz rögzített lokális rendszerben értelmezi. Ebből
+származik az azimut- és elevációszög. A módszer a koordinátaszámítást elkülöníti a tengelyek
+helyzetszabályozásától; helyes alkalmazásának feltétele a követő kezdeti szintezése és
+iránybeállítása. [F1, 3.1.1. szakasz, 30–32. o.]
+Lindner a hajtás követelményeit egyszerűsített repülési modellekből vezeti le, majd a
+gyorsításhoz szükséges nyomatékot és a zavaró terheléseket külön vizsgálja. A legnagyobb,
+229°/s szögsebesség és 595°/s² szöggyorsulás a kis magasságban elhaladó UAV modellezéséből
+származik, ezért ezek nem általános rakétakövetési követelmények. A BME Suborbitals esetében
+a módszertani megközelítés vehető át: a saját pályaadatok és telepítési geometria alapján kell
+meghatározni a szükséges tengelymozgást. [F1, 2.1.3. szakasz, 16–25. o.]
+A dolgozat részletes rendszertervet, alkatrészválasztást és mechanikai konstrukciót mutat be, de
+a teljes berendezés elkészítése és vezérlőszoftverének megvalósítása későbbi feladat maradt.
+Eredményei ezért tervezési előzményként használhatók, mért követési pontosság igazolására
+nem. [F1, 1.3–1.4. szakasz, 9. o.; 6. fejezet, 77–78. o.]
+
+
+
+
+                                                2
+Szövegtervezet 2/5 – Megvalósítások és eredmények
+A megvalósított rendszerek közül Michael Fischer TU Wien-i földi állomása különösen hasznos
+ellenpont. A műholdkövető rendszer C++ nyelvű Rotator modulja időbélyeggel ellátott
+célkoordinátákból számítja a szükséges mozgást, majd RS-485 kapcsolaton továbbítja a
+parancsokat a hajtásnak. A működési módokat állapotgép szervezi; a kézi vezérlés, a
+pályaszámítás és a parkolás külön célértékforrást alkot. A leállítási és szélvédelmi feltételek
+elsőbbséget kaphatnak a normál követéssel szemben. [F2, 5.9.1. szakasz, 90–93. o.]
+Az állomás 5 Hz frekvenciával olvassa vissza az antenna helyzetét. A szerző 2760
+műholdátvonulás adatait értékelte; az átvonulások 91,3%-ában az átlagos effektív követési hiba
+kisebb volt 1°-nál. Ez az eredmény átvonulásonként átlagolt hibára vonatkozik, nem minden
+időpillanatban teljesülő maximális eltérésre. A rendszer elsősorban az időbélyeges
+parancskezelés, a naplózás és az utólagos hibaértékelés szempontjából releváns; a
+műholdkövetés dinamikája nem helyettesíti a saját rakétapályák elemzését. [F2, 91–92. o., 5.46–
+5.47. ábra; 6.1. szakasz, 95. o.]
+Az ipari megoldások közül a Safran SPARTE 300 rakétákhoz és más gyors célokhoz is kínál
+telemetriai követést. A gyártó legalább 30°/s tengelysebességet, továbbá legfeljebb 0,1° rms
+követési hibát ad meg. Ezek termékspecifikációk, és az rms hibamutató nem azonos a
+legnagyobb pillanatnyi hibával. A termék jó összehasonlítási alap a többféle követési módhoz, de
+nem szolgál részletes, reprodukálható beágyazott megvalósításként. [F4, 1–2. o.]
+Kisebb rendszerekhez a SatNOGS nyílt dokumentációja és az RF HAMDESIGN SPX-06
+forgatója ad további viszonyítási pontot. A SatNOGS Rotator v3 dokumentációja léptetőmotoros
+vagy DC-motoros kialakítást és 7°/s sebességet sorol fel; az SPX-06 adatlapja 6°/s névleges
+forgatási sebességet közöl. E két adat a saját, jelenlegi 18,84°/s elevációs követelmény alatt van.
+Ez az összevetés a sebességkorlátot mutatja, a teljes rendszerek más feladatokra való
+alkalmasságáról nem mond ítéletet. [F5, 2. o.; F6b, Specifications; saját követelményszámítás.]
+Eltérő megközelítés Joan Mitjans rakétakövetési munkája: a rakéta rádiójelét több, rögzített földi
+antenna fáziskülönbsége alapján használja iránybecslésre. A dolgozat laboratóriumi
+részvizsgálatokat és megvalósíthatósági elemzést közöl; nem kész, motorosan forgatott
+antennakövetőt mutat be. A jelen feladatnál ezért alternatív célhelyzet-meghatározási elvként
+érdekes, míg a fő hangsúly a rendelkezésre álló helyzetinformációt feldolgozó elektronika és
+hajtás kialakításán marad. [F7, 3.2–3.4., 4.2. és 6. fejezet.]
+
+
+
+
+                                                 3
+Szövegtervezet 3/5 – Motorok és motorvezérlés
+A hajtás kiválasztásakor a kívánt szögsebesség mellett a terhelés tehetetlenségét, a gravitációs és
+szélterhelést, a mechanikai holtjátékot és a helyzetérzékelés lehetőségét is figyelembe kell venni.
+Lindner a motorválasztást a teljes konstrukcióhoz illeszti: értékelésében léptetőmotorok,
+szervomegoldások és egyenáramú motorok is szerepelnek, végül közvetlen hajtású,
+állandómágneses szinkronmotort választ. Az üreges tengely és az átvezetés lehetősége az ő
+konstrukciójában fontos szempont, de ez más forgástartományú követőnél nem szükségszerű
+követelmény. [F1, 3.2.1. szakasz, 33–39. o.]
+A szervohajtás megnevezése nem kizárólag egyetlen motortípust jelent: a visszacsatolt működés
+a motor, az érzékelő, a teljesítményfokozat és a szabályozó együttműködésével jön létre. Ennek
+megfelelően a hajtások összevetésében külön célszerű kezelni a motor fizikai kialakítását és a
+szabályozás módját. A saját rendszerben alkalmazott kefés DC-motor, áttétel és inkrementális
+jeladó egy későbbi visszacsatolt hajtás alapját alkotja; önmagában az encoder megléte még nem
+bizonyít megvalósított helyzetszabályozást. [F1, 3.2.1–3.2.2. szakasz; saját architektúra
+értékelése.]
+A DC-motor kétirányú vezérlésére integrált H-híd használható. A választott DRV8244-Q1
+adatlapja a PH/EN vezérlés mellett áramérzékelést, diagnosztikát és védelmi funkciókat ismertet.
+Az engedélyező jelek és a konfiguráció határozzák meg a hajtás, a fékezés és a nagyimpedanciás
+állapot működését. Ezt a saját driver interfészében egyértelműen kell leképezni. [F8, 8.3. és 8.4.
+szakasz.]
+A parancs hirtelen változása időbeli meredekségkorlátozással mérsékelhető. A Rate Limiter
+dokumentációja szerint a megengedett változás a beállított meredekség és az eltelt idő szorzatától
+függ. A PWM-kitöltés ilyen korlátozása parancsformálás: a mechanikai gyorsulás a motor és a
+terhelés állapotától is függ. Emiatt a saját kitöltésirányítási rámpa nem nevezhető önmagában
+áram- vagy gyorsulásszabályozónak. [F10, Description; a hajtásra vonatkozó értelmezés saját
+következtetés.]
+A fékezés és a külső mechanikai visszahajtás a táplálás szempontjából is lényeges. A Texas
+Instruments alkalmazási jegyzete bemutatja, hogy a visszahajtott motor feszültségemelkedést
+okozhat, ezért a visszaáramló energia útját külön kell megvizsgálni. A motorvezérlő letiltása, az
+áramkorlátozás és a túlfeszültség kezelése így eltérő feladatok. A konkrét kapcsolási megoldás
+megfelelőségét a saját kapcsolás energiamérlegével és méréseivel kell igazolni. [F9,
+Understanding the Problem; External and Integrated Solution.]
+A szakdolgozatban a kiválasztott motor és meghajtó részletes méretezése a hardvertervezési
+fejezetbe tartozik. Az irodalomkutatás itt a választási szempontokat és az alkalmazott megoldási
+elveket alapozza meg; a saját kapcsolási rajz és konfiguráció már a fejlesztés eredménye.
+
+
+
+
+                                                 4
+Szövegtervezet 4/5 – Beágyazott rendszerek
+A követő vezérlését érdemes több, jól körülhatárolt feladatra bontani: céladatok fogadása,
+célirány számítása, tengelyvezérlés, mérési adatok gyűjtése, felügyelet és naplózás. A TUM
+rendszertervében a számítási egység, a motorvezérlő, a helyzetérzékelők és a diagnosztika
+elkülönülő elemek. A TU Wien megvalósításában az időbélyeges célértékek, a működési módok
+és a naplózás külön szoftverelemekként jelennek meg. E példák a funkciók elválasztását
+támasztják alá, nem írnak elő konkrét operációs rendszert vagy mikrovezérlőt. [F1, 3.1.2. és
+3.2.3. szakasz; F2, 5.9.1. szakasz.]
+A saját STM32-alapú megvalósításban a hardveres időzítők alkalmasak a PWM előállítására és
+az inkrementális jeladók feldolgozására. Az ST timeralkalmazási jegyzete és az STM32F446
+referencia-kézikönyve az üzemmódok konfigurálásának elsődleges forrása. A jeladó
+felbontásánál meg kell különböztetni a jel periódusait, a kiértékelt élek számát és az áttétel
+kimenetére vonatkoztatott számlálási lépést. A számított szöglépés nem azonos a mechanika
+teljes pozicionálási pontosságával. [F11; F12, timerfejezetek, Encoder interface mode; utóbbi
+megkülönböztetés saját mérnöki értékelés.]
+Az analóg mérésekre épülő felügyeletnél az ADC digitális felbontása mellett az analóg forrás
+impedanciája, a mintavételi idő, a referencia és a zaj is számít. Az ST AN2834 alkalmazási
+jegyzete ezeknek a pontosságra gyakorolt hatását tárgyalja. A saját áram- és feszültségmérés
+ezért a skálázási képleteken túl kalibrációt és zajvizsgálatot is igényel, különösen akkor, ha a
+mért érték alapján a szoftver leállítja a hajtást. [F13, az ADC-pontosságot befolyásoló tényezők
+és javításuk.]
+A FreeRTOS feladatszervezése lehetőséget ad a periodikus vezérlés és az eseményvezérelt
+kommunikáció külön kezelésére. Az xTaskDelayUntil az előző ébresztési időhöz viszonyítja a
+következő aktiválást, ezért periodikus feladatnál megfelelőbb kiindulás lehet, mint a feldolgozás
+végén indított állandó késleltetés. Ettől azonban a tényleges végrehajtási idő és az ütemezési
+késleltetés még vizsgálandó. Az üzenetsorok adatátadásra, a mutexek megosztott erőforrások
+védelmére használhatók. [F14a; F14b, 5. és 8. fejezet.]
+A naplózásnak a szabályozási feladattól elkülönített kezelése a saját rendszerben a későbbi
+kiértékelést segíti. A FatFs dokumentációja külön tárgyalja a párhuzamos hozzáférést és az írás
+közbeni megszakítás következményeit. Ennek alapján indokolt a fájlhozzáférés rendezett
+kezelése; az SD-kártya írási idejének ingadozását és az esetleges adatvesztést saját mérésben kell
+feltárni. [F15, Re-entrancy; Critical Section.]
+A kezdőirány meghatározásához az NXP AN4248 a gyorsulásmérő és magnetométer együttes
+használatát, valamint a mágneses eltérések kompenzálását ismerteti. Ez módszertani alap az
+IMU-alapú tájoláshoz, de a motorok közelében elérhető tényleges pontosságot nem igazolja.
+[F16, 1., 4–5. szakasz.]
+
+
+
+
+                                                5
+Szövegtervezet 5/5 – Összevetés és saját irány
+Az áttekintett rendszerek alapján a követő fejlesztése három egymásra épülő feladatra bontható:
+a kívánt irány meghatározására, a mechanikai mozgás megvalósítására és az üzemállapot
+ellenőrzésére. A rakétakövetési alkalmazás közvetlen előzményeit Lindner és a NASA leírásai
+adják, míg a TU Wien rendszere a működés értékeléséhez kínál mért példát. A gyártói adatlapok
+és a nyílt projektek a lehetséges megoldások tartományát szemléltetik. [F1–F6.]
+Előzmény                      Bizonyíték és átvehető tanulság
+
+TUM / WARR [F1]               Tervezési munka. Követelmények levezetése, felépítés és
+                              alkatrészválasztás.
+
+TU Wien [F2]                  Működő állomás és mérési eredmények. Időbélyeges vezérlés, naplózás,
+                              hibamutatók.
+
+NASA [F3]                     Üzemi kézikönyv. Rakétatelemétria és a követést támogató GPS-adatút.
+
+Safran, SPX-06 [F4–F5]        Gyártói specifikáció. Dinamikai és pontossági összevetés, eltérő
+                              méretosztály.
+
+SatNOGS [F6]                  Nyílt projektleírás. Modularitás, hozzáférhető konstrukció és
+                              dokumentáció.
+A saját feladat súlypontja két egyedi nyomtatott áramkör és a működőképességet demonstráló
+beágyazott szoftver elkészítése. Ehhez a követési számítás, a motorvezérlés és a diagnosztika
+elválasztása célszerű. Az irodalomban alkalmazott architektúrák mintát adnak a
+feladatmegosztáshoz, de a konkrét panelkialakítás, védelmi küszöbök és perifériabeállítások a
+jelen fejlesztés követelményeiből származnak. A további fejezeteknek ezért ezek indoklását és
+ellenőrzését kell bemutatniuk.
+A követési képesség értékelésében külön kezelendő az érzékelő névleges felbontása, a tengely
+helyzethibája és a célirányhoz viszonyított tényleges antennahiba. Az encoderadatok alapján
+becsült helyzet nem feltétlenül tartalmazza a holtjátékból vagy a mechanikai alakváltozásból
+eredő eltérést. Fischer módszere követendő abban, hogy a célérték és a visszaolvasott helyzet
+időben összerendelt adataiból számít hibamutatót; ezt a saját kísérletben a szenzor
+elhelyezésének és a mérési referencia korlátainak megadásával érdemes alkalmazni. [F2, 91–92.
+o.; saját mérési javaslat.]
+A demonstráció eredményeit a vizsgált összeállításra kell korlátozni. Egy terheletlen motoron
+végzett próba a meghajtás, a mérési adatút és a szoftveres parancskezelés működését mutathatja
+meg; a teljes antennával elérhető követési pontosságot nem igazolja. A végleges értékelésben
+ezért külön szerepeljenek a megvalósított funkciók, a méréssel ellenőrzött tulajdonságok és a
+későbbi integráció feladatai. Ez a felosztás a hardverdemonstrációt önálló, ellenőrizhető
+eredményként teszi értékelhetővé anélkül, hogy teljes repülési követést állítana.
+
+
+
+
+                                                 6
+Forráselemzés – TUM / WARR
+[F1] Lindner, 2016, TUM, Semesterarbeit. A jelen témához legközelebbi rendszerszintű
+főforrás. Rakéta- és UAV-követéshez készít hordozható követőtervet. A dolgozat tervezési
+logikáját érdemes követni, nem az alkatrészlistáját változtatás nélkül átvenni.
+
+Mit és hogyan dolgozott ki?
+Téma és forráshely                 Tartalom és használat
+1.2.2., 8–9. o.                    Programkövetés, rádiófrekvenciás és optikai elvek. Ide hivatkozható a
+                                   módszerek rövid osztályozása és a célhelyzetadat szerepe.
+2.1.3., 16–25. o.                  Repülési geometria → szögsebesség/szöggyorsulás → tehetetlenségi és
+                                   zavaró nyomaték → hajtáskövetelmény. A saját követelményfejezet
+                                   módszertani előzménye.
+3.1.1., 30–32. o.                  WGS84 → ECEF → lokális NED → célirány; kezdeti beállítás. Egyszerű
+                                   kör- és parabolapályák Simulink-vizsgálata. Ez algoritmusszintű
+                                   ellenőrzés, nem terepi követési mérés.
+
+3.1.2., 32. o.                     Számítási egység, motormeghajtó, jeladók, tápellátás és külső
+                                   diagnosztika kapcsolata. Saját blokkvázlat funkcionális alapja lehet.
+3.2.1–3.2.3., 33–44. o.            Motor, driver, érzékelő és számítási egység kiválasztása. A következő
+                                   oldalon szereplő összevetéshez használható.
+
+4.1., 57–59. o.; 4.5., 68–69. o.   Kiegészítő elektronika és konstrukciós részletek, CAD-összeállítás. A
+                                   CAD-kép nem elkészült prototípus fényképe.
+
+5., 73–76. o.; 6., 77–78. o.       Követelményenkénti ellenőrzés, elkészült terv és további teendők. Jó
+                                   példa a készültség őszinte dokumentálására.
+Eredmény: kiválasztott komponensekkel, konstrukcióval és költségbecsléssel alátámasztott
+rendszerterv. A teljes gyártás, integráció és szoftver későbbi feladat. Ne szerepeljen mellette
+„elért követési pontosság”, „repülésen igazolt működés” vagy „megépített WARR-követő”, mert
+ezekre ez a munka nem ad bizonyítékot.
+Beépíthető állítás: „Lindner a követő tervezését a célmozgásból származtatott dinamikai
+követelményekre és az ezekhez illesztett hajtás- és érzékelőválasztásra építette.” [F1, 2–3.
+fejezet.]
+
+
+
+
+                                                      7
+TUM – komponensek és átvehető módszerek
+Elem                    A dolgozat megoldása                      Relevancia a saját rendszerhez
+
+Hajtás, 33–39. o.       Elitepower PM100 állandómágneses          A hajtást konstrukciós követelmények
+                        szinkronmotor; közvetlen hajtás, üreges   alapján választja. Nálad DC-motor +
+                        tengely; SimpleBGC 32-bit Extended        áttétel + H-híd; a két megoldás indokait
+                        vezérlő tervezett használata.             kell összevetni.
+Helyzet, 40–41. o.      AMT203 kapacitív abszolút jeladó, 12      Induláskori helyzetismeret és mérési
+                        bit, SPI.                                 hely kérdése. Nálad inkrementális
+                                                                  jeladó esetén referenciafelvétel vagy
+                                                                  kezdőhelyzet-megadás szükséges.
+GNSS, 41. o.            u-blox M8Q-alapú                          Az állomás és a cél koordinátája külön
+                        helyzetmeghatározás.                      adat. A GNSS pontossága nem egyenlő
+                                                                  a tengely szögpontosságával.
+Számítás, 42–44. o.     NXP FRDM-K64F, Cortex-M4 és FPU; Funkciók és interfészek
+                        külön kezelő/diagnosztikai egység. megválasztásához hivatkozható; nem
+                                                           igazolja önmagában az STM32F446
+                                                           teljesítménytartalékát.
+A 12 bites jeladó névleges szöglépése saját számítással 360°/4096 ≈ 0,0879°. Ez kvantálási
+lépés, nem a rendszer mért követési hibája. A dolgozat végén a kiválasztott SimpleBGC
+Extended még nem állt rendelkezésre; a választás nem ténylegesen integrált, bevizsgált hajtást
+jelent. [F1, 39–41. o.]
+
+Mely számokat szabad átvenni?
+A rakétamodell egyik esete 50 m vízszintes távolságnál 115°/s² igényt ad. A végül választott
+229°/s és 595°/s² viszont a 10 m magasságban, 40 m/s sebességgel elhaladó UAV modelljéből
+származik. A 2 kg hasznos tömeghez 0,0183 kg·m² tehetetlenségi nyomatékot használ. Ezek
+feltételekhez kötött számítási adatok. [F1, 19–21. o.]
+A szélterhelést 305 × 305 mm-es síklapként modellezett antennára és 12 m/s szélre vizsgálja. Az
+adott modellben a szélből származó nyomaték meghaladja a gyorsítási nyomaték nagyságrendjét.
+Ez nem igazolja automatikusan a saját Yagi- és rácsantenna-modellt, a 65%-os hatásos felületet
+vagy egy állandó ellenállási tényezőt. [F1, 22–24. o.]
+Nálad: a kiegyensúlyozás, a terhelések szétválasztása, a geometriából történő méretezés és a
+követelményenkénti ellenőrzés vehető át. Az alkatrészválasztás és minden számszerű tartalék a
+saját összeállításra számítandó újra.
+
+
+
+
+                                                  8
+Forráselemzés – TU Wien
+[F2] Fischer, 2012, doktori disszertáció. Műholdas földi állomás, tehát nem közvetlen
+rakétakövetési előzmény. Erőssége a működő megvalósítás és az üzemi mérés. Fő forráshely:
+5.9.1–5.9.2., 90–94. o.; 6.1., 95. o.
+
+Megvalósítás
+A 3,7 m-es antenna forgatója Winter Maschinenbau gyártmányú egység, integrált PWM-
+meghajtással. A közölt sebesség azimutban 7,5°/s, elevációban 2°/s; a helyzetfelbontás 0,1°. A
+C++ Rotator blokk RS-485 interfészen vezérli. Időbélyeggel együtt kapja meg az elérendő
+azimutot és elevációt, és ezekből számítja a mozgáshoz szükséges sebességet. [F2, 90–91. o.]
+A célértékforrások között kézi irányadás, SGP4 pályaszámítás, napkövetés és parkolóhelyzet
+szerepel. A működési módokat állapotgép szervezi; leállítás vagy erős szél parkolóhelyzetet
+kezdeményezhet. A helyzetvisszaolvasás 5 Hz, az SGP4 célértékek előállítása 10 Hz. Ezek a
+konkrét állomás beállításai, nem általános követelmények. [F2, 91–94. o.]
+
+Mérés és eredmény
+A rendszer időbélyeggel naplózza a kívánt és a visszaolvasott helyzetet. Az effektív szöghiba az
+égbolti célirányok közötti szögből adódik, és az egyes átvonulásokra átlagot képeznek. A 2760
+átvonulás 91,3%-ában az átlagos hiba 1° alatti. A szerző kb. 0,4° heti átlagról is beszámol. [F2,
+92. és 95. o.]
+Értelmezési korlát: a 0,4° nem maximális hiba; a statisztika nem az összes időminta 91,3%-áról
+szól. A 5.47. ábra jelmagyarázata és a szöveges leírás statisztikai megnevezése nem teljesen
+egységes, ezért a rövid fejezetben a világosan megfogalmazott 2760/91,3% eredményt célszerű
+használni. A visszaolvasott tengelyhelyzetből számolt hiba nem feltétlenül független optikai
+mérés a tényleges antennasugár irányáról.
+
+Mit hivatkozhatsz rá a saját munkában?
+Az irodalomkutatásban: egy működő moduláris követő és mérési tapasztalatai. A
+szoftverfejezetben: időbélyeges célérték, célforrásválasztás, állapotgép és naplózás mint
+előzmény. A tesztfejezetben: az időben összerendelt cél- és tényleges helyzetből számított
+hibamutatók módszere. Nem hivatkozható arra, hogy a saját 50 ms-os mérőfeladat elég gyors,
+vagy hogy a saját rendszer eléri az 1° pontosságot.
+Beépíthető mondat: „A célérték és a visszaolvasott helyzet időbélyeges naplózása a követési
+hiba utólagos értékelését teszi lehetővé; Fischer ezt üzemi műholdátvonulások adatain mutatta
+be.” [F2, 91–92. o.]
+
+
+
+
+                                                9
+Forráselemzés – NASA és UPC
+NASA: alkalmazási háttér, nem kész elektronikarecept
+[F3] NASA/TP–20230006855, 2023. A letöltési URL-ben szereplő 2015 nem a dokumentum
+kiadási éve: a vizsgált példány borítóján 2023 májusa szerepel. A belső kézikönyv-azonosító
+810-HB-SRP.
+Az 5.10.2–5.10.3. szakasz a követést és a GPS-adatok földi felhasználását tárgyalja (60. o.). A
+telemetria útján érkező GPS-adatok átalakítva radarok és antennák irányítására szolgálhatnak. Az
+5.4–5.6. szakasz (53–54. o.) a fedélzeti telemetriához ad hátteret; a 10.1.6. szakasz (127–129. o.)
+a földi, köztük mobil eszközök környezetéhez használható.
+Hová: bevezetés, rakétakövetési módszerek, céladat-adatút. Mit nem igazol: saját
+motorválasztás, tervezett biztonsági távolság, mechanikai pontosság vagy PCB-védelem. A 60.
+oldalon szereplő szögfelbontások nem garantált követési pontosságok. A kézikönyv több
+rendszer működését írja le, nem egyetlen eszköz reprodukálható fejlesztését.
+
+UPC: rádiófrekvenciás iránybecslés rakétához
+[F7] Joan Mitjans, 2018. A címben szereplő „Monopulse Radar” ellenére a vizsgált megoldás a
+rakéta telemetriai adását használó, rögzített antennás iránybecslés. Nem aktív radarberendezés és
+nem motorosan forgatott két tengely. A 868 MHz-es rendszerben antennák közötti
+fáziskülönbségből becsült irány és több állomás geometriája ad helyzetinformációt. [1–3. fejezet,
+különösen 3.2–3.4., 12–24. o.]
+A 4.2. szakasz (26–28. o.) visszhangmentes térben vizsgál fázisinterferométert eltérő
+antennatávolságokkal. A mérés korlátai között a kézi pozicionálás és a zaj szerepel; az elért
+eredmény elmarad a célként kitűzött pontosságtól. A teljes fázisfeldolgozó és repülési
+demonstráció nem készült el. [6. fejezet, 33–34. o.]
+A 4.3. szakasz 4.3. táblázata (29. o.) mobilhálózati RTT-méréseket közöl: az adott LTE-
+kísérletben 88,33 ms átlag és 209,221 ms maximum szerepel. Ez oda-vissza idő, nem egyirányú
+telemetriai késleltetés és nem minden hálózatra érvényes felső korlát. A saját követőnél a
+tanulság az adatok korának mérése; a számértékeket nem célszerű rendszerkövetelményként
+átvenni.
+Hová: a követési elvek rövid összevetésébe, legfeljebb egy bekezdésben. A saját elektronika
+tárgyalásában a többantennás rádiós megoldás részletezése már elvinné a hangsúlyt a
+feladatkiírástól.
+
+
+
+
+                                                10
+Gyártói és nyílt megoldások értelmezése
+Forrás                   Ellenőrzött tartalom                    Felhasználás és korlát
+
+[F4] SPARTE 300, 2. o. ≥30°/s; ≥40°/s², 3 m antennával 30°/s²;   Ipari viszonyítás. Gyártói adatok; az
+                       ≤0,1° rms követési hiba. RF-, program-    1000 Hz-es SCM pásztázási adatból ne
+                       és GPS-alapú módok.                       állíts 1 kHz-es mechanikai
+                                                                 szabályozókört.
+[F5] SPX-06, v3.10, 2.   6°/s; 28–30 V; csigahajtás 62:1; 0,1°   Sebesség és visszacsatolás összevetése.
+o.                       vagy jobb helyzetfelbontás.             A belső 0,01° felbontás nem a tengely
+                                                                 mért pontossága.
+[F6b] SatNOGS Rotator 2 NEMA17 léptetőmotor vagy 2 DC-           Nyílt és hozzáférhető előzmény. A wiki
+v3                    motor; 7°/s; dokumentált összeállítás és   béta/előkészületi állapotot jelöl; a
+                      kalibrálás.                                részben kitöltött mechanikai adatok
+                                                                 nem mérési bizonyítékok.
+A SPX-06 kimeneti nyomatéka és tartónyomatéka külön adat. Az abszolút kimeneti
+helyzetmérés a hajtás utáni helyzetet mutathatja, de önmagában nem szünteti meg a mechanikai
+holtjátékot. A gyártói megfogalmazást ezért nem szabad általános fizikai állításként átvenni. [F5,
+2. o.]
+A SatNOGS általános dokumentációja a földi állomás nyílt hardver- és szoftverkörnyezetét
+mutatja; a konkrét mechanikai adatokhoz külön a Rotator v3 oldalt kell hivatkozni. Egy változat
+felsorolt paramétere nem jellemzi automatikusan a hálózat valamennyi állomását. [F6a; F6b,
+Specifications, Build Sequence.]
+
+Mit érdemes ténylegesen megtartani az öt oldalban?
+A TUM-ról és a TU Wien-ről érdemes összefüggő szöveget írni. A NASA egy alkalmazási
+példát adjon. A Safran, az SPX-06 és a SatNOGS elfér egy rövid összevetésben; ne legyen
+mindegyikből külön hosszú termékbemutató. A UPC alternatív iránybecslési elvként jelenjen
+meg. Így a fejezet nem katalógus lesz, hanem a saját tervezési irányt alátámasztó áttekintés.
+Saját összehasonlítás: a jelenlegi 18,84°/s elevációs követelményhez képest 6 és 7°/s kevés. Ez
+a megállapítás csak a közölt névleges sebességre vonatkozik. Nem bizonyítja, hogy a saját hajtás
+terhelés alatt teljesíti az előírást: ahhoz a motor–áttétel–tápellátás összeállítás mérése szükséges.
+Ábrák: helytakarékosan egy saját, funkcionális blokkvázlat vagy egy összehasonlító táblázat
+hasznosabb lehet több termékfotónál. Forrás alapján átdolgozott ábránál „saját szerkesztés …
+alapján” jelölés és hivatkozás kell; a szerzői rajzot ne tüntesd fel saját fejlesztési eredményként.
+
+
+
+
+                                                   11
+Állítás–hivatkozás térkép
+Az alábbi helyek a jelenlegi szakdolgozat témáihoz illeszkednek. A hivatkozás közvetlenül az
+alátámasztott állítás után kerüljön, ne egy több eltérő témát összefogó oldal végére.
+Mit állítasz?             Mivel támasztható alá?                   Hová kerüljön?
+A célkoordinátából       [F1] 3.1.1., 30–32. o.                    Irodalom; később követési számítás.
+számítható a két tengely
+célállása.
+
+Rakétánál a lesugárzott   [F3] 5.10.3., 60. o.                     Bevezetés és követési elvek.
+GPS-adat segítheti a
+földi követést.
+A telepítési geometria    [F1] 2.1.3., 16–25. o. + saját           Követelmények; ne a TUM számait
+meghatározza a            pályaszámítás.                           másold.
+szükséges dinamikát.
+A szél- és gyorsítási     [F1] 21–25. o.; [F17] 2–3. szakasz.      Mechanikai terhelések és
+nyomaték külön                                                     motorválasztás.
+modellezendő.
+Időbélyeges célérték és   [F2] 91–92. o.                           Architektúra, szoftver, kiértékelés.
+naplózás használható.
+A kiválasztott H-híd      [F8] 8.3., 8.4.; PH/EN: 8-4. táblázat.   Elektronikai hardver; driver működése.
+adott üzemmódja
+hogyan működik.
+A visszahajtás            [F9] Understanding the Problem.          Tápellátás, fékezés, mérési terv.
+megemelheti a
+tápfeszültséget.
+A PWM-parancs             [F10] Description; [F18] opcionális      Szoftver: parancsrámpa, nem
+változása időben          példa.                                   áramhurok.
+korlátozható.
+Timerrel encoder és       [F11–F12] megfelelő timerfejezet.        Perifériák és saját konfiguráció.
+PWM kezelhető.
+Az ADC-pontosság nem [F13] hibaforrások és javító eljárások.       Áram-/feszültségmérés és kalibráció.
+csak bitszám kérdése.
+Periodikus RTOS-          [F14a–b] API; 5. és 8. fejezet.          Feladatok, queue-k, mutexek.
+feladat és
+erőforrásvédelem
+alkalmazható.
+A tájoláshoz dőlés- és    [F16] 1., 4–5. szakasz.                  IMU és kezdeti beállítás.
+mágneses korrekció
+kellhet.
+
+
+
+
+                                                      12
+Későbbi hardverfejezetek forrásai
+Elsődleges, ellenőrzött dokumentumok
+[F8] DRV8244-Q1, Rev. C. PH/EN: 8-4. táblázat, 35. o.; IPROPI és áramkorlátozás: 8.3.3.2–3.,
+38–39. o.; áramérzékelés paraméterei: 7.5.8.; hő- és tápellátási/layout kérdések: 10–11. fejezet. A
+HVSSOP és VQFN áramérzékelési aránya eltér; a saját tokozás adata kell. A PWM-közbeni és
+visszatáplálási állapotokat ne kezeld automatikusan előjeles, folyamatos árammérésként. Az
+adatlap csúcsárama nem a saját NYÁK igazolt folyamatos terhelhetősége.
+[F9] TI SLLA527A. A visszahajtás és túlfeszültség elvi háttere. Más driveren bemutatott
+kapcsolást nem lehet egy az egyben a DRV8244 működésének igazolására használni. Saját
+feladat: a motorenergia útjának végigkövetése a H-hídon, a kondenzátorokon, a védelmen és a
+tápon.
+[F13] ST AN2834. Az ADC forrásimpedanciája, mintavételi ideje, referencia- és zajhibái. A
+saját feszültségosztó és IPROPI-mérőág számítása mellett a tényleges ADC-beállítást és a
+kalibráció eredményét is meg kell adni.
+[F16] NXP/Freescale AN4248, Rev. 4.0. Dőléskompenzált iránytű: 4. szakasz, 7–8. o.; hard-
+iron offset: 5. szakasz, 9. o. A gyorsulásmérős dőlésbecslés gravitációdomináns mérésből indul
+ki. A saját kezdőbeállítást álló szerkezeten, motorok kikapcsolt és bekapcsolt állapotában is
+érdemes mérni; az 1° követelményt a forrás nem garantálja.
+[F19] ST AN2867. Oszcillátortervezési és NYÁK-elrendezési útmutató, különösen a kristály
+paraméterei, a terhelőkapacitás és a PCB-tervezési rész. A HSE/USB problémához módszertani
+forrás; nem állapítja meg mérés nélkül a konkrét meghibásodás okát.
+
+A saját alkatrészekhez még rögzítendő forráshelyek
+A meglévő bibliográfiában és a helyi adatlapmappában szereplő LTC4365, TPS54628, TPS2117,
+TLV75533, MPU9250 és motor dokumentációját a végleges hardverszövegnél a tényleges
+típussal és revízióval kell párosítani. Ehhez most nem társul teljes, alkatrészenkénti
+kapcsolásellenőrzés.
+Alkatrész / rész               Mit keress és dokumentálj?
+
+LTC4365 + MOSFET-ek            Küszöbök, fordított polaritás, kapuvezérlés; a saját energiaút.
+TPS54628; TPS2117;             Visszacsatoló osztó, stabilitás, kondenzátorok, prioritás és visszaáram
+TLV75533                       feltételei; hődisszipáció.
+
+NFP36GP555EN + encoder         Konkrét feszültség- és áttételváltozat; 17 PPR jelentése; névleges/stall
+                               paraméterek. A termékcsalád oldala önmagában kevés.
+
+IMU, GNSS, flash, SD           Feszültségszintek, interfészidőzítések és konfiguráció; csak a
+                               megvalósított funkciókhoz szükséges részletek.
+
+
+
+
+                                                  13
+Későbbi szoftverfejezetek forrásai
+Téma                    Forrás és konkrét használat                Saját igazolás
+
+PWM és encoder          [F11] AN4013; [F12] RM0390: PWM            Órajelek, prescaler/ARR, számlálási
+                        mode, Encoder interface mode.              mód, túlcsordulás, irányelőjel.
+
+Parancsrámpa            [F10] Rate Limiter; [F18] SimpleFOC        Δu ≤ r·Δt; tényleges időlépés és
+                        PID output ramp.                           telítések. A 20 százalékpont/s saját
+                                                                   beállítás.
+
+Időzítés                [F14a] xTaskDelayUntil.                    Periodusidő és jitter naplózása;
+                                                                   kimaradt határidők. A relatív
+                                                                   késleltetéshez hozzáadódhat a
+                                                                   feldolgozás.
+
+Queue, mutex            [F14b] Kernel Book, 5. és 8. fejezet.      Ki írja/olvassa az adatot, ki birtokolja
+                                                                   az erőforrást, mi történik telt queue
+                                                                   esetén?
+Fájlrendszer            [F15] Re-entrancy, Critical Section.       SD-írási idő, túlcsordulás,
+                                                                   szinkronizálás, áramkimaradás; a
+                                                                   naplózófeladat saját architektúra.
+
+Működési állapotok      [F2] Rotator, Parker és forrásválasztás,   Indulás, kézi vezérlés, leállítás, hiba és
+                        91–93. o.                                  újraengedélyezés tényleges átmenetei.
+
+A korábbi SOURCE REGISTER feldolgozása
+A jegyzék hasznos kiindulópont, de fejlesztési előzményeket és később módosult megoldásokat
+is tartalmaz. Az S14-ben szereplő korábbi 1 ms-os ISR-védelmet nem szabad a jelenlegi 50 ms-
+os FreeRTOS-mérőfeladat működésének forrásaként leírni. A végleges szövegben a firmware
+tényleges verziója legyen az irányadó.
+Az S1/S12 driver-adatlapokat egységesítsd [F8]-ra, az S10 visszahajtási hivatkozást [F9]-re, az
+S11 encodert [F11–F12]-re, az S13 ADC-t [F13]-ra. Az S5–S8 parancsrámpa-példákból
+általában elég egy világos elsődleges dokumentáció és szükség esetén egy verziózott
+kódhivatkozás. Az S9 DRV8231A-példa más alkatrészre vonatkozik; a saját driver működését
+annak saját adatlapjával igazold.
+A saját MotorController-kód implementációs bizonyíték, nem független szakirodalmi forrás.
+Megmutatható belőle a tervezési döntés, de az elvhez külső dokumentációt, a helyes működéshez
+mérést kell rendelni. A SimpleFOC aktuális dokumentációja és egy régebbi kódverzió nem
+kezelhető automatikusan azonosként.
+Írható mondat: „A kitöltési tényező időbeli változását a Rate Limiter elvéhez hasonlóan
+korlátoztam [F10]. A meredekséget a demonstrációhoz 20 százalékpont/s értékre állítottam; a
+mért lefutást a … ábra mutatja.” Az utolsó mondatrész csak elkészült ábra esetén maradjon a
+végleges szövegben.
+
+
+
+
+                                                   14
+Saját számítások és mérési állítások
+Ezek nem új, kötelező fejlesztési feladatok: azt jelölik, hogyan választható el a szakirodalmi
+háttér a saját modellektől és a ténylegesen igazolt eredménytől.
+Kérdés                         Javasolt pontosítás
+Koordináták és képletek        Az NED-vektorra a célirány saját levezetéssel: azimut = atan2(E,N),
+                               eleváció = atan2(−D, √(N²+E²)). Rögzítsd a tengelyeket, előjeleket és a
+                               szögtartományt; a zenithelyzetben az azimut nem egyértelmű. A forrás
+                               képleteit ne másold ellenőrzés nélkül.
+
+Numerikus deriválás            Egyenletes mintavételnél a középpontos derivált: (θ[i+1]−θ[i−1])/(2Δt).
+                               Ellenőrizd a jelenlegi képlet nevezőjét, az időbélyegeket és a
+                               szögátfordulást. Ez saját számítási korrekció.
+Encoder                        Ha valóban 17 periódus/fordulat, négyszeres élkiértékelés és 264:1 áttétel
+                               érvényes: 17·4·264 = 17 952 számlálás/kimeneti fordulat; 360°/17 952 ≈
+                               0,0201°. A 64 helyett 68 érték csak e definíciók mellett helyes.
+Nyílásszög és hiba             A 14°/10° teljes félértékszélességből származó 7°/5° a félértékpont iránya
+                               lehet. Ez nem automatikusan megengedett követési hiba; jelöld az
+                               elfogadott nyereségveszteséget és a teljes hibakeretet.
+Szélmodell                     [F17] síklapokon mér erőket és nyomatékokat. A rácsos reflektor 65%-os
+                               hatásos felülete külön feltételezés; érzékenységvizsgálattal vagy megfelelő
+                               mérési/gyártói adattal támaszd alá.
+
+Védelem                        A 16 V, 3 A és 2 A/100 ms saját küszöb. Az időzítés és a teljes reakcióidő
+                               mérése nélkül ne nevezd azonnali lekapcsolásnak a szoftveres
+                               felügyeletet.
+
+Fékező ellenállások            Két párhuzamos 15 Ω ellenállás 7,5 Ω. Ha ez a kapcsolás, 12 V-on 1,6 A
+                               és 19,2 W adódik összesen; soros kapcsolásnál 30 Ω, 0,4 A és 4,8 W. A
+                               tényleges kapcsolás alapján számolj, ne csak a darabszámból.
+Elégséges, célzott mérési csomag: tápfeszültségek; mindkét motorcsatorna irány- és leállítási
+funkciója; encoder és ADC összevetése referenciával; PWM-rámpa; hibajel és lekapcsolási
+késleltetés; naplózás. Ami a rendelkezésre álló hardveren még nem vizsgálható, maradjon „nem
+vizsgált” vagy „további feladat”. A terheletlen próbát és a teljes antennával végzett követést
+külön eredményként kezeld.
+
+
+
+
+                                                 15
+Forrásjegyzék – rendszerek
+A hivatkozások ellenőrzési dátuma: 2026. december 1. A helyi PDF-ek a megadott Források
+mappából származnak; a webes dokumentumoknál a lent megadott kiadás vagy szakasz az
+irányadó. A jegyzék az olvasási segédlet része; a szakdolgozat bibliográfiájába csak a
+ténylegesen idézett tételek kerüljenek.
+[F1] Andreas Bernhard Lindner, 2016. Entwicklung und Konstruktion einer transportablen
+Nachführvorrichtung als Bestandteil einer mobilen Bodenstation für Raketenstarts und
+Drohnenflüge. TUM, Semesterarbeit, LRT-SA2015/13. Teljes helyi PDF ellenőrizve.
+BibTeX: lindner2016tracker
+[F2] Michael Fischer, 2012. Multi-Mission Satellite Ground Station for Education and
+Research. TU Wien, doktori disszertáció. Teljes helyi PDF, releváns fejezetek ellenőrizve.
+BibTeX: fischer2012groundstation
+[F3] Robert H. Burth, Philip G. Cathell, David B. Edwards, Ahmed H. Ghalib, John C.
+Gsell, Heath C. Hales, Herbert C. Haugh, Brian R. Tibbetts, 2023. NASA Sounding Rockets
+User Handbook. NASA/TP–20230006855, május. Helyi példány ellenőrizve.
+BibTeX: nasa2023sounding
+[F4] Safran Data Systems, 2023. SPARTE 300 L/S/C Tracking Antennas: Product Summary.
+2023. október; 2 oldalas gyártói összefoglaló.
+BibTeX: safran2023sparte
+[F5] RF HAMDESIGN. SPX-06/AZ&EL/ABS: Specifications sheet v.3.10. Gyártói adatlap; év
+nélkül, v3.10.
+BibTeX: rfham_spx06
+[F6a] Libre Space Foundation. SatNOGS Documentation. Projektbelépő; a részletes
+paramétereket F6b alapján használd.
+BibTeX: satnogs_docs
+[F6b] Libre Space Foundation. SatNOGS Rotator v3. Specifications és Build Sequence.
+Változó wiki; megtekintés dátuma rögzítendő.
+BibTeX: satnogs_rotator_v3
+[F7] Joan Mitjans, 2018. Low Altitude Rocket Tracker based on Monopulse Radar. UPC,
+alapképzési dolgozat, július. Teljes helyi PDF ellenőrizve.
+BibTeX: mitjans2018tracker
+
+
+
+
+                                               16
+Forrásjegyzék – elektronika és szoftver
+[F8] Texas Instruments, 2022. DRV8244-Q1 Automotive H-Bridge Driver with Integrated
+Current Sense and Diagnostics. SLVSG24C, Rev. C, november.
+BibTeX: ti_drv8244_rev_c
+[F9] Texas Instruments, 2021. Integrated Protection Against Back EMF Overvoltage in Motor
+Drive Systems. SLLA527A, Rev. A, 2021. február; a PDF címlapja ellenőrizve.
+BibTeX: ti_slla527a
+[F10] MathWorks. Rate Limiter. Description, az időbeli meredekségkorlátozás elve.
+BibTeX: mathworks_rate_limiter
+[F11] STMicroelectronics. AN4013: Introduction to timers for STM32 MCUs.
+Timeralkalmazási jegyzet; a projekt MCU-jához az RM0390 az irányadó.
+BibTeX: st_an4013
+[F12] STMicroelectronics. RM0390: STM32F446xx advanced Arm-based 32-bit MCUs.
+Hivatalos angol nyelvű referencia-kézikönyv; a link útvonala zh.
+BibTeX: st_rm0390
+[F13] STMicroelectronics. AN2834: How to optimize the ADC accuracy in the STM32 MCUs.
+Az alkalmazási jegyzet aktuális webpéldánya; a használt helyi revíziót rögzítsd.
+BibTeX: st_an2834
+[F14a] FreeRTOS. xTaskDelayUntil. Hivatalos API-dokumentáció.
+BibTeX: freertos_delayuntil
+[F14b] FreeRTOS. Mastering the FreeRTOS Real Time Kernel: Kernel Book. 5. fejezet: Queue
+Management; 8. fejezet: Resource Management.
+BibTeX: freertos_kernel_book
+
+
+
+
+                                             17
+További források és véglegesítés
+[F15] ChaN. FatFs Module Application Note. Szerzői dokumentáció; a firmware FatFs-
+verziójával egyeztetendő.
+BibTeX: fatfs_appnote
+[F16] Talat Ozyagcilar, 2015. Implementing a Tilt-Compensated eCompass using
+Accelerometer and Magnetometer Sensors. Freescale/NXP, AN4248, Rev. 4.0, november.
+BibTeX: ozyagcilar2015ecompass
+[F17] Xavier Ortiz, David Rival, David Wood, 2015. Forces and Moments on Flat Plates of
+Small Aspect Ratio with Application to PV Wind Loads and Small Wind Turbine Blades.
+Energies, 8(4), 2438–2453. Elsődleges szélcsatorna-kísérleti cikk.
+BibTeX: ortiz2015plates
+[F18] SimpleFOC. PID implementation. Output Rate Limiting. Kiegészítő implementációs
+példa.
+BibTeX: simplefoc_pid
+[F19] STMicroelectronics. AN2867: Oscillator design guide for STM8AF/AL/S and STM32
+MCUs and MPUs. A kristálytervezés és PCB-elrendezés részei; a használt revíziót rögzítsd.
+BibTeX: st_an2867
+
+További rakétás előzmények: még nem főforrások
+TRACY (2024): Jooyong Yang és munkatársai rakétakövetési konferenciamunkája az IAC 2024
+programjában azonosítható (IAC-24-E2.3-GTS.4.7). A teljes tanulmány szövegét itt nem
+ellenőriztem, ezért technikai részletet vagy mérési eredményt nem építettem rá. Hivatalos
+konferenciaprogram.
+Ryerson Rocketry: a Rocket-Antenna-Tracker projekt további nyílt implementációs
+kiindulópont. A README alapján valós idejű GPS-adatokra épülő kéttengelyes prototípus; a
+kód teljes auditja és a követési teljesítmény ellenőrzése nem része ennek a segédletnek. Önállóan
+nem alapozható rá mért pontosságot állító mondat.
+
+A fejezet véglegesítésének sorrendje
+Először az ötoldalas tervezet gondolatmenetét igazítsd a saját szóhasználatodhoz. Ezután az
+[F…] jelöléseket cseréld a mellékelt BibTeX-kulcsokra, és ellenőrizd az idézett oldalt. Végül a
+követelmények, hardver, szoftver és mérés fejezeteiben használd a fenti forrástérképet. Ugyanazt
+a forrást több fejezetben is idézheted, de mindig az adott állításhoz tartozó helyet add meg.
+A bemutatott forrásokkal a fejezet megírható. A hátralévő munka súlypontja a saját megoldás és
+mérési eredmények pontos megfogalmazása, nem további rendszerek korlátlan gyűjtése. A
+hiányzó próba, nem elkészült funkció vagy bizonytalan alkatrészadat maradjon egyértelműen
+megjelölve.
+
+
+
+
+                                               18
+

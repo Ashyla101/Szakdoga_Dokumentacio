@@ -1,0 +1,89 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Arial
+hide circle
+hide empty methods
+enum MODE {
+  PH_EN = 0b00
+  PWM = 0b10
+}
+enum RESULT {
+  OK = 0
+  NOT_INITIALIZED = 1
+  INVALID_ARGUMENT = 2
+  WRONG_MODE = 3
+  SPI_ERROR = 4
+  HARDWARE_ERROR = 5
+  FAULT = 6
+  OUTPUT_NOT_DISABLED = 7
+  VERIFY_ERROR = 8
+  NOT_IMPLEMENTED = 9
+}
+enum SLEW_RATE {
+  V1_2_PerUs = 0b000
+  V4_0_PerUs = 0b001
+  V6_7_PerUs = 0b010
+  V11_4_PerUs = 0b011
+  V17_0_PerUs = 0b100
+  V22_0_PerUs = 0b101
+  V32_0_PerUs = 0b110
+  V41_0_PerUs = 0b111
+}
+enum OCP_SEL {
+  PERCENT_100 = 0b00
+  PERCENT_50 = 0b01
+  PERCENT_75 = 0b10
+}
+enum TOCP_SEL {
+  uS6 = 0b00
+  uS3 = 0b01
+  uS1_5 = 0b10
+  uS0_2 = 0b11
+}
+enum ITRIP {
+  DISABLED = 0b000
+  V1_18 = 0b001
+  V1_41 = 0b010
+  V1_65 = 0b011
+  V1_98 = 0b100
+  V2_31 = 0b101
+  V2_64 = 0b110
+  V2_97 = 0b111
+}
+enum ITRIP_TIME {
+  uS20 = 0b00
+  uS30 = 0b01
+  uS40 = 0b10
+  uS50 = 0b11
+}
+enum S_DIAG {
+  DISABLED = 0b00
+  ENABLED = 0b01
+}
+enum REGISTER {
+  DEVICE_ID = 0x00
+  FAULT_SUMMARY = 0x01
+  STATUS1 = 0x02
+  STATUS2 = 0x03
+  COMMAND = 0x08
+  SPI_IN = 0x09
+  CONFIG1 = 0x0A
+  CONFIG2 = 0x0B
+  CONFIG3 = 0x0C
+  CONFIG4 = 0x0D
+}
+enum DIRECTION {
+  FORWARD = 0U
+  REVERSE = 1U
+}
+RESULT -[hidden]down- REGISTER
+SLEW_RATE -[hidden]down- TOCP_SEL
+TOCP_SEL -[hidden]down- MODE
+ITRIP -[hidden]down- ITRIP_TIME
+ITRIP_TIME -[hidden]down- S_DIAG
+OCP_SEL -[hidden]down- DIRECTION
+RESULT -[hidden]right- SLEW_RATE
+SLEW_RATE -[hidden]right- ITRIP
+ITRIP -[hidden]right- OCP_SEL
+@enduml

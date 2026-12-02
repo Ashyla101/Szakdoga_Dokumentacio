@@ -11,11 +11,95 @@
 
 \input{include/\AIdeclaration}
 
+\clearpage
+\begin{landscape}
+\section{A tesztszoftver részletes diagramjai}
+\label{sec:tesztszoftver-diagramok}
+\subsection{A motorvezérlő IC illesztőprogramja}
+\label{sec:driver-uml-fuggelek}
+\begin{figure}[H]
+    \centering
+    \includesvg[
+        width=\linewidth,
+        height=0.78\textwidth,
+        keepaspectratio,
+        inkscapelatex=false
+    ]{figures/Fuggelek/motor_driver_teljes}
+    \caption{A motorvezérlő illesztőprogram összevont UML-osztálydiagramja.
+    A felsorolástípusok értékei és a konstansok nincsenek kibontva.}
+    \label{fig:motor-driver-teljes}
+\end{figure}
+\end{landscape}
+\clearpage
+
+\begin{landscape}
+\subsubsection*{Az illesztőprogram felsorolástípusai}
+\label{sec:driver-enumok-fuggelek}
+\begin{figure}[H]
+    \centering
+    \includesvg[
+        width=\linewidth,
+        height=0.76\textwidth,
+        keepaspectratio,
+        inkscapelatex=false
+    ]{figures/Fuggelek/motor_driver_enumok}
+    \caption{A driver felsorolástípusai és kódértékeik.
+    A megvalósítás csak a PH/EN módot támogatja.
+    A \texttt{RESULT} értékei szoftveres eredménykódok;
+    az OCP százalékértékei az IC küszöbbeállításaira vonatkoznak.}
+    \label{fig:motor-driver-enumok}
+\end{figure}
+\end{landscape}
+\clearpage
+
 
 
 
 
 %----------------------------------------------------------------------------
+\clearpage
+\subsubsection*{Az illesztőprogram inicializálása}
+\begin{figure}[H]
+    \centering
+    \includesvg[
+        width=\textwidth,
+        height=0.78\textheight,
+        keepaspectratio,
+        inkscapelatex=false
+    ]{figures/Fuggelek/motor_driver_04_inicializalas}
+    \caption{A motorvezérlő illesztőprogram sikeres inicializálásának
+    szekvenciadiagramja. A jobb oldali részábrák a konfiguráció
+    beállítását és a diagnosztikai állapot kiolvasását részletezik;
+    a hibaágak nincsenek feltüntetve.}
+    \label{fig:motor-driver-inicializalas}
+\end{figure}
+\clearpage
+\subsection{A MotorController osztály}
+\label{sec:motor-controller-diagramok}
+\begin{figure}[H]
+    \centering
+    \includesvg[
+        width=\textwidth,
+        height=0.78\textheight,
+        keepaspectratio,
+        inkscapelatex=false
+    ]{figures/Fuggelek/motor_controller.svg}
+    \caption{A motorvezérlő osztálydiagramja}
+    \label{fig:motor-controller-osztalydiagram}
+\end{figure}
+\clearpage
+\begin{figure}[H]
+    \centering
+    \includesvg[
+        width=\textwidth,
+        height=0.78\textheight,
+        keepaspectratio,
+        inkscapelatex=false
+    ]{figures/Fuggelek/motor_controller_update.svg}
+    \caption{A motorvezérlő sebességváltoztatás aktivitásdiagramja}
+    \label{fig:motor-controller-update-aktivitasdiagram}
+\end{figure}
+\clearpage
 \section{A TeXstudio felülete}
 %----------------------------------------------------------------------------
 \begin{figure}[!ht]

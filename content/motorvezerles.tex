@@ -1,0 +1,920 @@
+% ------------------------------------------------------------------
+\chapter{Motorvezérlés megvalósítása és tesztelése}
+\label{chap:motorvezerles}
+% ------------------------------------------------------------------
+\section{A tesztszoftver felépítése}
+\label{sec:motorteszt-szoftver}
+% ------------------------------------------------------------------
+A tesztszoftver feladat a beültett motorcsatorna működtetése,
+mérési adatok gyűjtése és rögzítése, valamint 
+a teszteléshez szükséges felhasználói parancsok kezelése.
+A szoftver lehetővé teszi a motorvezérlő IC konfigurálást,
+a motorok működését és ezek ellenőrzéséhez
+szükséges adatok mentését.
+
+A szoftver az STM32CubeMX eszközön
+generált alapkódra épül, amely
+biztosítja a mikrovezérlő órajeleinek
+és perifériáinak inicializálását.
+Ezt egésziti ki a motovezérléshez 
+szükséges C++ osztályok és
+a FreeRTOS alapú alkalmazási feladatok.
+A tesztszoftver a hardver működtetését
+és ellenörzését szolgálja, teljes
+algoritmust nem valósít meg.
+
+A jelenlegi tesztszoftver egy motorvezérlésre
+lett implementálva, de felépítése lehetővé
+teszi két motor párhuzamos működtetését is.
+
+\subsection{Szoftverarchitektúra és adatáramlás}
+\label{subsec:motorteszt-architektura}
+A szoftver FreeRTOS valós idejú operációs rendszerre épül,
+amely eszközöket biztosít  feladatok ütemezéséhez és szinkronizálásához,
+valamint a feladatok közötti biztonságos adatátadáshoz\cite{free-rtos}.
+
+A tesztszoftverben működését négy fő FreeRTOS feladat valósítja meg:
+\begin{itemize}
+    \item \texttt{CliTask}: a felhasználói parancsok feldogozása és 
+    végrehajtása, valamint visszajelzásek küldése a felhasználó felé
+    \item \texttt{MotorContTask}: a motorvezérlő osztály ciklikus
+    meghívása, a védelmi leállítás jelzések kezelése, 
+    valamint az enkóder jeleinek feldolgozása és a fordulatszám kiszámítása
+    \item \texttt{MotorMeasTask}: tápfeszültség és
+    áramfelvétel mérése és szoftveres határérték figyelés
+    \item \texttt{SDTask}: mérési adatok és 
+    események rögzítése az SD-kártyán
+\end{itemize}
+
+A szoftver felépítésénél célja a feladatkörök elkülönítése
+és a közös erőforrásokhoz való hozzáférés védelme és összehangolása.
+
+A szoftver főbb elemeit és adatkapcsolatait
+a \ref{fig:motorteszt-architektura}.~ábra mutatja be.
+\begin{figure}[H]
+    \centering
+    \includesvg[
+        width=\textwidth,
+        height=0.88\textheight,
+        keepaspectratio,
+        inkscapelatex=false
+    ]{figures/Teszteles/motorteszt_architektura.svg}
+    \caption{A tesztszoftver felépítése és főbb adatkapcsolatai}
+    \label{fig:motorteszt-architektura}
+\end{figure}
+
+A parancskezelő feladat a MotorController
+műveletein keresztül kezdeményezi a motor indítását,
+a leállítását, a fékezését, a konfigurálását
+és a célkitöltés beállítását.
+A MotorContTask ugyanezen objektum rendszeres
+frissítését végzi, amelynek során megtörténik
+a kitöltési tényező rámpázása és az enkóderadatok
+feldolgozása. A közös objektumhoz való hozzáférést
+mutex védi.
+
+A MotorMeasTask a legutóbbi feszültség-
+és áramértéket két, postaládaként használt
+egyelemű üzenetsoron keresztül teszi elérhetővé
+a CliTask számára. Új mérés érkezésekor
+a korábbi értéket az új váltja fel,
+amely a következő frissítésig ismételten
+lekérdezhető. A postaládák kezeléséhez
+tartozó műveleteket külön mutexek védik.
+
+Az SD-kártyás naplózáshoz három külön üzenetsor
+továbbítja a mérési adatokat.
+A villamos méréseket a \texttt{MotorMeasTask},
+az enkóderszámláló időbélyeggel ellátott értékeit
+és a számított fordulatszámokat pedig
+a \texttt{MotorContTask} adja át az
+\texttt{SdTask} számára.
+A parancsok és a naplózott események külön
+eseménypufferbe kerülnek.
+Az SD-kártyához tartozó fájlműveleteket
+az adatrögzítő feladat végzi.
+
+A mérési feladat védelmi hiba vagy sikertelen
+mérés esetén a DRVOFF jel magas szintre állításával
+közvetlenül letiltja a meghajtó kimeneteit,
+és visszavonja a működési engedélyt.
+A leállítást szemaforon keresztül
+jelzi a MotorContTask számára.
+A mérés és a szoftveres védelem részletes
+működését a \ref{subsec:motorteszt-vedelmi}.~alfejezet
+ismerteti.
+
+\subsection{A motor működtetése és konfigurációja}
+\label{subsec:motorteszt-mukodtetes}
+
+A motor működtetését két egymásra épülő
+szoftverosztály valósítja meg. A motorvezérlő IC
+illesztőprogramja a regiszterek kezelését,
+a vezérlőjelek beállítását és a diagnosztikai
+állapot kiolvasását kezeli.
+Az erre épülő MotorController osztály
+az indítást, a leállítást, a villamos fékezést,
+a kitöltési tényező rámpázását és az enkóderadatok
+feldolgozását valósítja meg.
+
+\subsubsection{A motorvezérlő integrált áramkör illesztőprogramja}
+A motorvezérlő integrált áramkör kezeléséhez saját fejlesztésű
+C++ illesztőprogram készült. Feladata az IC konfigurációs regiszterek
+beállítsa és visszaellenőrzése, a motor
+vezérlőjeleinek beállítása valamint a működésközben
+felléphető IC által jelzett hibák kiolvasása.
+A regiszterműveletek megvalósítása a gyártó műszaki
+adatlapján alapul\cite{drv8244}.
+
+A driver egy osztály köré szerveződik.
+Egy osztálypéldány egy motorvezérlő ármakört
+kezel, így a két IC-hez külön példányokon keresztül
+működhető.
+
+A hardverkapcsolatokat a \texttt{HARDWARE} struktúra írja le, 
+amely tartalmazza az SPI és időzítőperifériákra mutató
+hivatkozásokat, GPIO lábak azonosítóit és a PWM
+csatorna adatait.  Ezeket példányosításkor kell átadni
+az osztály konstruktorának. A perifériák
+alapkonfigurációt a CubeMX által generált inicializáló 
+kód végzi, azonban az illesztőprogram ellenőrzi 
+a működéséhez szükséges feltételek ellenőrzi.
+
+A motorvezérlő regiszterértékeinek kívánt beállításait a \texttt{CONFIG} 
+struktúra fogja, össze a kiolvasott hibajelzések a hívó által
+átadott \texttt{FAULT\_STATUS} struktúrába kerülnek.
+Az osztály belső állapotváltozói a kommunikáció, és az incializálás
+állapotát, az újrainicializálás igényét valamint a beállított
+vezérlési értékeket tárolják. 
+
+Az osztály részletes felépítését a függelék
+\ref{fig:motor-driver-teljes}.~ábrája,
+a felhasznált felsorolástípusokat pedig
+a \ref{fig:motor-driver-enumok}.~ábra mutatja be a függelékben.
+
+\textcolor{red}{vmi olyan szöveg h mik vannak benne stb...}
+A driver függvényei három fő funkciót valósítanak meg,
+az IC inicializállása és konfigurlása, a meghajtás
+vezérlése és a hibakezelés.
+
+Az inicializálás során az illesztőprogram
+letiltja a meghajtó kimeneteit, ellenőrzi
+az IC azonosítóját, majd beállítja
+a konfigurációs regisztereket.
+A regiszterírásokat visszaolvasás követi,
+amellyel ellenőrizhető a beállítások érvényesülése.
+Az inicializálás sikeres befejezésének feltétele
+a megfelelő diagnosztikai állapot.
+A folyamat részletes szekvenciadiagramja
+a függelék \ref{fig:motor-driver-inicializalas}.~ábráján
+látható. \vspace{0.2cm} \\
+
+A jelenlegi megvalósítás a PH/EN vezérlési módot
+támogatja. Az illesztőprogram ellenőrzi
+a konfigurációs paraméterek megengedett értékeit,
+a konfigurációs regiszterek módosítása
+csak letiltott kimenetek mellett végezhető el.
+A PWM-kitöltési tényező egész számként,
+0 és 100\% között állítható.
+Az illesztőprogram nem mér fordulatszámot,
+és nem valósít meg zárt hurkú szabályozást.
+
+Az IC forgásirányának beállítását az illesztőprogram
+szintén csak letiltott kimenetek mellett engedélyezi.
+A forgórész megállását nem ellenőrzi. \vspace{0.2cm}\\
+
+A hibakezelés a diagnosztikai regiszterek
+és az SPI kommunikáció állapotán alapul.
+Észlelt hibajelzés vagy sikertelen
+SPI-adatátvitel esetén az illesztőprogram
+a DRVOFF jel magas szintre állításával
+letiltja a meghajtó kimeneteit. A szoftver
+a hibák elvárja a hibák nyugtázását, ami letiltott kimenetek mellett
+történik, majd ismételt kiolvasás ellenőrzi,
+hogy a hibajelzések megszűntek-e.
+A nyugtázás önmagában nem indítja újra a motort, 
+külön indítóparancs szükséges.
+Emellett az IC észlelt resetje vagy nem megfelelő formátumú
+IC válasz esetén a driver érvényteleníti az inicializált állapotot.
+
+Az ellenőrzések az illesztőprogram műveleteinek
+meghívásakor történnek. Az osztály nem végez
+önálló, periodikus hibafelügyeletet,
+és nem kezeli az nFAULT láb megszakítását.
+A diagnosztikai lekérdezések ütemezése
+és a diagnosztikai adatok feldolgozása
+az alkalmazás feladata.
+\textcolor{red}{PELDAKODOK és magyarázata!}
+\textcolor{red}{jobban kiemeleni h a diagnosztikanal
+mi az ove es mi nem; ez meg nem egyertelmu itt teljesen}
+
+\subsubsection{Motorvezérlés megvalósítása}
+A motork működtetése magasabb szintű műveletekben történik,
+ezt \texttt{MotorController} osztály foglalja össze.
+Az osztály a motorvezérlő IC illesztőprogramján keresztül állítja
+ameghajtást, kezeli az indítást a fékezést valamint a kívánt
+PWM kitöltési tényező rámpázását. Emellett feldogozza
+az enkóder jeleket és meghatározza belőle a motor kimenő
+tengeléyenk fordualtszámát.
+
+Az osztály részletes felépítését a függelék
+\ref{fig:motor-controller-osztalydiagram}.~ábrája
+mutatja be. Működésének alapját a kívánt
+vezérlési értékek tárolása, az indítási és
+leállítási műveletek, valamint a motorvezérlési
+feladatból rendszeresen meghívott frissítés adja.
+
+Indításkor az osztály ellenőrzi az inicializált
+állapotot és a működtetési engedélyt.
+Letiltott kimenetek mellett nulla kitöltési
+tényezőt és a tárolt forgásirányt állítja be,
+majd engedélyezi a meghajtást.
+A kitöltési tényező ezt követően a ciklikus
+frissítések során közelíti meg a célértéket.
+
+A forgásirány beállítása először csak
+a kívánt irány eltárolását jelenti.
+Az új irány a következő indításkor kerül
+alkalmazásra futás közben nincs lehetőség irányváltásra.
+Az irányváltáshoz ezért leállítás és újraindítás
+szükséges. A tengely tényleges megállását
+a program nem ellenőrzi.
+
+Az osztályva implementálva van egy külön leállítási és külön fékezési funkció.
+Leállításkor az osztály törli a futtatási igényt,
+nullázza a célkitöltést, és az illesztőprogramon
+keresztül letiltja a meghajtó kimeneteit.
+A motor ilyenkor szabadon kifuthat.
+Ettől eltérően, elektronikai fékezés, ekkor nulla kitöltési tényezőt állít be.
+PH/EN módban ekkor a motor két kapcsa azonos potenciálra kerül,
+ami dinamikus fékezést eredményez \cite{drv8244}. A motor 
+ezután külön engedélyel indíthtató.\vspace{0.1cm}\\
+
+A szoftver rámpázással közelíti a a PWM kitöltési
+tényezőjét a beállított célértékhez.
+Az függvény újrahívásánál megengedett változás
+a beállított rámpázási sebességtől és az előző
+frissítés óta eltelt időtől függ. A 
+rámpázás növekvő és csökkenő célérték
+esetén is érvényesül.
+A tesztszoftverben alkalmazott rámpázási
+sebesség 20 százalékpont másodpercenként.
+Ez például 0-ról 100\%-ra történő változtatásnál
+névlegesen 5~s felfutási időt jelent.
+A fokozatos változtatás célja a meghajtás
+ugrásszerű módosításának mérséklése ez
+önmagában nem biztosít áramkorlátozást
+vagy előírt mechanikai gyorsulást.
+A külön leállítási és fékezési parancs
+nem ezt a rámpát követi. 
+A ciklikus frissítés részletes aktivitásdiagramja
+a függelék
+\ref{fig:motor-controller-update-aktivitasdiagram}.~ábráján
+látható.
+\textcolor{red}{miert lett implementálva a rámpázás}
+
+Az enkóder jeleit a mikrovezérlő kvadratúr enkóder üzemmódban
+konfigurált időzítjője dolgozza fel. A motorvezérlő osztály
+elindítja az enkóderes számlálást, majd a két kiolvasás
+közötti számlálóérték változásból és az eltelt időből
+számítja a motor kimenő tengelyének fordulatszámát.
+A számítás figyelembe veszi a motor áttétét is.
+
+A kimenő tengely átlagos fordulatszáma:
+\begin{equation}
+    n = \frac{60\,\Delta C}{N_{\mathrm{rev}}\,\Delta t},
+    \label{eq:motor-controller-fordulatszam}
+\end{equation}
+ahol $\Delta C$ a korrigált, előjeles számlálóváltozás,
+$N_{\mathrm{rev}}$ az egy kimenőtengely-fordulathoz
+tartozó számlálási lépések száma, $\Delta t$ pedig
+a két kiolvasás között eltelt idő másodpercben.
+Az így meghatározott $n$ fordulatszám
+mértékegysége $\mathrm{min}^{-1}$.
+Az osztály két fordulatszámminta között
+legalább 20~ms-ot vár, mivel a fordulatszámokat
+csakis naplózás és felhasználói lekérdezés céljából számítja ki.
+
+\subsection{Adatgyűjtési és védelmi funkciók}
+\label{subsec:motorteszt-vedelmi}
+A \texttt{MotorMeasTask} feladat a panel tápfeszültségét
+és a motor áramfelvételét méri. A feladat elindítja
+az ADC2 két csatornájának mérési sorozatát, a DMA
+pedig a két eredményt egy közös pufferbe írja.
+A mérés befejezését megszakítás jelzi.
+Ha az átalakítás hibával zárul, vagy nem fejeződik
+be a megadott időn belül, a szoftver a mintát
+érvénytelennek jelöli.
+
+A szoftver a 12 bites ADC 0 és 4095 közötti
+nyers értékeiből számítja ki a panel tápfeszültségét
+és a motor áramfelvételét. Az átszámításhoz
+névleges $3{,}3~\mathrm{V}$ referenciafeszültséget
+használ.
+
+A panel tápfeszültségét a feszültségosztó
+ellenállásértékei alapján számítja ki
+\textcolor{red}{[Hivatkozás a tápfeszültség mérőáramkörére]}:
+\begin{equation}
+    U_{\mathrm{panel}} =
+    C_U \cdot \frac{3{,}3~\mathrm{V}}{4095}
+    \cdot \frac{100\,000~\Omega + 18\,000~\Omega}
+               {18\,000~\Omega},
+\end{equation}
+ahol $C_U$ a feszültségmérés nyers ADC-értéke.
+
+A motor áramfelvételét az IPROPI jelből számítja ki
+\textcolor{red}{[Hivatkozás az IPROPI mérőáramkörére]}:
+\begin{equation}
+    I_{\mathrm{motor}} =
+    C_I \cdot \frac{3{,}3~\mathrm{V}}{4095}
+    \cdot 2
+    \cdot \left(
+        \frac{1}{1000~\Omega} +
+        \frac{1}{94\,000~\Omega}
+    \right)
+    \cdot 4570,
+\end{equation}
+ahol $C_I$ az árammérés nyers ADC-értéke.
+A 2-es szorzó a feszültségosztás visszaszámítására
+szolgál. A zárójelben szereplő összeg az
+áram--feszültség átalakító ellenállás és az osztó
+együttes vezetőképessége, a 4570-es szorzó pedig
+az IPROPI árama és a motoráram közötti
+átváltáshoz tartozik \textcolor{red}{link}.
+
+A mért tápfeszültség és motoráram a naplózás
+mellett a meghajtás felügyeletére is szolgál.
+A szoftver hibát jelez, ha a mért tápfeszültség eléri
+a 16~V-ot, vagy egy áramminta eléri a 3~A-t.
+A 2~A-es áramküszöb akkor vált ki hibajelzést,
+ha a minták legalább 100~ms-on át a küszöbön
+vagy afölött maradnak. A sikertelen mérés szintén
+hibának minősül. Hiba esetén a mérési feladat
+a DRVOFF jel magas szintre állításával letiltja
+a meghajtó kimeneteit, és szemaforon keresztül
+jelzi a leállítási igényt a motorvezérlési feladatnak.
+
+A hibajelzés a nyugtázásig megmarad. A nyugtázás
+feltétele egy új, érvényes minta, amelynél
+a tápfeszültség 16~V, a motoráram pedig 2~A alatt van.
+A nyugtázás után a kimenetek letiltva maradnak,
+a motor működtetéséhez külön indítóparancs szükséges.
+
+A mérési feladat minden ciklus végén 50~ms-ot vár.
+A védelem a hosszú mérésköze miatt
+a két mintavétel közötti rövid áramcsúcsok, vagy a feszültség
+hirtelen beesése észrevétlenek maradhatnak. A mért adatok a későbbiekben 
+felhasználhatók a motorok áramfelvételének vizsgálatára, az 
+akkumulátor töltöttségi állapotának feszültség 
+alapján történő becslésére,
+valamint a tartós túláram és a túlterhelés észlelésére.
+\textcolor{red}{gyorsmeres implementalas; vszeg mar nem ferne bele}
+
+\subsection{Parancskezelés és adatrögzítés}
+\label{subsec:motorteszt-kommunikacio-naplozas}
+A tesztszoftver parancssori felülete a motor
+működtetésére, a beállítások módosítására és
+futásközbeni mérési adatok lekérdezésére szolgál.
+Az élesztés során az USB kommunikáció nem működött \textcolor{red}{LINK},
+emiatt a teszteléshez szükséges parancsok és visszajelzések küldése
+UART periférián keresztül történt amely egy külső UART--USB átalakító
+segítségével csatlakozott a számítógéphez. 
+
+A felhasználói parancsok kezelését és értelmezését a \texttt{CliTask} végzi
+\texttt{embededd-cli} könyvtár segítségével \textcolor{red}{LINK}.
+A karakterek vétele megszakításvezérelt, majd egy körbufferbe kerülve
+periódikusan kiolvasásra kerülnek. Vételi hiba vagy túlcsordulás
+esetén a program elveti a hiányos parancsot és jelzi a felhasználónak. 
+
+A tesztelés során használható parancsokat
+a \ref{tab:motorteszt-parancsok}.~táblázat foglalja össze.
+A parancsnevekben szereplő \texttt{motor2} előtag
+a vizsgált motorcsatornát azonosítja.
+
+\begin{table}[H]
+    \centering
+    \caption{A tesztszoftver parancsai}
+    \label{tab:motorteszt-parancsok}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{|p{0.40\textwidth}|p{0.53\textwidth}|}
+        \hline
+        \rowcolor{blue!15}
+        \textbf{Parancs} & \textbf{Leírás} \\
+        \hline
+        \texttt{motor2-init} &
+        A motorvezérlő inicializálása. \\
+        \hline
+        \texttt{motor2-start} &
+        A motor működtetésének engedélyezése, 
+        \texttt{motor2-init} után érvényes, amennyiben
+        az inicializálás sikeres volt
+        és a hibajelzések, szoftveres védelem nem jeleznek hibát. \\
+        \hline
+        \texttt{motor2-stop} &
+        A meghajtás letiltása és a célkitöltés nullázása.
+        A motor szabadon futás mellett fékeződik. \\
+        \hline
+        \texttt{motor2-brake} &
+        Villamos fékezés kezdeményezése nulla kitöltési
+        tényezővel, engedélyezett kimenetek mellett.\\
+        \hline
+        \texttt{motor2-duty <0..100>} &
+        A célkitöltési tényező beállítása százalékban,
+        indítás előtt vagy futás közben.
+        Önmagában nem indítja el a motort.
+        Futás közben rámpázva
+        éri el a beállított célértéket. \\
+        \hline
+        \texttt{motor2-dir}
+        \newline
+        \texttt{<forward|reverse>} &
+        A forgásirány kiválasztása. A forgásirány 
+        megváltoztatása csak letiltott kimenetek mellett engedélyezett,
+        például a \texttt{motor2-stop} parancs kiadása után.
+        A \texttt{motor2-stop} után érvényesül a parancs.
+        A tengely megállását a program nem ellenőrzi.  \\
+        \hline
+        \texttt{motor2-status} &
+        A vezérlési állapot, az enkóderadatok
+        és a hibajelzések lekérdezése. \\
+        \hline
+        \texttt{motor2-read [regiszter csoport]} &
+        Az IC regisztereinek kiolvasása,
+        opcionálisan regisztercsoport szerint. \\
+        \hline
+        \texttt{motor2-set}
+        \newline
+        \texttt{<beállítás> <érték>} &
+        A kiválasztott IC-beállítás módosítása
+        és ellenőrzése. A kimenetek beállítás után letiltva maradnak. \\
+        \hline
+        \texttt{motor2-monitor}
+        \newline
+        \texttt{<start|stop|once>} &
+        A mérési adatok rendszeres megjelenítésének
+        indítása, leállítása vagy egyszeri lekérdezése. \\
+        \hline
+        \texttt{motor2-protection} &
+        A szoftveres határérték-figyelés állapotának
+        és küszöbértékeinek lekérdezése. \\
+        \hline
+        \texttt{motor2-ack} &
+        A szoftveres védelmi hibajelzések
+        nyugtázása, amennyiben egy új mérés
+        teljesíti a nyugtázási feltételeket. 
+        A motor kimenetei a nyugtázás után
+        tiltva maradnak. \\
+        \hline
+        \texttt{sd-stop} &
+        A pufferelt adatok kiírása és az SD-kártyás
+        naplózás lezárása. \\
+        \hline
+        \texttt{help} &
+        A rendelkezésre álló parancsok listázása és rövid leírása. \\
+        \hline
+    \end{tabular}
+\end{table}
+\textcolor{red}{KELL meg bele egy RPM szamitas}
+
+Az SD kártyára mentést \texttt{SdTask} feladat végzi a FatFs 
+fájlrendszer-kezelő könyvtár segítségével \cite{sd-card-file-code}.
+
+A naplózás programindításkor külön sorszámazott könyvtárat
+hoz létre, amelyben négy CSV fájban kerülnek mentésre
+az adatok:
+\begin{itemize}
+    \item \texttt{MOTION.CSV}:az enkóderszámlaló nyers értékeit
+        \item \texttt{RPM.CSV}: a számított, előjeles
+fordulatszám [fordulat/perc] $\times 1000$
+    \item \texttt{MEAS.CSV}: a nyers és
+átszámított védett tápfeszültséget és áramfelvételét,
+a szoftveres hibajelzésket, illetve a motorvezérlőből kiolvasott 
+diognosztikai regiszterértékeke
+    \item \texttt{EVENTS.CSV}: a parancsokat és a szoftveres
+eseményeket rögzíti
+\end{itemize}
+Mindegyik fájlban az egyes adatokhoz
+sorszám és az indítás óta eltelt időbéyleg is tartozik,
+amik segítégével összehasonlíthatóak az egyes 
+mentett adatok egymással is.
+
+Az SD kártyára történő mentés során az írási műveletek
+megnyitja az érintett fájlokat és hozzafűzi a pufferelt adatokat,
+majd lezárja a fájlt.
+Ezzel elkerülhető a hirtelen tápellátás elvesztése miatti
+adatvesztés a fájlokból.
+A mérés befejezése után a \texttt{sd-stop} \ref{tab:motorteszt-parancsok} 
+paranccsal leállítható a mentés, amely után a fájlrendszer
+is leválasztásra kerül, így az SD kártya biztonságosan eltávolítható.
+
+% ------------------------------------------------------------------
+\section{Mérési összeállítás és vizsgálati módszerek}
+\label{sec:motorteszt-meresi-osszeallitas}
+A mérések célja a megépített motorvezérlő
+hardver és a hozzá készített tesztszoftver
+működésének ellenőrzése volt.
+A mérések csakis egy beültett motorvezérlésre
+terjedtek ki. A meghajtó kiemeneti
+jeleinek ellenőrzése csatlakoztatott motor
+nélkül, majd üresjáró motorral történt.
+A motorral végzett teszteknél a tápfeszültség,
+a motor áramfelvétele és az enkóderjelek vizsgálva
+voltak. 
+Az vizsgálat alapját az ossszcilloszkóppak rögzített
+jelaalakok és az SD kártyára naplózott adatok adták.
+\textcolor{red}{Beleirni h miert nem volt terheleses teszteles?}
+\textcolor{red}{
+A vizsgálatok külső mechanikai terhelés
+nélkül történtek, a tesztek az áramkör
+és a tesztszoftver alapvető működésének
+ellenőrzésére szolgáltak Terheléses mérésekre a nem tartalmazta a  jelenlegi
+szakdolgozat, illetve jelenlegi tápellátás mellett 
+nem volt lehetőség.}
+
+A panelek tápellátását egy SPD3303X-E
+laboratórium tápaegység biztosította \cite{spd3303x-e}. 
+A mérési összeállításban a RIGOL DH914 digitális
+osszilloszkóp lett használva \cite{dho9000}. 
+Az élesztés során a külső órajelforrás nem működött,
+így a tesztek alatt a számítógéppel történt kommunikáció a J12
+csatlakozón kivezett UART intervészen, egy USB-UART átalakítóval
+valósult meg. \\
+
+Az idő szűkössége miatt a motorok felől történő
+visszatáplálás kezelésére szolgáló áramkköri megoldás 
+csak a panel legyártása után került megtervezésre. Emiatt a mérési
+összeállítás meglévő hardverhez utólag csatkaloztatott
+áramköri elemekkel egészültek ki a védelem megvalósításának
+érdekében. 
+
+A laboratóriumi tápegység felé folyó visszatápláló
+áram megakadályozását a pozitív tápvezetékbe sorosan
+kapcsolt STPS1545D típusú Schottky-dióda biztosítja 
+\cite{stps1545d}. A dióda átlagos áramterhelhetősége
+nyitóirényban 15~A, záróriényú csúcsfeszültsége 45~V.
+Így a soros dióda blokkolja a tápegységbe
+történő visszatáplálást, így megakadályozva a tápegység károsodását.
+Azonban a panel tápágába visszajutó energia elnyelését
+nem biztosítja.
+
+A visszafolyó áram elnyelésére a panelre fékezőellenállsáok kerültek.
+Két soroan jötött 15~$\Omega$-os, 15~W teljesítményű ellenállás 
+a már védett tápellátás és a föld közé \cite{arcol-hs25}. Ezek a be nem forrasztott
+második motor tápkondenzátor földje és tápellátása közé lettek elhelyezve.
+Az ellenállások folyamatos terhelést jelentenek, így
+normál működés közben és visszatáplálás esetén is
+villamos energiát nyelnek el és alakítnak hővé.
+
+Az ellenállásokon 12~V feszültség mellett
+az összes disszipált teljesítmény:
+\begin{equation}
+    P_{\mathrm{össz}}
+    = \frac{U^2}{R_{\mathrm{össz}}}
+    = \frac{(12~\mathrm{V})^2}{30~\Omega}
+    = 4{,}8~\mathrm{W}.
+\end{equation}
+Az azonos értékű ellenállásokon a teljesítmény
+egyenlően oszlik meg, így egy ellenállásra
+2{,}4~W jut.
+Az ág által felvett áram ugyanezen a feszültségen:
+\begin{equation}
+    I
+    = \frac{U}{R_{\mathrm{össz}}}
+    = \frac{12~\mathrm{V}}{30~\Omega}
+    = 0{,}4~\mathrm{A}.
+\end{equation}
+Így maximálisan 0{,}4~A áramot képesek disszipálni a motorok visszatápláló áramából. 
+\textcolor{red}{Ez eleg; miert gondolom h igen stb...} 
+
+
+A folyamatos teljesítményveszteség miatt az ellenállások
+a tesztek során melegedtek. Ez a kialakítás ideiglenes
+mérési megoldásként szolgált. A mérés során a 
+Shottky dióda nyitófeszültsége miatt a 12,5~V-os labortápfeszültségek
+adták a motoroknak a szükséges 12~V-os tápfeszültséget.
+
+A mérési összeállítás a \ref{fig:motor-teszt-osszeallitas}.~ábrán látható.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{figures/Teszteles/Motormeres_setup.jpeg}
+    \caption{Motorvezérlés tesztelésének mérési összeállítása.}
+    \label{fig:motor-teszt-osszeallitas}
+\end{figure}
+
+% ------------------------------------------------------------------
+
+% ------------------------------------------------------------------
+\section{Mérési eredmények és értékelésük}
+\label{sec:motorteszt-eredmenyek}
+% ------------------------------------------------------------------
+\subsection{Motorkimenetek vizsgálata motor nélkül és üresjáró motorral}
+\label{subsec:motorteszt-motorkimenetek}
+A motor kimeneti jeleinek vizsgálatánál először
+a motorvezérlő kimenetei lettek megvizsgálva csatlakoztatott
+motor nélkül. Ez lehetővé tette a kapcsolási periódusidő
+és a kimeneti feszültségszintek vizsgálatát a motor
+induktivitásának és forgásából származó indukált
+feszültségének hatása nélkül. A különböző PWM-kitöltési 
+tényezőkhöz tartozó felvételeket a 
+\ref{fig:motorkimenetek-motor-nelkul}.~ábra
+mutatja be:
+
+% Ideiglenes felvételek: a végleges mérések képeire cserélendők.
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/Teszteles/Motor_Terheletlen_40.png}
+        \par\smallskip {\small (a) 40\%}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/Teszteles/Motor_Terheletlen_60.png}
+        \par\smallskip {\small (b) 60\%}
+    \end{minipage}
+    \par\medskip
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/Teszteles/Motor_Terheletlen_80.png}
+        \par\smallskip {\small (c) 80\%}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/Teszteles/Motor_Terheletlen_100.png}
+        \par\smallskip {\small (d) 100\%}
+    \end{minipage}
+    \caption{A motorvezérlő kimeneti jelalakjai csatlakoztatott motor nélkül}
+    \label{fig:motorkimenetek-motor-nelkul}
+\end{figure}
+
+A motorra jutó feszültség a két kimeneti lábközötti feszültségkülönbség:
+\begin{equation}
+    u_{\mathrm{motor}}(t)
+    = u_{\mathrm{OUT1}}(t)-u_{\mathrm{OUT2}}(t).
+\end{equation}
+A kimeneti jel azonos irányú, egymást követő élei
+között meghatározható a periódusidő, amelyből
+a kapcsolási frekvencia számítható:
+\begin{equation}
+    f_{\mathrm{PWM}}=\frac{1}{T_{\mathrm{PWM}}}.
+\end{equation}
+
+A különböző kitöltési tényezőkhöz tartozó átlagos
+kapocsfeszültség a két kimenet feszültségkülönbségének
+egy teljes periódusra vett átlagából adódik:
+\begin{equation}
+    \overline{U}_{\mathrm{motor}}
+    = \frac{1}{T_{\mathrm{PWM}}}
+      \int_0^{T_{\mathrm{PWM}}}
+      \left[u_{\mathrm{OUT1}}(t)-u_{\mathrm{OUT2}}(t)\right]
+      \,\mathrm{d}t.
+\end{equation}
+A jelenlegi vezérlésnél ez ideális kapcsolást feltételezve
+$\overline{U}_{\mathrm{motor}}\approx\pm D\,U_{\mathrm{táp}}$
+alakban közelíthető, ahol $D$ a kitöltési tényező,
+az előjel pedig a vezérlési iránytól függ.
+
+
+\begin{table}[H]
+    \centering
+    \caption{A motor nélküli kimeneti jelalakokból
+    meghatározott idő- és feszültségjellemzők}
+    \label{tab:motorkimenetek-motor-nelkul}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{|c|c|c|c|c|c|}
+        \hline
+        \rowcolor{blue!15}
+        \textbf{Beállított}
+        & \textbf{Periódusidő}
+        & \textbf{Meghajtási idő}
+        & \textbf{Frekvencia}
+        & \textbf{Mért}
+        & \textbf{Átlagfesz.} \\
+        \rowcolor{blue!15}
+        \textbf{kitöltés}
+        & $T_{\mathrm{PWM}}$
+        & $t_{\mathrm{h}}$
+        & $f_{\mathrm{ki}}$
+        & \textbf{kitöltés}
+        & $\overline{U}_{\mathrm{motor}}$ \\
+        \rowcolor{blue!15}
+        {[\%]} & [$\mu$s] & [$\mu$s] & [kHz] & [\%] & [V] \\
+        \hline
+        40  & & & & & \\
+        \hline
+        60  & & & & & \\
+        \hline
+        80  & & & & & \\
+        \hline
+        100 & & & & & \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Ezek az átlagértékek megegyeznek a beállított kitöltési
+tényezőkkel, a kimeneti átlagos feszültség és a beállított
+kitöltési tényezők között lineáris összefüggés van.
+Ez megegyezik a H-hídas vezérlés elméleti működésével 
+\textcolor{red}{REFERENCIA!}
+
+A motor nélküli vizsgálatot követően a kimeneti
+jelalakok ellenőrzése csatlakoztatott, üresjáró motorral
+is megtörtént. A \ref{fig:motorkimenetek-uresjaro-motorral}.~ábra
+felvételei a motor csatlakoztatásának hatását szemléltetik
+a kimeneti feszültségre és a kapcsolási átmenetekre:
+% Ideiglenes felvételek: a végleges mérések képeire cserélendők.
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/Teszteles/Motor_Terhelt_40.png}
+        \par\smallskip {\small (a) 40\%}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/Teszteles/Motor_Terhelt_60.png}
+        \par\smallskip {\small (b) 60\%}
+    \end{minipage}
+    \par\medskip
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/Teszteles/Motor_Terhelt_80.png}
+        \par\smallskip {\small (c) 80\%}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/Teszteles/Motor_Terhelt_100.png}
+        \par\smallskip {\small (d) 100\%}
+    \end{minipage}
+    \caption{A motorvezérlő kimeneti jelalakjai üresjáró motorral}
+    \label{fig:motorkimenetek-uresjaro-motorral}
+\end{figure}
+Az ábrákról üresjáró motor mellett
+is megfigyelhető a kimeneti feszültség PWM szerinti
+kapcsolása.
+Itt is megfigyelhető hogy a kitöltési tényező növelésével
+csökken az időszak, amely alatt a két motor azonos potenciálon van,
+ezáltal növekszik a motorra jutó átlagos feszültség.
+csökkentésére szolgáló kimenet fenntálklása,
+100\%-os kitöltésnél pedig a kapocsfeszültség
+állandóvá válik. A motor forgott a tesztek során. \\
+
+Az irányváltás hatását a
+\ref{fig:motorkimenetek-ellentetes}.~ábra mutatja be
+60\%-os kitöltési tényező mellett, motor nélkül
+és üresjáró motorral. A vizsgálat célja annak ellenőrzése,
+hogy az irányváltással megfordul-e a két kimenet
+közötti átlagos feszültség 
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/Teszteles/Motor_Terheletlen_Ellentetes.png}
+        \par\smallskip {\small (a) Motor nélkül}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/Teszteles/Motor_Terhelt_Ellentetes.png}
+        \par\smallskip {\small (b) Üresjáró motorral}
+    \end{minipage}
+    \caption{A kimeneti jelalakok az ellenkező forgásirányhoz tartozó
+    vezérlésnél}
+    \label{fig:motorkimenetek-ellentetes}
+\end{figure}
+
+A képeken ltátható hogy a kimeneti jelalfeszültséges
+és periódusidők megegyeznek a \ref{fig:motorkimenetek-motor-nelkul} 
+és a \ref{fig:motorkimenetek-uresjaro-motorral} ábrákon láthatóakkal,
+csak az ellentétes lábakon jelennek meg.
+
+\subsection{Az enkóder jeleinek vizsgálata}
+\label{subsec:motorteszt-enkoderjelek}
+A vizsgálat célja az enkóder két kiementi jelének ellenőrzése,
+a szoftveres feldolgozás összevetése
+az osszcilloszkóppos mérésből származó jelekkel,
+valamint üresjáró motorral a kimenő tengely fordulatszámának
+meghatározása.
+
+Az előre irányú forgáshoz tartozó jelalakokat
+a \ref{fig:enkoder-elore}.~ábra,
+az ellenkező forgásirányhoz tartozó felvételeket
+a \ref{fig:enkoder-forditott}.~ábra mutatja be.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/Teszteles/Encoder_50.png}
+        \par\smallskip {\small (a) 50\%}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/Teszteles/Encoder_70.png}
+        \par\smallskip {\small (b) 70\%}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/Teszteles/Encoder_100.png}
+        \par\smallskip {\small (c) 100\%}
+    \end{minipage}
+    \caption{Az enkóder jelei előre irányú forgásnál:
+    az 50\%, 70\% és 100\% jelölésű felvételek}
+    \label{fig:enkoder-elore}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/Teszteles/Encoder_Reverse_50.png}
+        \par\smallskip {\small (a) 50\%}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/Teszteles/Encoder_Reverse_70.png}
+        \par\smallskip {\small (b) 70\%}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.32\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/Teszteles/Encoder_Reverse_100.png}
+        \par\smallskip {\small (c) 100\%}
+    \end{minipage}
+    \caption{Az enkóder jelei fordított forgásiránynál:
+    az 50\%, 70\% és 100\% jelölésű felvételek}
+    \label{fig:enkoder-forditott}
+\end{figure}
+Az ábrákon az enkóder két csatornájának egymáshoz
+képest eltolt négyszögjelei láthatók. A forgásirány
+megváltoztatásakor megfordul a két csatorna azonos
+irányú éleinek sorrendje.
+
+Az enkóder egyik csatornájának két egymást követő
+felfutó éle között mért $T_{\mathrm{enc}}$
+periódusidőből meghatározható a kimenő tengely
+fordulatszámának nagysága. Mivel a motor 17 póluspárú
+és a hajtómű áttétele pedig
+264:1, így:
+\begin{equation}
+    n = \frac{60 f_{\mathrm{enc}}}{17\cdot 264}
+      = \frac{60}{17\cdot 264\cdot T_{\mathrm{enc}}}
+      \quad [\mathrm{min^{-1}}],
+\end{equation}
+ahol $f_{\mathrm{enc}} = 1/T_{\mathrm{enc}}$,
+
+\begin{table}[H]
+    \centering
+    \caption{Az enkóder jelalakjaiból meghatározott
+    kimenő tengelyfordulatszámok}
+    \label{tab:enkoder-fordulatszam}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{|c|c|c|c|c|}
+        \hline
+        \rowcolor{blue!15}
+        Forgásirány &
+        \shortstack{Beállított\\kitöltés} &
+        \shortstack{Periódusidő\\$T_{\mathrm{enc}}$} &
+        \shortstack{Frekvencia\\$f_{\mathrm{enc}}$} &
+        \shortstack{Fordulatszám\\$n$} \\
+        \hline
+        \rowcolor{blue!15}
+        -- & {[\%]} & {[$\mu$s]} & {[Hz]} &
+        {[$\mathrm{min^{-1}}$]} \\
+        \hline
+        Előre & 50  & & & \\ \hline
+        Előre & 70  & & & \\ \hline
+        Előre & 100 & & & \\ \hline
+        Hátra & 50  & & & \\ \hline
+        Hátra & 70  & & & \\ \hline
+        Hátra & 100 & & & \\ \hline
+    \end{tabular}
+\end{table}
+
+\textcolor{red}{UJRAMERNI EZEKET; nagy kulonsbeg +
+nincs kulonbseg a kiolvasott jelek kozott}
+
+Az SD kártyára naplózott adatokból a motor
+kimenő tengelyének fordulatszáma a különböző 10\%-os 
+kitöltséi tényezők mellett a következő ábrát adják:
+\textcolor{red}{MERES}
+ % 1 ábra előre még hiányzik
+
+ % 2 ábra hátra még hiányzik
+
+A szoftverben számított fordulatszámok és az osszcilloszkóppal 
+mért értekek megegyeznek.
+
+\subsection{Az üresjárati áramfelvétel vizsgálata}
+\label{subsec:motorteszt-naplozott-adatok}
+Az SD kártáyra elmentett adatokból a motorok
+üresjárati áramfelvétele került kiértékelésre, különböző
+kitöltési tényezők mellett.
+Mivel a mérések \textcolor{red}{herz} frekvencián történtek,
+így gyors áramváltozások és indítási áramcsúcsok
+vizsgálatok nem tették lehetővé. 
+A mérések célja 
+\textcolor{red}{MENNYIRE EGYEZETT MEG EZ A LABORTAP ALTAL LEADOTTAL...}

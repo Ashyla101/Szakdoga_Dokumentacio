@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1210" height="630" viewBox="0 0 1210 630"><rect width="1210" height="630" fill="white"/>
+<g font-family='Arial' fill='#222'><rect x='315' y='475' width='280' height='117' fill='white' stroke='#444'/><text x='455' y='495' text-anchor='middle' font-size='13'>«enumeration»</text><text x='455' y='517' text-anchor='middle' font-size='16' font-weight='bold'>MODE</text><text x='455' y='536' text-anchor='middle' font-size='12'>Vezérlési mód</text><path d='M315 545 h280' stroke='#444'/>
+<text x='325' y='564' font-size='15'>PH_EN = 0b00</text>
+<text x='325' y='586' font-size='15'>PWM = 0b10</text>
+</g>
+<g font-family='Arial' fill='#222'><rect x='15' y='15' width='280' height='293' fill='white' stroke='#444'/><text x='155' y='35' text-anchor='middle' font-size='13'>«enumeration»</text><text x='155' y='57' text-anchor='middle' font-size='16' font-weight='bold'>RESULT</text><text x='155' y='76' text-anchor='middle' font-size='12'>Műveleti eredménykód</text><path d='M15 85 h280' stroke='#444'/>
+<text x='25' y='104' font-size='15'>OK = 0</text>
+<text x='25' y='126' font-size='15'>NOT_INITIALIZED = 1</text>
+<text x='25' y='148' font-size='15'>INVALID_ARGUMENT = 2</text>
+<text x='25' y='170' font-size='15'>WRONG_MODE = 3</text>
+<text x='25' y='192' font-size='15'>SPI_ERROR = 4</text>
+<text x='25' y='214' font-size='15'>HARDWARE_ERROR = 5</text>
+<text x='25' y='236' font-size='15'>FAULT = 6</text>
+<text x='25' y='258' font-size='15'>OUTPUT_NOT_DISABLED = 7</text>
+<text x='25' y='280' font-size='15'>VERIFY_ERROR = 8</text>
+<text x='25' y='302' font-size='15'>NOT_IMPLEMENTED = 9</text>
+</g>
+<g font-family='Arial' fill='#222'><rect x='315' y='15' width='280' height='249' fill='white' stroke='#444'/><text x='455' y='35' text-anchor='middle' font-size='13'>«enumeration»</text><text x='455' y='57' text-anchor='middle' font-size='16' font-weight='bold'>SLEW_RATE</text><text x='455' y='76' text-anchor='middle' font-size='12'>Feszültségváltozás [V/µs]</text><path d='M315 85 h280' stroke='#444'/>
+<text x='325' y='104' font-size='15'>V1_2_PerUs = 0b000</text>
+<text x='325' y='126' font-size='15'>V4_0_PerUs = 0b001</text>
+<text x='325' y='148' font-size='15'>V6_7_PerUs = 0b010</text>
+<text x='325' y='170' font-size='15'>V11_4_PerUs = 0b011</text>
+<text x='325' y='192' font-size='15'>V17_0_PerUs = 0b100</text>
+<text x='325' y='214' font-size='15'>V22_0_PerUs = 0b101</text>
+<text x='325' y='236' font-size='15'>V32_0_PerUs = 0b110</text>
+<text x='325' y='258' font-size='15'>V41_0_PerUs = 0b111</text>
+</g>
+<g font-family='Arial' fill='#222'><rect x='915' y='15' width='280' height='139' fill='white' stroke='#444'/><text x='1055' y='35' text-anchor='middle' font-size='13'>«enumeration»</text><text x='1055' y='57' text-anchor='middle' font-size='16' font-weight='bold'>OCP_SEL</text><text x='1055' y='76' text-anchor='middle' font-size='12'>OCP-küszöb beállítása [%]</text><path d='M915 85 h280' stroke='#444'/>
+<text x='925' y='104' font-size='15'>PERCENT_100 = 0b00</text>
+<text x='925' y='126' font-size='15'>PERCENT_50 = 0b01</text>
+<text x='925' y='148' font-size='15'>PERCENT_75 = 0b10</text>
+</g>
+<g font-family='Arial' fill='#222'><rect x='315' y='285' width='280' height='161' fill='white' stroke='#444'/><text x='455' y='305' text-anchor='middle' font-size='13'>«enumeration»</text><text x='455' y='327' text-anchor='middle' font-size='16' font-weight='bold'>TOCP_SEL</text><text x='455' y='346' text-anchor='middle' font-size='12'>Túláramszűrés ideje [µs]</text><path d='M315 355 h280' stroke='#444'/>
+<text x='325' y='374' font-size='15'>uS6 = 0b00</text>
+<text x='325' y='396' font-size='15'>uS3 = 0b01</text>
+<text x='325' y='418' font-size='15'>uS1_5 = 0b10</text>
+<text x='325' y='440' font-size='15'>uS0_2 = 0b11</text>
+</g>
+<g font-family='Arial' fill='#222'><rect x='615' y='15' width='280' height='249' fill='white' stroke='#444'/><text x='755' y='35' text-anchor='middle' font-size='13'>«enumeration»</text><text x='755' y='57' text-anchor='middle' font-size='16' font-weight='bold'>ITRIP</text><text x='755' y='76' text-anchor='middle' font-size='12'>IPROPI-küszöb [V]</text><path d='M615 85 h280' stroke='#444'/>
+<text x='625' y='104' font-size='15'>DISABLED = 0b000</text>
+<text x='625' y='126' font-size='15'>V1_18 = 0b001</text>
+<text x='625' y='148' font-size='15'>V1_41 = 0b010</text>
+<text x='625' y='170' font-size='15'>V1_65 = 0b011</text>
+<text x='625' y='192' font-size='15'>V1_98 = 0b100</text>
+<text x='625' y='214' font-size='15'>V2_31 = 0b101</text>
+<text x='625' y='236' font-size='15'>V2_64 = 0b110</text>
+<text x='625' y='258' font-size='15'>V2_97 = 0b111</text>
+</g>
+<g font-family='Arial' fill='#222'><rect x='615' y='285' width='280' height='161' fill='white' stroke='#444'/><text x='755' y='305' text-anchor='middle' font-size='13'>«enumeration»</text><text x='755' y='327' text-anchor='middle' font-size='16' font-weight='bold'>ITRIP_TIME</text><text x='755' y='346' text-anchor='middle' font-size='12'>Áramszabályozási kikapcsolási idő [µs]</text><path d='M615 355 h280' stroke='#444'/>
+<text x='625' y='374' font-size='15'>uS20 = 0b00</text>
+<text x='625' y='396' font-size='15'>uS30 = 0b01</text>
+<text x='625' y='418' font-size='15'>uS40 = 0b10</text>
+<text x='625' y='440' font-size='15'>uS50 = 0b11</text>
+</g>
+<g font-family='Arial' fill='#222'><rect x='615' y='475' width='280' height='117' fill='white' stroke='#444'/><text x='755' y='495' text-anchor='middle' font-size='13'>«enumeration»</text><text x='755' y='517' text-anchor='middle' font-size='16' font-weight='bold'>S_DIAG</text><text x='755' y='536' text-anchor='middle' font-size='12'>Kikapcsolt állapotú diagnosztika</text><path d='M615 545 h280' stroke='#444'/>
+<text x='625' y='564' font-size='15'>DISABLED = 0b00</text>
+<text x='625' y='586' font-size='15'>ENABLED = 0b01</text>
+</g>
+<g font-family='Arial' fill='#222'><rect x='15' y='325' width='280' height='293' fill='white' stroke='#444'/><text x='155' y='345' text-anchor='middle' font-size='13'>«enumeration»</text><text x='155' y='367' text-anchor='middle' font-size='16' font-weight='bold'>REGISTER</text><text x='155' y='386' text-anchor='middle' font-size='12'>Regisztercím</text><path d='M15 395 h280' stroke='#444'/>
+<text x='25' y='414' font-size='15'>DEVICE_ID = 0x00</text>
+<text x='25' y='436' font-size='15'>FAULT_SUMMARY = 0x01</text>
+<text x='25' y='458' font-size='15'>STATUS1 = 0x02</text>
+<text x='25' y='480' font-size='15'>STATUS2 = 0x03</text>
+<text x='25' y='502' font-size='15'>COMMAND = 0x08</text>
+<text x='25' y='524' font-size='15'>SPI_IN = 0x09</text>
+<text x='25' y='546' font-size='15'>CONFIG1 = 0x0A</text>
+<text x='25' y='568' font-size='15'>CONFIG2 = 0x0B</text>
+<text x='25' y='590' font-size='15'>CONFIG3 = 0x0C</text>
+<text x='25' y='612' font-size='15'>CONFIG4 = 0x0D</text>
+</g>
+<g font-family='Arial' fill='#222'><rect x='915' y='235' width='280' height='117' fill='white' stroke='#444'/><text x='1055' y='255' text-anchor='middle' font-size='13'>«enumeration»</text><text x='1055' y='277' text-anchor='middle' font-size='16' font-weight='bold'>DIRECTION</text><text x='1055' y='296' text-anchor='middle' font-size='12'>Forgásirány</text><path d='M915 305 h280' stroke='#444'/>
+<text x='925' y='324' font-size='15'>FORWARD = 0U</text>
+<text x='925' y='346' font-size='15'>REVERSE = 1U</text>
+</g>
+</svg>

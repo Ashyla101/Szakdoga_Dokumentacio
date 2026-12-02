@@ -20,8 +20,12 @@
 \usepackage{amsfonts,amsmath,amssymb} % Mathematical symbols.
 %\usepackage[ruled,boxed,resetcount,linesnumbered]{algorithm2e} % For pseudocodes. % beware: this is not compatible with LuaLaTeX, see http://tex.stackexchange.com/questions/34814/lualatex-and-algorithm2e
 \usepackage{booktabs} % For publication quality tables for LaTeX
+\usepackage{tabularx} % Automatikus oszlopszélességű táblázatok.
 \usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta} % Stealth nyílhegyek a jelleggörbéken.
 \usepackage{svg}
+\usepackage{pdflscape} % Fekvő függelékoldal az UML-ábrához.
 
 %\usepackage{fancyhdr}
 %\usepackage{lastpage}
@@ -37,6 +41,7 @@
 \usepackage[amsmath,thmmarks]{ntheorem} % Theorem-like environments.
 
 \usepackage[hang]{caption}
+\usepackage{subcaption} % Részábrák a subfigure környezettel.
 
 \singlespacing
 
