@@ -3,6 +3,7 @@
 \label{chap:irodalom-kutatas}
 % ------------------------------------------------------------------
 \section{Földi követő rendszerek}
+\label{foldi-koveto-rendszerek}
 % ------------------------------------------------------------------
 Az antennakövető rendszer elektronikai kialakításának
 megalapozásához egyetemi fejlesztésű, nyílt forráskódú,
@@ -19,13 +20,14 @@ motorvezérlési módszerek és áramköri kialakítások
 vizsgálatára is sor került.
 
 \section{Követési módszerek}
-
+\label{kovetesi-modszerek}
 Az automatikus antennakövető rendszerekben az antenna kívánt irányának 
 meghatározására többféle módszer alkalmazható. Ezek három főcsoportra 
 oszthatóak: pozícióadatokon, rádiófrekvenciás jeleken valamint
 képfeldolgozáson alapuló követés. \cite{TUM-WARR}
 
 \subsection{Pozícióadatokon alapuló követés}
+\label{pozicio-adatokon-alapulo-kovetes}
 A pozícióadatokon alapuló követés során a földi állomás és a
 követett objektum földrajzi helyzetének ismeretében határozható meg az
 antenna kívánt azimut és elevációs tengely irányítása és szöge. A követett objektum
@@ -47,6 +49,7 @@ ismerete nem áll rendelkezésre.
 \cite{TU-Wien-Ground-Station,SatNOGS-Setup}
 
 \subsection{Rádiófrekvenciás jelen alapuló követés}
+\label{radiofrekvencias-jelen-alapulo-kovetes}
 A rádiófrekvenciás jeleken alapuló követés során a 
 vett jel tulajdonságai alapján határozzák meg a 
 követett objektum irányát. 
@@ -88,6 +91,7 @@ A képfeldolgozás emellett az alkalmazott algoritmustól és a
 képfelbontástól függően jelentős számítási kapacitást igényelhet.
 
 \subsection{A követési módszer kiválasztása}
+\label{kovetesi-modszerek-kivalasztasa}
 A fejlesztés első szakaszában a GNSS-pozícióadatokon 
 alapuló követés alkalmazása indokolt, 
 elsősorban annak kisebb hardveres és szoftveres komplexitása miatt. 
@@ -113,6 +117,7 @@ szükséges kommunikációs interfésszel.
 \section{Szenzorok és mérőeszközök}
 
 \subsection{Kezdeti helyzet}
+\label{kezdeti-helyzet-szenzor-irodalom}
 A TUM WARR antennakövető rendszerében a földi állomás 
 földrajzi helyzetének automatikus meghatározásához 
 u-blox M8Q Mini GNSS-modult választottak.
@@ -130,6 +135,7 @@ A vizsgált dokumentációk a földi állomás helyzetmeghatározásával
 szemben nem fogalmaznak meg számszerű pontossági követelményt.
 
 \subsection{Kezdeti tájolás}
+\label{kezdeti-tajolas-szenzor-irodalom}
 A TUM Warr antennakövető rendszerének dokumentációjában a kezdeti 
 tájolást elektronikus orientációs szenzorok helyett  manuális 
 beállításal valósítják meg. Az állvány lábait vízmérték segítségével,
@@ -153,6 +159,7 @@ antenna sugárzási  karakterisztikájának mérésével pontosítják. Ehhez a 
 mint imsert pozíciójú rádiófrekvenciás referenciapont. \cite{TU-Wien-Ground-Station}
 
 \subsection{Antenna irányának meghatározása és szögfelbontása}
+\label{antenna-irany-meghatarozasa-szogfelbontasa}
 A NASA Sounding Rockets User Handbook dokumentációja alapján a 
 telemetriai követőantennák jellemző 
 szögfelbontása $0{,}01^{\circ}$, míg a 
