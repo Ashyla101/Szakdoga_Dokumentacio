@@ -3,20 +3,443 @@
 %----------------------------------------------------------------------------
 \chapter*{\fuggelek}\addcontentsline{toc}{chapter}{\fuggelek}
 \setcounter{chapter}{\appendixnumber}
-%\setcounter{equation}{0} % a fofejezet-szamlalo az angol ABC 6. betuje (F) lesz
+
 \numberwithin{equation}{section}
 \numberwithin{figure}{section}
 \numberwithin{lstlisting}{section}
-%\numberwithin{tabular}{section}
 
 \input{include/\AIdeclaration}
 
+
+%----------------------------------------------------------------------------
+% TELJESÍTMÉNYELEKTRONIKAI PANEL
+%----------------------------------------------------------------------------
+
 \clearpage
 \begin{landscape}
+
+\section{A teljesítményelektronikai panel hardverdokumentációja}
+
+\subsection{Második hardververzió}
+\label{sec:pcsu2-hardver-fuggelek}
+
+\begin{figure}[H]
+    \centering
+    \includesvg[
+        width=\linewidth,
+        height=0.70\textwidth,
+        keepaspectratio,
+        inkscapelatex=false,
+        inkscapearea=page
+    ]{figures/Fuggelek/Hardware/PCSU2_Schematic_Full}
+    \caption{A teljesítményelektronikai panel második
+    hardververziójának teljes kapcsolási rajza}
+    \label{fig:pcsu2-teljes-kapcsolasi-rajz}
+\end{figure}
+
+\end{landscape}
+
+
+%----------------------------------------------------------------------------
+% Második hardververzió rézrétegei
+%----------------------------------------------------------------------------
+
+\clearpage
+
+\begin{figure}[H]
+    \centering
+
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includesvg[
+            width=\linewidth,
+            inkscapelatex=false,
+            inkscapearea=page
+        ]{figures/Fuggelek/Hardware/PCSU2_F_Cu}
+        \par\smallskip
+        (a) Felső rézréteg
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includesvg[
+            width=\linewidth,
+            inkscapelatex=false,
+            inkscapearea=page
+        ]{figures/Fuggelek/Hardware/PCSU2_In1_Cu}
+        \par\smallskip
+        (b) Első belső rézréteg
+    \end{minipage}
+
+    \par\medskip
+
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includesvg[
+            width=\linewidth,
+            inkscapelatex=false,
+            inkscapearea=page
+        ]{figures/Fuggelek/Hardware/PCSU2_In2_Cu}
+        \par\smallskip
+        (c) Második belső rézréteg
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includesvg[
+            width=\linewidth,
+            inkscapelatex=false,
+            inkscapearea=page
+        ]{figures/Fuggelek/Hardware/PCSU2_B_Cu}
+        \par\smallskip
+        (d) Alsó rézréteg
+    \end{minipage}
+
+    \par\medskip
+
+    \caption{A teljesítményelektronikai panel második
+    hardververziójának négy rézrétege, azonos felső
+    nézeti tájolással}
+    \label{fig:pcsu2-rezretegek}
+\end{figure}
+
+
+%----------------------------------------------------------------------------
+% Második hardververzió funkcionális elrendezése
+%----------------------------------------------------------------------------
+
+\clearpage
+\begin{landscape}
+
+\begin{figure}[H]
+    \centering
+    \includesvg[
+        width=\linewidth,
+        height=0.85\textwidth,
+        keepaspectratio,
+        inkscapelatex=false,
+        inkscapearea=page
+    ]{figures/Fuggelek/PCSU_Elrendezes}
+    \caption{A teljesítményelektronikai panel második
+    hardververziójának funkcionális elrendezése}
+    \label{fig:pcsu2-elrendezes}
+\end{figure}
+
+\end{landscape}
+
+
+%----------------------------------------------------------------------------
+% Első hardververzió
+%----------------------------------------------------------------------------
+
+\clearpage
+\begin{landscape}
+
+\subsection{Első hardververzió}
+\label{sec:pcsu-hardver-fuggelek}
+
+\begin{figure}[H]
+    \centering
+    \includesvg[
+        width=\linewidth,
+        height=0.76\textwidth,
+        keepaspectratio,
+        inkscapelatex=false,
+        inkscapearea=page
+    ]{figures/Fuggelek/Hardware/PCSU_Schematic_Full}
+    \caption{A teljesítményelektronikai panel első
+    hardververziójának teljes kapcsolási rajza}
+    \label{fig:pcsu-teljes-kapcsolasi-rajz}
+\end{figure}
+
+\end{landscape}
+
+
+%----------------------------------------------------------------------------
+% Első hardververzió rézrétegei
+%----------------------------------------------------------------------------
+
+\clearpage
+
+\begin{figure}[H]
+    \centering
+
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includesvg[
+            width=\linewidth,
+            inkscapelatex=false,
+            inkscapearea=page
+        ]{figures/Fuggelek/Hardware/PCSU_F_Cu}
+        \par\smallskip
+        (a) Felső rézréteg
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includesvg[
+            width=\linewidth,
+            inkscapelatex=false,
+            inkscapearea=page
+        ]{figures/Fuggelek/Hardware/PCSU_In1_Cu}
+        \par\smallskip
+        (b) Első belső rézréteg
+    \end{minipage}
+
+    \par\medskip
+
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includesvg[
+            width=\linewidth,
+            inkscapelatex=false,
+            inkscapearea=page
+        ]{figures/Fuggelek/Hardware/PCSU_In2_Cu}
+        \par\smallskip
+        (c) Második belső rézréteg
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includesvg[
+            width=\linewidth,
+            inkscapelatex=false,
+            inkscapearea=page
+        ]{figures/Fuggelek/Hardware/PCSU_B_Cu}
+        \par\smallskip
+        (d) Alsó rézréteg
+    \end{minipage}
+
+    \par\medskip
+
+    \caption{A teljesítményelektronikai panel első
+    hardververziójának négy rézrétege, azonos felső
+    nézeti tájolással}
+    \label{fig:teljesitmeny-panel-rezretegek}
+\end{figure}
+
+
+%----------------------------------------------------------------------------
+% KÖZPONTI VEZÉRLŐPANEL
+%----------------------------------------------------------------------------
+
+\clearpage
+\begin{landscape}
+
+\section{A központi vezérlőpanel hardverdokumentációja}
+
+\subsection{Második hardververzió}
+\label{sec:cu2-hardver-fuggelek}
+
+\begin{figure}[H]
+    \centering
+    \includesvg[
+        width=\linewidth,
+        height=0.70\textwidth,
+        keepaspectratio,
+        inkscapelatex=false,
+        inkscapearea=page
+    ]{figures/Fuggelek/Hardware/CU2_Schematic_Full}
+    \caption{A központi vezérlőpanel második
+    hardververziójának teljes kapcsolási rajza}
+    \label{fig:cu2-teljes-kapcsolasi-rajz}
+\end{figure}
+
+\end{landscape}
+
+
+%----------------------------------------------------------------------------
+% Második hardververzió rézrétegei
+%----------------------------------------------------------------------------
+
+\clearpage
+
+\begin{figure}[H]
+    \centering
+
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includesvg[
+            width=\linewidth,
+            inkscapelatex=false,
+            inkscapearea=page
+        ]{figures/Fuggelek/Hardware/CU2_F_Cu}
+        \par\smallskip
+        (a) Felső rézréteg
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includesvg[
+            width=\linewidth,
+            inkscapelatex=false,
+            inkscapearea=page
+        ]{figures/Fuggelek/Hardware/CU2_In1_Cu}
+        \par\smallskip
+        (b) Első belső rézréteg
+    \end{minipage}
+
+    \par\medskip
+
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includesvg[
+            width=\linewidth,
+            inkscapelatex=false,
+            inkscapearea=page
+        ]{figures/Fuggelek/Hardware/CU2_In2_Cu}
+        \par\smallskip
+        (c) Második belső rézréteg
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includesvg[
+            width=\linewidth,
+            inkscapelatex=false,
+            inkscapearea=page
+        ]{figures/Fuggelek/Hardware/CU2_B_Cu}
+        \par\smallskip
+        (d) Alsó rézréteg
+    \end{minipage}
+
+    \par\medskip
+
+    \caption{A központi vezérlőpanel második
+    hardververziójának négy rézrétege, azonos felső
+    nézeti tájolással}
+    \label{fig:cu2-rezretegek}
+\end{figure}
+
+
+%----------------------------------------------------------------------------
+% Második hardververzió funkcionális elrendezése
+%----------------------------------------------------------------------------
+
+\clearpage
+\begin{landscape}
+
+\begin{figure}[H]
+    \centering
+    \includesvg[
+        width=\linewidth,
+        height=0.85\textwidth,
+        keepaspectratio,
+        inkscapelatex=false,
+        inkscapearea=page
+    ]{figures/Fuggelek/CU_Elrendezes}
+    \caption{A központi vezérlőpanel második
+    hardververziójának funkcionális elrendezése}
+    \label{fig:cu-elrendezes}
+\end{figure}
+
+\end{landscape}
+
+
+%----------------------------------------------------------------------------
+% Első hardververzió
+%----------------------------------------------------------------------------
+
+\clearpage
+\begin{landscape}
+
+\subsection{Első hardververzió}
+\label{sec:cu-hardver-fuggelek}
+
+\begin{figure}[H]
+    \centering
+    \includesvg[
+        width=\linewidth,
+        height=0.76\textwidth,
+        keepaspectratio,
+        inkscapelatex=false,
+        inkscapearea=page
+    ]{figures/Fuggelek/Hardware/CU_Schematic_Full}
+    \caption{A központi vezérlőpanel első
+    hardververziójának teljes kapcsolási rajza}
+    \label{fig:cu-teljes-kapcsolasi-rajz}
+\end{figure}
+
+\end{landscape}
+
+
+%----------------------------------------------------------------------------
+% Első hardververzió rézrétegei
+%----------------------------------------------------------------------------
+
+\clearpage
+
+\begin{figure}[H]
+    \centering
+
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includesvg[
+            width=\linewidth,
+            inkscapelatex=false,
+            inkscapearea=page
+        ]{figures/Fuggelek/Hardware/CU_F_Cu}
+        \par\smallskip
+        (a) Felső rézréteg
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includesvg[
+            width=\linewidth,
+            inkscapelatex=false,
+            inkscapearea=page
+        ]{figures/Fuggelek/Hardware/CU_In1_Cu}
+        \par\smallskip
+        (b) Első belső rézréteg
+    \end{minipage}
+
+    \par\medskip
+
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includesvg[
+            width=\linewidth,
+            inkscapelatex=false,
+            inkscapearea=page
+        ]{figures/Fuggelek/Hardware/CU_In2_Cu}
+        \par\smallskip
+        (c) Második belső rézréteg
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includesvg[
+            width=\linewidth,
+            inkscapelatex=false,
+            inkscapearea=page
+        ]{figures/Fuggelek/Hardware/CU_B_Cu}
+        \par\smallskip
+        (d) Alsó rézréteg
+    \end{minipage}
+
+    \par\medskip
+
+    \caption{A központi vezérlőpanel első
+    hardververziójának négy rézrétege, azonos felső
+    nézeti tájolással}
+    \label{fig:cu-panel-rezretegek}
+\end{figure}
+
+
+%----------------------------------------------------------------------------
+% TESZTSZOFTVER RÉSZLETES DIAGRAMJAI
+%----------------------------------------------------------------------------
+
+\clearpage
+\begin{landscape}
+
 \section{A tesztszoftver részletes diagramjai}
 \label{sec:tesztszoftver-diagramok}
+
 \subsection{A motorvezérlő IC illesztőprogramja}
 \label{sec:driver-uml-fuggelek}
+
 \begin{figure}[H]
     \centering
     \includesvg[
@@ -25,16 +448,26 @@
         keepaspectratio,
         inkscapelatex=false
     ]{figures/Fuggelek/motor_driver_teljes}
-    \caption{A motorvezérlő illesztőprogram összevont UML-osztálydiagramja.
-    A felsorolástípusok értékei és a konstansok nincsenek kibontva.}
+    \caption{A motorvezérlő illesztőprogram összevont
+    UML-osztálydiagramja.
+    A felsorolástípusok értékei és a konstansok
+    nincsenek kibontva.}
     \label{fig:motor-driver-teljes}
 \end{figure}
-\end{landscape}
-\clearpage
 
+\end{landscape}
+
+
+%----------------------------------------------------------------------------
+% Felsorolástípusok
+%----------------------------------------------------------------------------
+
+\clearpage
 \begin{landscape}
+
 \subsubsection*{Az illesztőprogram felsorolástípusai}
 \label{sec:driver-enumok-fuggelek}
+
 \begin{figure}[H]
     \centering
     \includesvg[
@@ -46,19 +479,22 @@
     \caption{A driver felsorolástípusai és kódértékeik.
     A megvalósítás csak a PH/EN módot támogatja.
     A \texttt{RESULT} értékei szoftveres eredménykódok;
-    az OCP százalékértékei az IC küszöbbeállításaira vonatkoznak.}
+    az OCP százalékértékei az IC küszöbbeállításaira
+    vonatkoznak.}
     \label{fig:motor-driver-enumok}
 \end{figure}
+
 \end{landscape}
-\clearpage
-
-
-
 
 
 %----------------------------------------------------------------------------
+% Inicializálási szekvenciadiagram
+%----------------------------------------------------------------------------
+
 \clearpage
+
 \subsubsection*{Az illesztőprogram inicializálása}
+
 \begin{figure}[H]
     \centering
     \includesvg[
@@ -67,15 +503,24 @@
         keepaspectratio,
         inkscapelatex=false
     ]{figures/Fuggelek/motor_driver_04_inicializalas}
-    \caption{A motorvezérlő illesztőprogram sikeres inicializálásának
-    szekvenciadiagramja. A jobb oldali részábrák a konfiguráció
-    beállítását és a diagnosztikai állapot kiolvasását részletezik;
-    a hibaágak nincsenek feltüntetve.}
+    \caption{A motorvezérlő illesztőprogram sikeres
+    inicializálásának szekvenciadiagramja.
+    A jobb oldali részábrák a konfiguráció
+    beállítását és a diagnosztikai állapot kiolvasását
+    részletezik; a hibaágak nincsenek feltüntetve.}
     \label{fig:motor-driver-inicializalas}
 \end{figure}
+
+
+%----------------------------------------------------------------------------
+% MotorController osztály
+%----------------------------------------------------------------------------
+
 \clearpage
+
 \subsection{A MotorController osztály}
 \label{sec:motor-controller-diagramok}
+
 \begin{figure}[H]
     \centering
     \includesvg[
@@ -87,7 +532,14 @@
     \caption{A motorvezérlő osztálydiagramja}
     \label{fig:motor-controller-osztalydiagram}
 \end{figure}
+
+
+%----------------------------------------------------------------------------
+% MotorController aktivitásdiagram
+%----------------------------------------------------------------------------
+
 \clearpage
+
 \begin{figure}[H]
     \centering
     \includesvg[
@@ -96,64 +548,7 @@
         keepaspectratio,
         inkscapelatex=false
     ]{figures/Fuggelek/motor_controller_update.svg}
-    \caption{A motorvezérlő sebességváltoztatás aktivitásdiagramja}
+    \caption{A motorvezérlő sebességváltoztatásának
+    aktivitásdiagramja}
     \label{fig:motor-controller-update-aktivitasdiagram}
-\end{figure}
-\clearpage
-\section{A TeXstudio felülete}
-%----------------------------------------------------------------------------
-\begin{figure}[!ht]
-\centering
-\includegraphics[width=150mm, keepaspectratio]{figures/TeXstudio.png}
-\caption{A TeXstudio \LaTeX-szerkesztő.} 
-\end{figure}
-
-%----------------------------------------------------------------------------
-\clearpage\section{Válasz az ,,Élet, a világmindenség, meg minden'' kérdésére}
-%----------------------------------------------------------------------------
-A Pitagorasz-tételből levezetve
-\begin{align}
-c^2=a^2+b^2=42.
-\end{align}
-A Faraday-indukciós törvényből levezetve
-\begin{align}
-\rot E=-\frac{dB}{dt}\hspace{1cm}\longrightarrow \hspace{1cm}
-U_i=\oint\limits_\mathbf{L}{\mathbf{E}\mathbf{dl}}=-\frac{d}{dt}\int\limits_A{\mathbf{B}\mathbf{da}}=42.
-\end{align}
-
-\clearpage
-\section{A teljesítményelektronikai NYÁK rézrétegei}
-\begin{figure}[H]
-    \centering
-    \begin{minipage}{0.48\textwidth}
-        \centering
-        \includesvg[width=\linewidth,inkscapelatex=false]{figures/Hardware/Szakdolgozat_PCSU-F_Cu}
-        \par\smallskip
-        (a) Felső rézréteg
-    \end{minipage}
-    \hfill
-    \begin{minipage}{0.48\textwidth}
-        \centering
-        \includesvg[width=\linewidth,inkscapelatex=false]{figures/Hardware/Szakdolgozat_PCSU-In1_Cu}
-        \par\smallskip
-        (b) Első belső rézréteg
-    \end{minipage}
-
-    \par\medskip
-
-    \begin{minipage}{0.48\textwidth}
-        \centering
-        \includesvg[width=\linewidth,inkscapelatex=false]{figures/Hardware/Szakdolgozat_PCSU-In2_Cu}
-        \par\smallskip
-        (c) Második belső rézréteg
-    \end{minipage}
-    \hfill
-    \begin{minipage}{0.48\textwidth}
-        \centering
-        \includesvg[width=\linewidth,inkscapelatex=false]{figures/Hardware/Szakdolgozat_PCSU-B_Cu}
-        \par\smallskip
-        (d) Alsó rézréteg
-    \end{minipage}
-    \caption{A teljesítményelektronikai NYÁK rézrétegei}
-    \label{fig:teljesitmeny-panel-rezretegek}
 \end{figure}

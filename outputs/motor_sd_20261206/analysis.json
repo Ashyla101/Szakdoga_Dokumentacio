@@ -1,0 +1,174 @@
+{
+  "source": "C:\\Users\\KatonaA\\OneDrive\\EGYETEM VII SZEMESZTER\\Szakdolgozat\\Mérések\\SD\\12.06\\RUN0004",
+  "counts_per_rev": 17952,
+  "selection": "Last 5 s, ending 0.2 s before next command; at least 5 s after command. Longest segment for each direction/duty.",
+  "speed": "Magnitude of logged milli_rpm / 1000; duration-weighted mean.",
+  "spread": "Sample standard deviation of five consecutive 1 s means; not confidence interval.",
+  "source_sha256": {
+    "EVENTS.CSV": "382e533c3315a1b26cd0728416fb3daaaac2648391804b0276c4bff8158504cf",
+    "RPM.CSV": "5c179465308324f7e987dcab652be9f93a81a3ea09f865138f3dd353a383da8f",
+    "MOTION.CSV": "4e4df869fa55406dfba2a707092b79a5c35ab040132d766c388d58e3ebd4d72c"
+  },
+  "points": [
+    {
+      "direction": "forward",
+      "duty_pct": 40,
+      "command_start_ms": 69603,
+      "next_command_ms": 100553,
+      "window_start_ms": 95353,
+      "window_end_ms": 100353,
+      "samples": 250,
+      "mean_rpm": 11.118376000000046,
+      "one_second_sd_rpm": 0.00876180803259271,
+      "drift_pct": 0.1813214447865456,
+      "one_second_means_rpm": [
+        11.109639999999999,
+        11.12308,
+        11.109639999999999,
+        11.11972,
+        11.1298
+      ],
+      "counter_rpm": 11.118672551167236
+    },
+    {
+      "direction": "forward",
+      "duty_pct": 60,
+      "command_start_ms": 100553,
+      "next_command_ms": 122942,
+      "window_start_ms": 117742,
+      "window_end_ms": 122742,
+      "samples": 250,
+      "mean_rpm": 16.092431999999995,
+      "one_second_sd_rpm": 0.0014936934089705093,
+      "drift_pct": 0.0,
+      "one_second_means_rpm": [
+        16.0931,
+        16.0931,
+        16.08976,
+        16.0931,
+        16.0931
+      ],
+      "counter_rpm": 16.09244464488972
+    },
+    {
+      "direction": "forward",
+      "duty_pct": 80,
+      "command_start_ms": 122942,
+      "next_command_ms": 150682,
+      "window_start_ms": 145482,
+      "window_end_ms": 150482,
+      "samples": 250,
+      "mean_rpm": 21.910035999999877,
+      "one_second_sd_rpm": 0.006925971412011388,
+      "drift_pct": 0.015244155691946246,
+      "one_second_means_rpm": [
+        21.905359999999998,
+        21.905359999999998,
+        21.9087,
+        21.92206,
+        21.9087
+      ],
+      "counter_rpm": 21.90983184073191
+    },
+    {
+      "direction": "forward",
+      "duty_pct": 100,
+      "command_start_ms": 150682,
+      "next_command_ms": 176158,
+      "window_start_ms": 170958,
+      "window_end_ms": 175958,
+      "samples": 250,
+      "mean_rpm": 22.513239999999936,
+      "one_second_sd_rpm": 0.008515362587700172,
+      "drift_pct": 0.04450714335209341,
+      "one_second_means_rpm": [
+        22.50322,
+        22.50656,
+        22.52326,
+        22.51992,
+        22.51324
+      ],
+      "counter_rpm": 22.513181066512036
+    },
+    {
+      "direction": "reverse",
+      "duty_pct": 40,
+      "command_start_ms": 224567,
+      "next_command_ms": 254077,
+      "window_start_ms": 248877,
+      "window_end_ms": 253877,
+      "samples": 250,
+      "mean_rpm": 11.050508000000058,
+      "one_second_sd_rpm": 0.014562387166944905,
+      "drift_pct": 0.30387743260310235,
+      "one_second_means_rpm": [
+        11.03238,
+        11.03908,
+        11.05252,
+        11.0626,
+        11.06596
+      ],
+      "counter_rpm": 11.050888044155231
+    },
+    {
+      "direction": "reverse",
+      "duty_pct": 60,
+      "command_start_ms": 254077,
+      "next_command_ms": 269276,
+      "window_start_ms": 264076,
+      "window_end_ms": 269076,
+      "samples": 250,
+      "mean_rpm": 15.561164000000025,
+      "one_second_sd_rpm": 0.014054696012365388,
+      "drift_pct": 0.21592215081082494,
+      "one_second_means_rpm": [
+        15.541,
+        15.55782,
+        15.5578,
+        15.5746,
+        15.5746
+      ],
+      "counter_rpm": 15.561577862251143
+    },
+    {
+      "direction": "reverse",
+      "duty_pct": 80,
+      "command_start_ms": 298694,
+      "next_command_ms": 319044,
+      "window_start_ms": 313844,
+      "window_end_ms": 318844,
+      "samples": 250,
+      "mean_rpm": 21.367288000000094,
+      "one_second_sd_rpm": 0.004354827206675492,
+      "drift_pct": -0.01563137071958518,
+      "one_second_means_rpm": [
+        21.36662,
+        21.36328,
+        21.36996,
+        21.3733,
+        21.36328
+      ],
+      "counter_rpm": 21.36755578463587
+    },
+    {
+      "direction": "reverse",
+      "duty_pct": 100,
+      "command_start_ms": 319044,
+      "next_command_ms": 333010,
+      "window_start_ms": 327810,
+      "window_end_ms": 332810,
+      "samples": 250,
+      "mean_rpm": 22.0903959999999,
+      "one_second_sd_rpm": 0.002987386817939628,
+      "drift_pct": 0.015119692738878325,
+      "one_second_means_rpm": [
+        22.08906,
+        22.085720000000002,
+        22.0924,
+        22.0924,
+        22.0924
+      ],
+      "counter_rpm": 22.0896956811202
+    }
+  ]
+}

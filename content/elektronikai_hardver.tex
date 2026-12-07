@@ -580,7 +580,7 @@ Ennek alapját a \ref{subsec:req-aramfelvetel}. alfejezetben
 12~V-on meghatározott 23~A-es rövid idejű méretezési áram adta.
 A kiválasztott STP130N6F7 típusú MOSFETEK  drain--source 
 feszültsége 60~V, adatalap szerintfi folyamatos drain áramuk
-pedig 80~A szobahőmérsékleten \cite{stp130n6f7}. 
+pedig 80~A szobahőmérsékleten \cite{STP130N6F7}. 
 Az alkalmazás áramterhelhetőségének vizsgálata
 a vezetési veszteségekre és az ezekből eredő
 hőmérséklet-emelkedésre is kiterjedt. \\
@@ -848,7 +848,7 @@ egyszerűsített modelljére vonatkozik.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figures/Hardware/Battery_Prot_PCSU_Schematic.png}
+    \includesvg[width=\textwidth,inkscapelatex=false,inkscapearea=page]{figures/Hardware/Battery_Prot_PCSU_Schematic}
     \caption{A bemeneti tápellátás védelmének kapcsolási rajza}
     \label{fig:bemeneti-tapellatas-vedelem-rajz}
 \end{figure}
@@ -890,8 +890,7 @@ közvetlen közelében kapott helyet.
 \end{figure}
 
 
-\subsection{Motorok visszatáplálásából eredő
-túlfeszültség elleni védelem}
+\subsection{Motorok visszatáplálásának kezelése}
 A motorok fékezés közben generátoros üzemben
 működhetnek, és energiát táplálhatnak vissza
 a motorvezérlők közös tápágára \cite{drv8244}.
@@ -1087,8 +1086,16 @@ tovább emelkedhet, ezért a túlfeszültség-védelem
 megfelelőségét a teljes rendszer megvalósítását
 követően mérésekkel kell ellenőrizni.
 
-% Ide kerül a visszáramblokkoló és a fékezőáramkör
-% kapcsolási rajza.
+A visszáramblokkoló és a fékezőáramkör 
+kapcsolási rajza a \ref{fig:visszaaram-fekezo-kapcsolasi-rajz}. ábrán látható:
+\begin{figure}[H]
+    \centering
+    \includesvg[width=0.95\textwidth, inkscapelatex=false]
+    {figures/Hardware/Visszaaram_Schematic_PCSU}
+    \caption{A visszáramblokkoló és a fékezőáramkör
+    kapcsolási rajza}
+    \label{fig:visszaaram-fekezo-kapcsolasi-rajz}
+\end{figure}
 
 \subsubsection{Huzalozási terv}
 
@@ -1104,10 +1111,29 @@ kapumeghajtó Q3 mellett helyezkedik el, így
 rövid a MOSFET kapujának töltési és kisütési
 áramútja \cite{ucc27511a}.
 
-
-
-% Ide kerül a visszáramblokkoló és a fékezőáramkör
-% huzalozasi terve.
+A visszáramblokkoló és a fékezőáramkör huzalozási
+tervét a \ref{fig:visszaaram-fekezo-huzalozasi-terv}. ábra szemlélteti:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]
+        {figures/Hardware/PCSU_Aram_Blokk_PCB.png}
+        \caption{Visszáramblokkoló áramkör}
+        \label{fig:visszaaramblokkolas-huzalozas}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]
+        {figures/Hardware/PCSU_Brake_PCB.png}
+        \caption{Fékezőáramkör}
+        \label{fig:fekezoaramkor-huzalozas}
+    \end{subfigure}
+    \caption{A visszáramblokkoló és a fékezőáramkör
+    huzalozási terve}
+    \label{fig:visszaaram-fekezo-huzalozasi-terv}
+\end{figure}
 
 \subsection{5V-os tápfeszültség előálltása}
 A vezérlőpanel tápellátásához szükséges 5~V-os feszültséga 12~V-os
@@ -1173,7 +1199,7 @@ A \eqref{eq:buck-effektiv-aram} szerinti effektív áramérték a névleges
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figures/Hardware/Buck_Converter_Schematic.png}
+    \includesvg[width=\textwidth,inkscapelatex=false,inkscapearea=page]{figures/Hardware/Buck_Converter_Schematic}
     \caption{TPS54628 buck konverter kapcsolási rajza}
     \label{fig:buck-konverter-kapcsolasi-rajz}
 \end{figure}
@@ -1257,7 +1283,7 @@ szükséges ellenőrizni, a feszültségesések és túlfeszültségek vizsgála
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figures/Hardware/MotorController_Schematic.png}
+    \includesvg[width=\textwidth,inkscapelatex=false,inkscapearea=page]{figures/Hardware/MotorController_Schematic}
     \caption{DRV8244-Q1 motorvezérlők kapcsolási rajza}
     \label{fig:drv8244-q1-kapcsolasi-rajz}
 \end{figure}
@@ -1341,7 +1367,7 @@ ellenállás cseréjét a panel forrasztása nélkül.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figures/Hardware/Connections_PCSU_Schematic.png}
+    \includesvg[width=\textwidth,inkscapelatex=false,inkscapearea=page]{figures/Hardware/Connections_PCSU_Schematic}
     \caption{Teljesítményelektronikai NYÁK csatlakozói}
     \label{fig:pcsu-csatlakozok}
 \end{figure}
@@ -1381,36 +1407,21 @@ A teljesítményelektronikai NYÁK rézrétegeit a függelék
 \ref{fig:teljesitmeny-panel-rezretegek}.~ábrája mutatja.
 
 \subsubsection{NYÁK elrendezése}
-A bemeneti védelem a panel bal oldalán, az 5~V-os
-konverter a jobb oldalán található. A két motorvezérlő
-a panel felső és alsó részére, a hozzájuk tartozó
-motorkimenetek közelébe került. A nagyáramú ágak és
-a kisjelű vezetékek elkülönítésének célja a kapcsolási
-zavarok csatolásának mérséklése.
+Az alkatrészek elrendezésének fő szempontjai a
+nagyáramú áramutak rövid kialakítása, a teljesítményágak
+és a kisjelű vezetékek elkülönítése, valamint a
+megfelelő hőelvezetés biztosítása voltak.
+A fékezőág a két motorvezérlő között kapott helyet,
+így mindkét motorvezérlő felől rövid áramút vezet hozzá.
 
-A huzalozási terv kialakításának egyik fő szempontja
-a földhurkok kialakulásának elkerülése volt.
-Az 5~V-os tápellátáshoz tartozó GND földhálózat
-és a GNDPWR teljesítményföld elkülönítve került
-kialakításra, és a panelen egyetlen ponton csatlakoznak
-egymáshoz. Ez az elrendezés a motorok nagyáramú
-visszavezetéséből eredő zavarok vezérlőpanel felé
-történő csatolását is mérsékli.
+A GND és GNDPWR földhálózatok egyetlen ponton
+csatlakoznak egymáshoz, a földhurkok elkerülése
+és a nagyáramú visszavezetésekből eredő zavarok
+csatolásának mérséklése érdekében.
 
-A fékezőág a két motorvezérlő között, a közös
-motorbusz közelében kapott helyet, így mindkét
-motorvezérlő felől rövid áramút vezet hozzá.
-A külső fékezőellenállás csatlakozója a panel
-bal szélén található.
-
-A \ref{fig:pcsu-elrendezes} ábrán látható a NYÁK elrendezése:
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]{figures/Hardware/SzakdogaSystemDiagramms-PCSU_Elrendezés.drawio.png}
-    \caption{Teljesítményelektronikai NYÁK elrendezése}
-    \label{fig:pcsu-elrendezes}
-\end{figure}
-\textcolor{red}{Javitani ezt}
+A teljesítményelektronikai panel
+elrendezését a függelék
+\ref{fig:pcsu-elrendezes}.~ábrája mutatja be.
 
 % ------------------------------------------------------------------
 \section{Központi vezérlő NYÁK tervezése}
@@ -1536,7 +1547,7 @@ szabályozó közelében lett elhelyezve.
 \cite{tps2117,tlv755p}.
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figures/Hardware/Power_Supply_CU_Schematic.png}
+    \includesvg[width=\textwidth,inkscapelatex=false,inkscapearea=page]{figures/Hardware/Power_Supply_CU_Schematic}
     \caption{Központi vezérlőpanel tápvonalanalai kapcsolási rajza}
     \label{fig:cu-tapvonalak-kapcsolasi-rajz}
 \end{figure}
@@ -1551,7 +1562,7 @@ a \ref{fig:mcu-rajz}.~ábra mutatja be. \\
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figures/Hardware/MCU_Schematic.png}
+    \includesvg[width=\textwidth,inkscapelatex=false,inkscapearea=page]{figures/Hardware/MCU_Schematic}
     \caption{Mikrovezérlő és hozzátartozó alkatrészek kapcsolási rajza}
     \label{fig:mcu-rajz}
 \end{figure}
@@ -1664,7 +1675,7 @@ csatlakozik.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figures/Hardware/USB_CU_Schematic.png}
+    \includesvg[width=\textwidth,inkscapelatex=false,inkscapearea=page]{figures/Hardware/USB_CU_Schematic}
     \caption{A központi vezérlőpanel USB-csatlakozójának kapcsolási rajza}
     \label{fig:cu-usb-kapcsolasi-rajz}
 \end{figure}
@@ -1717,7 +1728,7 @@ rajzát a \ref{fig:cu-adattarolas-kapcsolasi-rajz}.~ábra
 mutatja be:
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figures/Hardware/Storage_CU_Schematic.png}
+    \includesvg[width=\textwidth,inkscapelatex=false,inkscapearea=page]{figures/Hardware/Storage_CU_Schematic}
     \caption{A központi vezérlőpanel adattároló áramköreinek kapcsolási rajza}
     \label{fig:cu-adattarolas-kapcsolasi-rajz}
 \end{figure}
@@ -1785,7 +1796,12 @@ A nyitott drain hibakimenetek inaktív szintjét
 10~k$\Omega$-os felhúzóellenállások állítják be
 \cite{drv8244,ltc4365}. 
 
-%Ide a kep
+\begin{figure}[H]
+    \centering
+    \includesvg[width=\textwidth,inkscapelatex=false,inkscapearea=page]{figures/Hardware/CU_Connectros_Schematic}
+    \caption{A központi vezérlőpanel csatlakozóinak kapcsolási rajza}
+    \label{fig:cu-csatlakozok}
+\end{figure}
 
 \subsubsection{Állapotjelzés}
 
@@ -1866,20 +1882,15 @@ A központi vezérlőpanel rézrétegeit a függelék
 
 \subsubsection{NYÁK elrendezése}
 
-A NYÁK elrendezésének alapját a követőállomás
-elektronikai egységeinek tervezett fizikai
-elhelyezkedése adta. A csatlakozók pozíciója
-a teljesítményelektronikai panel, a rádiómodulok
-és a külső érzékelők tervezett elhelyezkedéséhez
-igazodik, ezzel egyszerűsítve a rendszer
-későbbi kábelezését.
+Az alkatrészek és csatlakozók elrendezésének alapját
+a követőállomás elektronikai egységeinek tervezett
+fizikai elhelyezkedése adta. A kialakítás fő szempontjai
+a rendszer kábelezésének egyszerűsítése, a csatlakozók
+hozzáférhetősége, valamint a kommunikációs és analóg
+mérőjelek megfelelő elvezetése voltak.
 
 A központi vezérlőpanel funkcionális elrendezését
-a \ref{fig:cu-elrendezes}.~ábra mutatja.
-
-\textcolor{red}{KEP}
-
-
+a függelék \ref{fig:cu-elrendezes}.~ábrája mutatja be.
 
 \section{Az első hardververzió módosításai}
 \label{sec:hardver-modositasok}

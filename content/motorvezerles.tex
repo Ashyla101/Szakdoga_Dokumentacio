@@ -692,7 +692,7 @@ az előjel pedig a vezérlési iránytól függ.
         & \textbf{Meghajtási idő}
         & \textbf{Frekvencia}
         & \textbf{Mért}
-        & \textbf{Átlagfesz.} \\
+        & \textbf{Számított átlagfesz.} \\
         \rowcolor{blue!15}
         \textbf{kitöltés}
         & $T_{\mathrm{PWM}}$
@@ -703,22 +703,16 @@ az előjel pedig a vezérlési iránytól függ.
         \rowcolor{blue!15}
         {[\%]} & [$\mu$s] & [$\mu$s] & [kHz] & [\%] & [V] \\
         \hline
-        40  & & & & & \\
+        40  & $\approx 50$ & $\approx 26$ & $\approx 20$ & $\approx 52$ & $\approx 6{,}24$ \\
         \hline
-        60  & & & & & \\
+        60  & $\approx 50$ & $\approx 36$ & $\approx 20$ & $\approx 72$ & $\approx 8{,}64$ \\
         \hline
-        80  & & & & & \\
+        80  & $\approx 50$ & $\approx 46$ & $\approx 20$ & $\approx 92$ & $\approx 11{,}04$ \\
         \hline
-        100 & & & & & \\
+        100 & --- & --- & --- & $\approx 100$ & $\approx 12{,}00$ \\
         \hline
     \end{tabular}
 \end{table}
-
-Ezek az átlagértékek megegyeznek a beállított kitöltési
-tényezőkkel, a kimeneti átlagos feszültség és a beállított
-kitöltési tényezők között lineáris összefüggés van.
-Ez megegyezik a H-hídas vezérlés elméleti működésével 
-\textcolor{red}{REFERENCIA!}
 
 A motor nélküli vizsgálatot követően a kimeneti
 jelalakok ellenőrzése csatlakoztatott, üresjáró motorral
@@ -774,12 +768,12 @@ közötti átlagos feszültség
     \centering
     \begin{minipage}[t]{0.48\textwidth}
         \centering
-        \includegraphics[width=\linewidth]{figures/Teszteles/Motor_Terheletlen_Ellentetes.png}
+        \includegraphics[width=\linewidth]{figures/Teszteles/Motor_Terheletlen_R_60.png}
         \par\smallskip {\small (a) Motor nélkül}
     \end{minipage}\hfill
     \begin{minipage}[t]{0.48\textwidth}
         \centering
-        \includegraphics[width=\linewidth]{figures/Teszteles/Motor_Terhelt_Ellentetes.png}
+        \includegraphics[width=\linewidth]{figures/Teszteles/Motor_Terhelt_R_60.png}
         \par\smallskip {\small (b) Üresjáró motorral}
     \end{minipage}
     \caption{A kimeneti jelalakok az ellenkező forgásirányhoz tartozó
@@ -809,21 +803,21 @@ a \ref{fig:enkoder-forditott}.~ábra mutatja be.
     \centering
     \begin{minipage}[t]{0.32\textwidth}
         \centering
-        \includegraphics[width=\linewidth]{figures/Teszteles/Encoder_50.png}
-        \par\smallskip {\small (a) 50\%}
+        \includegraphics[width=\linewidth]{figures/Teszteles/Encoder_40.png}
+        \par\smallskip {\small (a) 40\%}
     \end{minipage}\hfill
     \begin{minipage}[t]{0.32\textwidth}
         \centering
-        \includegraphics[width=\linewidth]{figures/Teszteles/Encoder_70.png}
-        \par\smallskip {\small (b) 70\%}
+        \includegraphics[width=\linewidth]{figures/Teszteles/Encoder_60.png}
+        \par\smallskip {\small (b) 60\%}
     \end{minipage}\hfill
     \begin{minipage}[t]{0.32\textwidth}
         \centering
-        \includegraphics[width=\linewidth]{figures/Teszteles/Encoder_100.png}
-        \par\smallskip {\small (c) 100\%}
+        \includegraphics[width=\linewidth]{figures/Teszteles/Encoder_80.png}
+        \par\smallskip {\small (c) 80\%}
     \end{minipage}
     \caption{Az enkóder jelei előre irányú forgásnál:
-    az 50\%, 70\% és 100\% jelölésű felvételek}
+    az 40\%, 60\% és 80\% jelölésű felvételek}
     \label{fig:enkoder-elore}
 \end{figure}
 
@@ -831,21 +825,21 @@ a \ref{fig:enkoder-forditott}.~ábra mutatja be.
     \centering
     \begin{minipage}[t]{0.32\textwidth}
         \centering
-        \includegraphics[width=\linewidth]{figures/Teszteles/Encoder_Reverse_50.png}
-        \par\smallskip {\small (a) 50\%}
+        \includegraphics[width=\linewidth]{figures/Teszteles/Encoder_R_40.png}
+        \par\smallskip {\small (a) 40\%}
     \end{minipage}\hfill
     \begin{minipage}[t]{0.32\textwidth}
         \centering
-        \includegraphics[width=\linewidth]{figures/Teszteles/Encoder_Reverse_70.png}
-        \par\smallskip {\small (b) 70\%}
+        \includegraphics[width=\linewidth]{figures/Teszteles/Encoder_R_60.png}
+        \par\smallskip {\small (b) 60\%}
     \end{minipage}\hfill
     \begin{minipage}[t]{0.32\textwidth}
         \centering
-        \includegraphics[width=\linewidth]{figures/Teszteles/Encoder_Reverse_100.png}
-        \par\smallskip {\small (c) 100\%}
+        \includegraphics[width=\linewidth]{figures/Teszteles/Encoder_R_80.png}
+        \par\smallskip {\small (c) 80\%}
     \end{minipage}
     \caption{Az enkóder jelei fordított forgásiránynál:
-    az 50\%, 70\% és 100\% jelölésű felvételek}
+    az 40\%, 60\% és 80\% jelölésű felvételek}
     \label{fig:enkoder-forditott}
 \end{figure}
 Az ábrákon az enkóder két csatornájának egymáshoz
@@ -885,28 +879,46 @@ ahol $f_{\mathrm{enc}} = 1/T_{\mathrm{enc}}$,
         -- & {[\%]} & {[$\mu$s]} & {[Hz]} &
         {[$\mathrm{min^{-1}}$]} \\
         \hline
-        Előre & 50  & & & \\ \hline
-        Előre & 70  & & & \\ \hline
-        Előre & 100 & & & \\ \hline
-        Hátra & 50  & & & \\ \hline
-        Hátra & 70  & & & \\ \hline
-        Hátra & 100 & & & \\ \hline
+        Előre & 50   & $\approx 1180$ & $\approx 847$ & $\approx 11{,}3$ \\ \hline
+        Előre & 70   & $\approx 830$ & $\approx 1205$ & $\approx 16{,}1$ \\ \hline
+        Előre & 100  & $\approx 610$ & $\approx 1639$ & $\approx 21{,}9$ \\ \hline
+        Hátra & 50   & $\approx 1200$ & $\approx 833$ & $\approx 11{,}1$ \\ \hline
+        Hátra & 70   & $\approx 1200$ & $\approx 833$ & $\approx 11{,}1$ \\ \hline
+        Hátra & 100  & $\approx 850$ & $\approx 1176$ & $\approx 15{,}7$ \\ \hline
     \end{tabular}
 \end{table}
 
 \textcolor{red}{UJRAMERNI EZEKET; nagy kulonsbeg +
 nincs kulonbseg a kiolvasott jelek kozott}
 
-Az SD kártyára naplózott adatokból a motor
-kimenő tengelyének fordulatszáma a különböző 10\%-os 
-kitöltséi tényezők mellett a következő ábrát adják:
-\textcolor{red}{MERES}
- % 1 ábra előre még hiányzik
+Az SD-kártyára naplózott adatokból a kimenő tengely
+fordulatszámának nagyságát a 40\%, 60\%, 80\% és 100\%
+beállított PWM-kitöltéseknél határoztam meg.
+A \ref{fig:sd-fordulatszam-elore}. és
+\ref{fig:sd-fordulatszam-hatra}.~ábrán a beállt szakaszokból
+kiválasztott, egyenként 5~s hosszúságú időablakok átlagai
+szerepelnek. A hibasávok az időablakon belüli öt,
+egyenként 1~s-os átlag szórását jelölik.
 
- % 2 ábra hátra még hiányzik
-
-A szoftverben számított fordulatszámok és az osszcilloszkóppal 
-mért értekek megegyeznek.
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/Teszteles/motor_fordulatszam_elore.pdf}
+        \caption{Előre forgásirány}
+        \label{fig:sd-fordulatszam-elore}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/Teszteles/motor_fordulatszam_hatra.pdf}
+        \caption{Hátra forgásirány}
+        \label{fig:sd-fordulatszam-hatra}
+    \end{subfigure}
+    \caption{A kimenő tengely beállt fordulatszámának nagysága
+    a PWM-kitöltés függvényében a mentett adatok alapján}
+    \label{fig:sd-fordulatszam}
+\end{figure}
 
 \subsection{Az üresjárati áramfelvétel vizsgálata}
 \label{subsec:motorteszt-naplozott-adatok}
@@ -917,4 +929,27 @@ Mivel a mérések \textcolor{red}{herz} frekvencián történtek,
 így gyors áramváltozások és indítási áramcsúcsok
 vizsgálatok nem tették lehetővé. 
 A mérések célja 
-\textcolor{red}{MENNYIRE EGYEZETT MEG EZ A LABORTAP ALTAL LEADOTTAL...}
+
+\begin{table}[H]
+    \centering
+    \caption{A motor által felvett és a mért motoráram összehasonlítása
+    különböző PWM-kitöltések mellett}
+    \label{tab:arammeres-osszehasonlitas}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{|c|c|c|c|}
+        \hline
+        \rowcolor{blue!15}
+        \shortstack{Beállított\\kitöltés} &
+        \shortstack{Felvett áram\\$I_{\mathrm{ref}}$} &
+        \shortstack{Mért áram\\$I_{\mathrm{m}}$} &
+        \shortstack{Relatív eltérés\\$\delta_I$} \\
+        \hline
+        \rowcolor{blue!15}
+        {[\%]} & {[A]} & {[A]} & {[\%]} \\
+        \hline
+        40  &  &  &  \\ \hline
+        60  &  &  &  \\ \hline
+        80  &  &  &  \\ \hline
+        100 &  &  &  \\ \hline
+    \end{tabular}
+\end{table}
