@@ -23,6 +23,25 @@
 \subsection{Második hardververzió}
 \label{sec:pcsu2-hardver-fuggelek}
 
+%----------------------------------------------------------------------------
+% Második hardververzió architektúra
+%----------------------------------------------------------------------------
+
+\begin{figure}[H]
+    \centering
+    \includesvg[
+        width=\linewidth,
+        height=0.80\textwidth,
+        keepaspectratio,
+        inkscapelatex=false,
+        inkscapearea=page
+    ]{figures/Fuggelek/PCSU_Architektura}
+    \caption{A teljesítményelektronikai panel
+    funkcionális blokkvázlata}
+    \label{fig:pcsu-architektura}
+\end{figure}
+
+\clearpage
 \begin{figure}[H]
     \centering
     \includesvg[
@@ -45,7 +64,6 @@
 %----------------------------------------------------------------------------
 
 \clearpage
-
 \begin{figure}[H]
     \centering
 
@@ -231,6 +249,24 @@
 \subsection{Második hardververzió}
 \label{sec:cu2-hardver-fuggelek}
 
+\begin{figure}[H]
+    \centering
+    \includesvg[
+        width=\linewidth,
+        height=0.80\textwidth,
+        keepaspectratio,
+        inkscapelatex=false,
+        inkscapearea=page
+    ]{figures/Fuggelek/CU_Architektura}
+    \caption{A központi vezérlőpanel
+    funkcionális blokkvázlata}
+    \label{fig:cu-architektura}
+\end{figure}
+
+%----------------------------------------------------------------------------
+% Második hardververzió schematic
+%----------------------------------------------------------------------------
+\clearpage
 \begin{figure}[H]
     \centering
     \includesvg[
@@ -552,3 +588,101 @@
     aktivitásdiagramja}
     \label{fig:motor-controller-update-aktivitasdiagram}
 \end{figure}
+
+\clearpage
+\section{A tesztszoftver parancsai}
+
+\begin{table}[H]
+    \centering
+    \caption{A tesztszoftver parancsai}
+    \label{tab:motorteszt-parancsok}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{|p{0.40\textwidth}|p{0.53\textwidth}|}
+        \hline
+        \rowcolor{blue!15}
+        \textbf{Parancs} & \textbf{Leírás} \\
+        \hline
+        \texttt{motor2-init} &
+        A motorvezérlő inicializálása. \\
+        \hline
+        \texttt{motor2-start} &
+        A motor működtetésének engedélyezése, 
+        \texttt{motor2-init} után érvényes, amennyiben
+        az inicializálás sikeres volt
+        és a hibajelzések, szoftveres védelem nem jeleznek hibát. \\
+        \hline
+        \texttt{motor2-stop} &
+        A meghajtás letiltása és a célkitöltés nullázása.
+        A motor szabadon futás mellett fékeződik. \\
+        \hline
+        \texttt{motor2-brake} &
+        Villamos fékezés kezdeményezése nulla kitöltési
+        tényezővel, engedélyezett kimenetek mellett.\\
+        \hline
+        \texttt{motor2-duty <0..100>} &
+        A célkitöltési tényező beállítása százalékban,
+        indítás előtt vagy futás közben.
+        Önmagában nem indítja el a motort.
+        Futás közben rámpázva
+        éri el a beállított célértéket. \\
+        \hline
+        \texttt{motor2-dir}
+        \newline
+        \texttt{<forward|reverse>} &
+        A forgásirány kiválasztása. A forgásirány 
+        megváltoztatása csak letiltott kimenetek mellett engedélyezett,
+        például a \texttt{motor2-stop} parancs kiadása után.
+        A \texttt{motor2-stop} után érvényesül a parancs.
+        A tengely megállását a program nem ellenőrzi.  \\
+        \hline
+        \texttt{motor2-status} &
+        A vezérlési állapot, az enkóderadatok
+        és a hibajelzések lekérdezése. \\
+        \hline
+        \texttt{motor2-read [regiszter csoport]} &
+        Az IC regisztereinek kiolvasása,
+        opcionálisan regisztercsoport szerint. \\
+        \hline
+        \texttt{motor2-set}
+        \newline
+        \texttt{<beállítás> <érték>} &
+        A kiválasztott IC-beállítás módosítása
+        és ellenőrzése. A kimenetek beállítás után letiltva maradnak. \\
+        \hline
+        \texttt{motor2-monitor}
+        \newline
+        \texttt{<start|stop|once>} &
+        A mérési adatok rendszeres megjelenítésének
+        indítása, leállítása vagy egyszeri lekérdezése. \\
+        \hline
+        % A motor2-rpm parancs firmware-implementacioja meg hianyzik.
+        \texttt{motor2-rpm}
+        \newline
+        \texttt{<start|stop|once>} &
+        A kimenőtengely fordulatszámának rendszeres
+        megjelenítése, a kijelzés leállítása vagy
+        egyszeri lekérdezése. \\
+        \hline
+        \texttt{motor2-protection} &
+        A szoftveres határérték-figyelés állapotának
+        és küszöbértékeinek lekérdezése. \\
+        \hline
+        \texttt{motor2-ack} &
+        A szoftveres védelmi hibajelzések
+        nyugtázása, amennyiben egy új mérés
+        teljesíti a nyugtázási feltételeket. 
+        A motor kimenetei a nyugtázás után
+        tiltva maradnak. \\
+        \hline
+        \texttt{sd-stop} &
+        A pufferelt adatok kiírása és az SD-kártyás
+        naplózás lezárása. \\
+        \hline
+        \texttt{help} &
+        A rendelkezésre álló parancsok listázása és rövid leírása. \\
+        \hline
+        \texttt{clear} &
+        A terminál képernyőjének törlése. \\
+        \hline
+    \end{tabular}
+\end{table}

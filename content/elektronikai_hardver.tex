@@ -89,8 +89,7 @@ komplexitás csökkentése és a mikrovezérlőből történő
 vezérlés egyszerűsége. További fontos kiválasztási
 szempont volt az integrált áramérzékelés, amely
 külön árammérő áramkör kialakítása nélkül teszi
-lehetővé a motoráram felügyeletét és korlátozását.
-\textcolor{red}{refek meg}
+lehetővé a motoráram felügyeletét és korlátozását~\cite{drv8244}.
 
 A motorvezérlőnek biztosítania kell a kiválasztott
 motorok névleges tápfeszültségen történő meghajtását,
@@ -314,8 +313,7 @@ rendelkezésre állása. A
 bemutatott rendszerek tapasztalatai alapján azonban
 a magnetométeres mérést a motorok és az elektronikai
 áramkörök által keltett mágneses zavarok
-befolyásolhatják.
-\textcolor{red}{LINK}
+befolyásolhatják (lásd a \ref{kezdeti-tajolas-szenzor-irodalom}.~alfejezetet).
 
 A módszer pontosságát és megbízhatóságát ezért
 a teljes rendszer megvalósítását követően mérésekkel
@@ -332,8 +330,7 @@ alfejezetben bemutatott megoldások, valamint a
 hajtóművek holtjátékából eredő pontatlanságok miatt
 azonban az antenna forgástengelyeinek közvetlen
 szöghelyzetméréséhez szükséges érzékelők
-csatlakoztatását is biztosítani kell.
-\textcolor{red}{LINK}
+csatlakoztatását is biztosítani kell (lásd a \ref{Req-Antenna-Orientacio}.~alfejezetet).
 
 \subsubsection{Motoroldali enkóderek}
 \label{subsub:motor-encoders}
@@ -474,7 +471,7 @@ A modul pontossága 1,5 méter, amely teljesíti a követőaállomás
 földrajzi helyzetének meghatározására vonatkozó követelményt.
 Azonban a magassági adatokat nem közli a gyártó, így utólagos
 kimérés szükséges a magassági pontosság meghatározásához.
-\textcolor{red}{LINK}
+Az előírt pontosságot a \ref{tab:erzekelesi-kovetelmenyek}.~táblázat adja meg.
 
 % ------------------------------------------------------------------
 \section{Teljesítményelektronikai NYÁK tervezése}
@@ -482,14 +479,16 @@ kimérés szükséges a magassági pontosság meghatározásához.
 % ------------------------------------------------------------------
 
 A teljesítményelektronikai nyomtatott áramkör 
-feladata, hogy a 12~V-os tápfeszültséget biztosítson 
-a motorok számára, valamint ebből  5~V-os tápfeszültséget 
-biztosítson a központi vezérlő NYÁK számára.
+feladata a két motor meghajtása, valamint a központi vezérlő panel
+számára szükséges 5~V-os feszültség előállítása. 
+A panel tartalmazza a bemeneti tápvédelmi és motor visszatáplálás
+kezerésére szolgáló áramköri elemeket. Emellett visszacsatolást
+biztosít a vezérlőpanel számára a táp és motorok állapotának felügyeletéhez.
 
-Emellett a panel tartalmazza bemeneti   tápellátás védelmi
-áramköreit, valamint a motorok visszatáplálás védelmi
-áramköreit is.
-
+A panel funkcionális felépítését a függelék
+\ref{fig:pcsu-architektura}.~ábrája, teljes kapcsolási
+rajzát pedig a \ref{fig:pcsu2-teljes-kapcsolasi-rajz}.~ábrája
+mutatja be.
 
 \subsection{Bemeneti tápellátás és védelemi áramkörei}
 A teljes rendszer bemeneti tápellátásásra névleges 
@@ -504,15 +503,6 @@ eredő kockázatokat csökkentsék.  A kialakított védelmi
 áramkörök biztosítékot, TVS diódát, valamint egy alul és túlfeszültség valamint
 polaritás védelmet biztosító áramkört és a hozzá tartozó komponenseket tartalmaz.\vspace{0.1cm}\\
 
-Bemeneti védelem funkiconális blokkvázlata a \ref{fig:bemeneti-vedelem-blokkvazlat}.~ábrán látható: \\
-\begin{figure}[htbp]
-    \centering
-    \includegraphics[width=\textwidth]{figures/Hardware/SzakdogaSystemDiagramms-PCSU_Tápvédelem.drawio.png}
-    \caption{A bemeneti tápellátás védelmi egységeinek blokkvázlata}
-    \label{fig:bemeneti-vedelem-blokkvazlat}
-\end{figure}
-\textcolor{red}{ezt kiegesziteni?}
-
 \subsubsection{Túláramvédelem}
 A bemeneti tápágba egy SF-1206HHA3000R-2 típusú
 biztosíték került beépítésre, amelynek névleges
@@ -526,8 +516,8 @@ valamint a motork indításakor fellépő áramcsúcsok ne szakítság meg a tá
 A motorok tartós túlterhelésének és blokkolásának kezelését 
 a motorvezérlők áramkorlátozása,
 valamint a mért motoráram szoftveres 
-felügyelete biztosítja, nem a biztosíték megszakítása 
-\textcolor{red}{LINK}.
+felügyelete biztosítja, nem a biztosíték megszakítása
+(lásd a \ref{subsec:motorteszt-vedelmi}.~alfejezetet).
 
 \subsubsection{Alul és túlfeszültség és polaritás védelem}
 A bemeneti tápfeszültség védelmét a NYÁK-on egy TVS dióda és 
@@ -544,7 +534,7 @@ javasolja bizonyos felhasználási esetekben
 A kiválasztott dióda záróirányú üzemi feszültsége 18~V,
  letörési feszültségtartomán pedig 20--22,1~V. 
 Megengedett impulzus csúcsteljesítménye 1500~W  
-10/1000~$\mu$s impulzusforma mellett \cite{smjc18}.
+10/1000~$\mu$s impulzusforma mellett \cite{smcj18}.
 A kétirányú kivitel fordított polaritású,
 névleges nagyságú tápfeszültség esetén sem hoz
 létre nyitóirányú diódaáramot, így nem akadályozza
@@ -891,6 +881,7 @@ közvetlen közelében kapott helyet.
 
 
 \subsection{Motorok visszatáplálásának kezelése}
+\label{subsec:motorok-visszataplalasa}
 A motorok fékezés közben generátoros üzemben
 működhetnek, és energiát táplálhatnak vissza
 a motorvezérlők közös tápágára \cite{drv8244}.
@@ -1141,8 +1132,8 @@ bemeneti tápfeszültségből egy TPS54628 szinkron buck konverter segítségév
 állítja elő \cite{tps54628}.
 Az integrált áramkör 4.5--18~V bemeneti feszültségtartományba használható és
 0.76--5.5~V-ig kimeneti feszültséget képes előállítani. Legfeljebb
-6~A áram biztosítására alkalmas, ami a vezérlőpanel maximális terheléséhez képest
-nagoybb \textcolor{red}{LINK}.
+6~A áram biztosítására alkalmas. Ez meghaladja az 5~V-os tápágra
+a \ref{subsec:req-aramfelvetel}.~alfejezetben előírt 5~A-t.
 
 \subsubsection{Kapcsolási rajz}
 A buck konverter kapcsolási bekötésének kialakítási alapját a gyártói 
@@ -1272,7 +1263,7 @@ Az aktív alacsony nSLEEP bemenetekhez kapcsolt R4 és R10 10~k$\Omega$-os lehú
 szinten tartják az engedélyező jeleket, amíg a mikrovezérlő nem kezdeményezi
 a meghajtók ébresztését.
 Az aktív alacsony, open drain nFAULT kimenetek felhúzóellenállásai a központi
-vezérlőpanelen kaptak helyet \textcolor{red}{LINK}. \\
+vezérlőpanelen kaptak helyet (lásd a \ref{fig:cu-csatlakozok}.~ábrát). \\
 
 Mindkét meghajtó tápbemenetéhez a gyártó által ajánlott, az adatlap
 [10]~fejezetben alapján a 100~nF-oskerámai szűrőkondenzátort, valamint 470~uF-ospuffferkondenzátor lett kapcsolva 
@@ -1343,9 +1334,11 @@ típusa a motorokon található JST csatlakozókhoz igazódik.
 Az 5~V-os tápellátás biztosítását és a tápellátáshoz kapcsolódó jelekhez a központi vezérlőpanelhez egy 6 pólusú
 JST csatlakozó tartozik. Ezkeből 2~db az 5~V-os tápághoz és 2~db az 5~V földhálózatához 
 csatlakozik. Ennek célja, hogy egy csatlakozóra jutó áramterhelést csökkentse, mivel a JST
-csatlakozó maximális áramterhelhetősége 3~A, így az 5~V-nak \textcolor{red}{LINK} a 
-maximális terheléséhez 2--2 csatlakozás
-szükséges \textcolor{red}{datasheet}. 
+XH csatlakozó névleges áramterhelhetősége 22~AWG vezeték esetén
+érintkezőnként 3~A~\cite{jst-xh}. Az 5~V-os
+tápágra előírt 5~A terhelhetőséghez (\ref{subsec:req-aramfelvetel}.~alfejezet)
+2--2 érintkező
+szükséges. 
 
 A maradék 2 értinkező a bemeneti bédelmi áramkör hibakimenete és a védett 12~V-os tápág 
 feszültségével arányos analóg mérőjelet továbbítja a vezérlőpanel felé. \\
@@ -1402,9 +1395,9 @@ A NYÁK rétegei a következőképpen lettek kialakítva:
     \item Alsó rézréteg (B.Cu): Alsó jelréteg. A nem használt helyeken mind a nagyteljesítményű GNDPWR földhálózat, mind a
     az 5~V-os tápfeszültség földhálózata szétválasztva található.
 \end{itemize}
-
-A teljesítményelektronikai NYÁK rézrétegeit a függelék
-\ref{fig:teljesitmeny-panel-rezretegek}.~ábrája mutatja.
+A teljesítményelektronikai NYÁK rézrétegeit és huzalozásukat
+a függelék \ref{fig:teljesitmeny-panel-rezretegek}.~ábrája 
+szemlélteti.
 
 \subsubsection{NYÁK elrendezése}
 Az alkatrészek elrendezésének fő szempontjai a
@@ -1421,7 +1414,7 @@ csatolásának mérséklése érdekében.
 
 A teljesítményelektronikai panel
 elrendezését a függelék
-\ref{fig:pcsu-elrendezes}.~ábrája mutatja be.
+\ref{fig:pcsu2-elrendezes}.~ábrája mutatja be.
 
 % ------------------------------------------------------------------
 \section{Központi vezérlő NYÁK tervezése}
@@ -1435,7 +1428,12 @@ helyzetjelek feldolgozása, valamint a felhasználói
 interfész kezelése. A panel biztosítja a rádiómodulok
 és a külső érzékelők csatlakozását, továbbá helyet
 ad az adatmentéshez használt flash memóriának
-és microSD-kártyának.
+és microSD-kártyának. 
+
+A panel funkcionális felépítését a függelék
+\ref{fig:cu-architektura}.~ábrája, teljes kapcsolási
+rajzát pedig a \ref{fig:cu2-teljes-kapcsolasi-rajz}.~ábrája
+tartalmazza.
 
 \subsection{Tápellátás}
 A központi vezérlőpanel tápellátása 3 tápvonalon 
@@ -1460,16 +1458,6 @@ flash memória, az SD kártya és a motorenkóderek
 tápellátását. Egy alternatív tápforrása a tápágnak 
 még egy programozáskor használható 
 3,3~V-ot biztosító PIN csatlakozó.
-
-A tápágak felépítését és a hozzájuk kapcsolódó fogyasztókat a 
-\ref{fig:cu-tapvonalak}.~ábra mutatja be:
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]{figures/Hardware/SzakdogaSystemDiagramms-CU_Tápvonalak.drawio.png}
-    \caption{Központi vezérlőpanel tápvonalai és hozzájuk kapcsolódó alkatrészek}
-    \label{fig:cu-tapvonalak}
-\end{figure}
-\textcolor{red}{Javitani ezt}
 
 \subsubsection{5~V-os tápellátás és  tápág választás}
 Az 5V\_SYS tápág forrását a TPS2117
@@ -1554,8 +1542,8 @@ szabályozó közelében lett elhelyezve.
 
 
 \subsection{Mikrovezérlő}
-A központi vezérlőpanel az alkatrészválasztásnál
-bemutatott STM32F446VET6 mikrovezérlő köré épül \textcolor{red}{LINK}.
+A központi vezérlőpanel a \ref{subsec:mikrovez-kivalasztas}.~alfejezetben
+bemutatott STM32F446VET6 mikrovezérlő köré épül.
 A mikrovezérlő tápellátását, órajel-előállítását,
 indítását és programozását biztosító áramköröket
 a \ref{fig:mcu-rajz}.~ábra mutatja be. \\
@@ -1662,7 +1650,8 @@ lehetővé teszi a flash memória programozását.
 \subsection{USB csatlakozó}
 A felhasználói kommunikáció USB-C csatlakozón
 keresztül történik, az STM32 USB~2.0 Full Speed
-interfészén a követelményeknek megfelelően \textcolor{red}{LINK}.
+interfészén, a \ref{subsubsec:req-komm-foldi}.~alfejezetben
+megfogalmazott követelménynek megfelelően.
 
 A CC1 és CC2 érintkezőkön egy-egy
 5,1~k$\Omega$-os lehúzóellenállás jelzi a
@@ -1814,6 +1803,7 @@ Mindegyik LED-hez 1~k$\Omega$-os előtét-ellenállás
 tartozik.
 
 \subsubsection{Feszültségosztás}
+\label{subsub:cu-ipropi-feszultsegosztas}
 
 A DRV8244-Q1 motorkimenetének földzárlatakor,
 ha a meghajtó a felső oldali MOSFET-en túláramot
@@ -1964,6 +1954,7 @@ A két hardververzió közötti főbb eltéréseket a
 \end{table}
 
 \section{Beültetés és élesztés}
+\label{sec:beultetes-elesztes}
 A beültetés és az élesztés az első hardververzió
 paneljein történt. A beültetés mindkét panel esetében
 a tápfeszültségeket előállító áramköri egységekkel
@@ -1977,11 +1968,20 @@ fokozatos ellenőrzésére.
 A teljesítményelektronikai panel bemeneti védelmét
 vezérlő LTC4365ITS8-1 típusú integrált áramkör
 a beültetés időpontjáig nem érkezett meg.
-Mire az alkatrész rendelkezésre állt, a motorvezérlők
+Mire az alkatrész rendelkezésre állt, egy motorvezérlő
 és a feszültségszabályozó áramkörök már beültetésre
 kerültek. Ezek esetleges károsodásának elkerülése
 érdekében a bemeneti védelmi funkciók tesztelésére
 nem került sor.
+
+A két azonos felépítésű motorvezérlő áramkör közül
+csak az M2 jelű került beültetésre és élesztésre.
+A motorvezérléshez kapcsolódó tesztek és mérések
+ezen az áramkörön történtek.
+\textcolor{red}{ennyi elég?}
+
+A központi vezérlőpanelen az IMU-modul csatlakozója
+alkatrészhiány miatt nem került beültetésre. \\
 
 A központi vezérlőpanel élesztése során a külső
 oszcillátor nem működött, így az USB-kommunikáció
@@ -1995,4 +1995,27 @@ A tesztelés során a flash memória és a microSD-kártya
 kommunikációja, valamint a motorvezérlőkkel kialakított
 kommunikációs kapcsolat került ellenőrzésre. 
 
-\textcolor{red}{kep a nyakokrol}
+Az beültett panelektesztelések utáni 
+állapotban
+a \ref{fig:beultetett-panelek}.~ábrán láthatóak:
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]
+        {figures/Hardware/PCSU_Beultetve.jpeg}
+        \caption{Teljesítményelektronikai panel}
+        \label{fig:pcsu-beultetve}
+    \end{subfigure}
+    \hspace{0.04\textwidth}
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]
+        {figures/Hardware/CU_Beultetve.jpeg}
+        \caption{Központi vezérlőpanel}
+        \label{fig:cu-beultetve}
+    \end{subfigure}
+    \caption{A beültetett panelelek a tesztelést 
+    követő állapotban}
+    \label{fig:beultetett-panelek}
+\end{figure}

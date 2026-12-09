@@ -126,7 +126,8 @@ a nagyobb felhasználói beavatkozás és a
 telepítési hely változtatásából adódó nehézségek miatt vetették el.
 
 A SatNOGS rendszerében a földi állomás földrajzi 
-koordinátáinak manuális és automatikus megadására egyaránt lehetőség van. 
+koordinátái a kliens beállításaiban megadhatók. A hálózati állomás
+regisztrálásakor a hely a Maidenhead-lokátorral adható meg. 
 A TU Wien állandó telepítésű műholdkövető rendszerében a földi állomás
 előre ismert földrajzi koordinátáit használják.
 \cite{SatNOGS-Setup, SatNOGS-Locator, TU-Wien-Ground-Station}
@@ -413,11 +414,9 @@ működését is befolyásolhatja.
 
 A kefés egyenáramú motorok kedvező beszerzési
 költséggel és széles körű elérhetőséggel rendelkeznek.
-Teljesítménysűrűségük jellemzően kedvezőbb a
-léptetőmotorokénál, azonban elmarad a BLDC
-motorokétól.
-\cite{Brushed-DC-Fundamentals,DC-Motor-Technology-Comparison,
-BLDC-Fundamentals-Comparison}
+\cite{Brushed-DC-Fundamentals,BLDC-Fundamentals-Comparison}
+% A léptető-, kefés és BLDC motorok teljesítménysűrűségének általános
+% sorrendjéhez nem volt azonosítható forrás (DC-Motor-Technology-Comparison).
 
 \subsubsection{Kefe nélküli egyenáramú motorok és
 állandó mágneses szinkronmotorok}
@@ -841,7 +840,7 @@ feszültségesés alakul ki.
     \includegraphics[width=0.9\textwidth]{figures/Irodalomkutatas/Motor-CurrentSensing.png}
     \caption{Általános söntellenállásos mérése a motoráramnak
     \cite{TI-Current-Regulation}}
-    \label{fig:h-bridge}
+    \label{fig:motor-arammeres-sont}
 \end{figure}
 
 A külső söntellenállás alkalmazása kiváltható
