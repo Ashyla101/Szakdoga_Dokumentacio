@@ -23,7 +23,7 @@ szögsebességek és szöggyorsulások meghatározva.
 \subsubsection{Repülési adatok feldolgozása}
 \label{subsubsec:repulesi-adatok-feldolgozasa}
 
-\paragraph{Aurora}\mbox{}\\
+\paragraph{Aurora}
 
 Az Aurora rakéta pályabecslése a 2025-ös EuRoC során
 rögzített magasságadatokon és földrajzi koordinátákon
@@ -90,7 +90,7 @@ a vízszintes elmozdulást a
 \end{figure}
 
 
-\paragraph{Eclipse}\mbox{}\\
+\paragraph{Eclipse}
 Az Eclipse rakéta függőleges mozgásprofilja a CATS
 által rögzített magasság és függőlegessebesség adatokon,
 a vízszintes pályabecslés pedig az IMU adatok
@@ -673,7 +673,8 @@ megoldásokhoz hasonlóan ezért biztosítani kell az antenna
 forgástengelyeinek közvetlen szöghelyzetméréséhez
 szükséges érzékelők csatlakoztatási lehetőségét,
 amennyiben a motoroldali visszacsatolással nem
-érhető el a szükséges pozicionálási pontosság.
+érhető el a szükséges pozicionálási pontosság. 
+\ref{antenna-irany-meghatarozasa-szogfelbontasa}
 
 \subsubsection{A követőállomás helyének meghatározása}
 A \ref{kezdeti-helyzet-szenzor-irodalom} alfejezetben
@@ -768,7 +769,6 @@ keresztül kommunikál.
 A vezérlőelektronikának ezért külön SPI- és UART-csatlakozóval,
 valamint a rádiómodulok működtetéséhez szükséges kiegészítő
 vezérlőjelekkel kell rendelkeznie.
-\textcolor{red}{elbasztam a huzalozást 4 adatjelnek kéne lennie; de én csak DIO1-ig vittem ki vmiért}
 
 A modulok 5~V-os tápellátását a vezérlőelektronikának
 kell biztosítania. A rádiómodulok áramfelvétele az
@@ -909,12 +909,12 @@ motorvezérlő jelek valamint a hajtás felöl jövő visszacsatoló jelek bizto
 
 A kétpaneles elektronikai rendszer funkcionális
 felépítését és az egyes egységek közötti kapcsolatokat
-a \ref{fig:rendszer-architektura}. ábra szemlélteti:
+a \ref{fig:rendszer-architektura}. ábra mutatja be:
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{figures/Requirements/SzakdogaSystemDiagramms-RendszerArchitketrúra.drawio.png}
-    \caption{A kétpaneles vezérlőelektronika rendszerarchitektúrája}
+    \includesvg[width=\textwidth,inkscapelatex=false,inkscapearea=page]
+    {figures/Requirements/Rendszer_Architektura}
+    \caption{Az antennakövető rendszer architektúrája}
     \label{fig:rendszer-architektura}
 \end{figure}
-\textcolor{red}{hianyoznak meg rola dolgok}
 

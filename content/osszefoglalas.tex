@@ -1,2 +1,107 @@
 \chapter{Összefoglalás és továbbfejlesztés}
 \label{chap:osszefoglalas}
+
+\section{Összefoglalás}
+
+A szakdolgozat során sikerült kialakítani egy
+kéttengelyes antennakövető rendszer elektronikai
+alapját, valamint megvalósítani és vizsgálni
+a motorvezérléshez szükséges alapvető hardveres
+és szoftveres funkciókat.
+
+Az irodalomkutatás és a rendszerrel szemben
+támasztott követelmények alapján meghatározásra
+kerültek a fejlesztés célparaméterei és
+az alkalmazandó műszaki megoldások. A kialakított
+moduláris rendszerarchitektúra lehetővé teszi a
+teljesítményelektronika és a központi vezérlés
+egymástól független továbbfejlesztését,
+valamint különböző érzékelők és külső
+elektronikai egységek csatlakoztatását.
+
+A hardvertervezés eredményeként mindkét
+nyomtatott áramköri panel két változatának
+terve elkészült. Az első hardververzió
+legyártása, beültetése és élesztése során
+feltárt hibákat és hiányosságokat
+a második hardververzió tervezése során
+sikerült javítani. A második hardververzió
+gyártására, élesztésére és tesztelésére
+azonban a szakdolgozat keretében nem került sor.
+
+Az első hardververzión a kifejlesztett tesztszoftver
+segítségével végzett vizsgálatok igazolták az egyik
+motorcsatorna alapvető működőképességét.
+A tesztelés kiterjedt a motor kétirányú
+működtetésére, fordulatszámának vezérlésére,
+az enkóderjelek feldolgozására és a mérési
+adatok rögzítésére. Emellett kialakításra
+került a motoráram és a tápfeszültség mérése,
+valamint az ezekre épülő szoftveres védelem.
+
+A tesztelés során feltárt hibák és mérési
+eltérések további vizsgálatokat igényelnek,
+különös tekintettel a motorvezérlő kimeneti
+PWM-kitöltési tényezőjére és a motorárammérés
+pontosságára.
+
+\textcolor{red}{A konkrét mérési eredmények,
+az elért értékek és a tapasztalt eltérések
+értékelése.}
+
+Összességében a szakdolgozat eredményeként elkészült
+az antennakövető rendszer elektronikai prototípusa,
+és a végzett vizsgálatok igazolták az alapvető
+motorvezérlési funkciók működését.
+A kialakított hardver és tesztszoftver megfelelő
+kiindulási alapot biztosít a további elektronikai
+fejlesztésekhez, a mechanikai integrációhoz,
+valamint a pozíciószabályozás és az automatikus
+antennakövetés megvalósításához.
+
+\section{Továbbfejlesztési lehetőségek}
+
+A fejlesztés következő lépése az első hardververzión
+tapasztalt mérési eltérések és működési hibák
+további vizsgálata, azok okainak feltárása,
+valamint a szükséges hardveres és szoftveres
+javítások elvégzése.
+
+Ezt követően kerülhet sor a második hardververzió
+legyártására, beültetésére és élesztésére.
+A módosított és újonnan kialakított áramköri egységek
+ellenőrzése mellett szükséges a motorvezérlő elektronika
+terhelés alatti vizsgálata, mindkét motorcsatorna
+egyidejű működtetése, az áramköri egységek termikus
+viselkedésének vizsgálata és a védelmi funkciók
+ellenőrzése, beleértve a motorok visszatáplálásából
+eredő túlfeszültség elleni védelmet is.
+
+A mechanikai rendszer elkészítését követően
+lehetőség nyílik az elektronikai rendszer
+integrálására és a hajtások dinamikai
+tulajdonságainak vizsgálatára. Ezek ismeretében
+megvalósítható és hangolható az azimut- és
+elevációs tengely pozíciószabályozása,
+valamint vizsgálható a rendszer pozicionálási
+pontossága.
+
+Az automatikus antennakövetés megvalósításához
+szükséges továbbá a földi állomás földrajzi
+helyzetének és az antenna kezdeti tájolásának
+meghatározása. A mechanikai integrációját követően 
+ellenőrizhető az érzékelők
+és a kommunikációs egységek működése, valamint
+vizsgálható a motorok által keltett elektromágneses
+zavarok hatása a mérési adatokra.
+A tesztelt érzékelőkre és a pozíciószabályozásra
+építve ezt követően megvalósítható a GNSS-adatokon
+alapuló követési algoritmus.
+
+További fejlesztési lehetőség a rádiófrekvenciás
+jeleken alapuló iránymeghatározás integrálása,
+amelyhez a kialakított elektronika biztosítja
+a szükséges csatlakozási lehetőségeket.
+A két követési módszer kombinálásával növelhető
+az antennakövetés megbízhatósága, különösen
+a GNSS-pozícióadatok átmeneti kimaradása esetén.

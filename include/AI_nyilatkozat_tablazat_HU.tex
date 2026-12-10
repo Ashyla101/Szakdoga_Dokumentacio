@@ -9,45 +9,161 @@
 
 \noindent $\Box$ \textbf{Használtam} generatív MI segédeszközt. Az MI-vel generált tartalmakat ellenőriztem, a generált kimenetek valóságtartalmáról meggyőződtem, az alábbi táblázatban megfelelően jelöltem minden használatot.
 
-\small{\noindent
-	\begin{tabular}{|c|c|c|c|}\hline
-		\hspace{40mm} & \hspace{30mm} & \hspace{30mm} & \hspace{30mm} \\ 
-		\textbf{Felhasználási módok}	& \textbf{Generatív MI} 	& \textbf{Érintett részek} 	& \textbf{Használat becsült} \\
-		& \textbf{eszköz(ök) neve} & (fejezet, oldalszám, & \textbf{aránya} (felhasználási \\ 
-		& & hivatkozás) & módonként) \\
-		\hspace{40mm} & \hspace{30mm} & \hspace{30mm} & \hspace{30mm} \\ \hline \hline
-		Irodalomkutatás & & & \\ \hline
-		\textbf{Prompt lényegi része}  &\multicolumn{3}{|l|}{} \\ \hline \hline
-		Programkód generálása & & & \\ \hline
-		\textbf{Prompt lényegi része } & \multicolumn{3}{|l|}{} \\ \hline \hline
-		Új ötletek, megoldási & & & \\ 
-		javaslatok generálása & & & \\ \hline
-		\textbf{Prompt lényegi része}  &\multicolumn{3}{|l|}{} \\ \hline \hline
-		Vázlat létrehozása & & & \\
-		(szövegstruktúra, & & & \\ 
-		vázlatpontok) & & & \\ \hline
-		\textbf{Prompt lényegi része}  &\multicolumn{3}{|l|}{} \\ \hline \hline
-		Szövegblokkok létrehozása & & & \\ \hline
-		\textbf{Prompt lényegi része}  &\multicolumn{3}{|l|}{} \\ \hline \hline
-		Képek generálása & & & \\
-		illusztrációs célból & & & \\ \hline
-		\textbf{Prompt lényegi része}  &\multicolumn{3}{|l|}{} \\ \hline \hline
-		Adatvizualizáció, & & & \\
-		grafikonok generálása & & & \\
-		adatpontok alapján & & & \\ \hline
-		\textbf{Prompt lényegi része}  &\multicolumn{3}{|l|}{} \\ \hline \hline
-		Prezentáció készítése & & & \\ \hline
-		\textbf{Prompt lényegi része}  &\multicolumn{3}{|l|}{} \\ \hline \hline
-		Egyéb (nevezze meg) & & & \\ \hline
-		\textbf{Prompt lényegi része}  &\multicolumn{3}{|l|}{} \\ \hline
-		\multicolumn{3}{|l|}{\textbf{Összesített százalékos érték (a feladat érdemi részére nézve):}} & \\ \hline
-		\multicolumn{4}{|l|}{\textbf{Összesített érték rövid, szöveges indoklása:}} \\ 
-		\multicolumn{4}{|l|}{} \\ 
-		\multicolumn{4}{|l|}{} \\
-		\multicolumn{4}{|l|}{} \\
-		\multicolumn{4}{|l|}{} \\ \hline
-		
-	\end{tabular}
-} % end of \small
+\begingroup\small
+\edef\savedTableNumber{\number\value{table}}
+\setlength{\tabcolsep}{3pt}
+\setlength{\LTpre}{\smallskipamount}
+    \begin{longtable*}{|c|c|c|c|}\hline
+        \hspace{40mm} & \hspace{30mm} & \hspace{30mm} & \hspace{30mm} \\
+        \textbf{Felhasználási módok} & \textbf{Generatív MI} & \textbf{Érintett részek} & \textbf{Használat becsült} \\
+        & \textbf{eszköz(ök) neve} & (fejezet, oldalszám, & \textbf{aránya} (felhasználási \\
+        & & hivatkozás) & módonként) \\
+        \hspace{40mm} & \hspace{30mm} & \hspace{30mm} & \hspace{30mm} \\ \hline \hline
+        \endhead
+
+        Irodalomkutatás
+        & ChatGPT
+        & 2. fejezet
+        & 20\% \\* \hline
+        \textbf{Prompt lényegi része}
+        & \multicolumn{3}{|l|}{
+            \parbox{100mm}{
+                Szakirodalmi források keresése, információk
+                azonosítása a dokumentumokban, német nyelvű
+                szakirodalom értelmezése.
+            }
+        } \\ \hline \hline
+
+        Programkód generálása
+        & \shortstack{ChatGPT\\Codex}
+        & 5.1. alfejezet
+        & \shortstack{25--30\%\\(kódmennyiség)} \\* \hline
+        \textbf{Prompt lényegi része}
+        & \multicolumn{3}{|l|}{
+            \parbox{100mm}{
+                Felhasználói parancskezeléshez és CSV-formátumú
+                adatrögzítéshez szükséges kódrészletek
+                generálása, kisebb kódmódosítások.
+            }
+        } \\ \hline \hline
+
+        Új ötletek, megoldási
+        & ChatGPT
+        & 4. fejezet
+        & 7\% \\
+        javaslatok generálása & & & \\* \hline
+        \textbf{Prompt lényegi része}
+        & \multicolumn{3}{|l|}{
+            \parbox{100mm}{
+                A megadott műszaki követelményeknek megfelelő
+                elektronikai komponensek keresése és ajánlása.
+            }
+        } \\ \hline \hline
+
+        Vázlat létrehozása & -- & -- & 0\% \\
+        (szövegstruktúra, & & & \\
+        vázlatpontok) & & & \\* \hline
+        \textbf{Prompt lényegi része}
+        & \multicolumn{3}{|l|}{--} \\ \hline \hline
+
+        Szövegblokkok létrehozása
+        & -- & -- & 0\% \\* \hline
+        \textbf{Prompt lényegi része}
+        & \multicolumn{3}{|l|}{--} \\ \hline \hline
+
+        Képek generálása & -- & -- & 0\% \\
+        illusztrációs célból & & & \\* \hline
+        \textbf{Prompt lényegi része}
+        & \multicolumn{3}{|l|}{--} \\ \hline \hline
+
+        Adatvizualizáció,
+        & \shortstack{ChatGPT\\Codex}
+        & \shortstack{3. fejezet\\5.3. alfejezet}
+        & \shortstack{100\%\\(adatbeolvasó és\\ábrázoló kód)} \\
+        grafikonok generálása & & & \\
+        adatpontok alapján & & & \\* \hline
+        \textbf{Prompt lényegi része}
+        & \multicolumn{3}{|l|}{
+            \parbox{100mm}{
+                Adatok beolvasására, valamint saját számítások
+                és mérési eredmények grafikus megjelenítésére
+                szolgáló Python-kód generálása.
+            }
+        } \\ \hline \hline
+
+        \shortstack{Prezentáció készítése}
+        & -- & -- & 0\% \\* \hline
+        \textbf{Prompt lényegi része}
+        & \multicolumn{3}{|l|}{--} \\ \hline \hline
+
+        \shortstack{Egyéb: nyelvi és\\stilisztikai javítás}
+        & ChatGPT
+        & \shortstack{Teljes\\szakdolgozat}
+        & 15\% \\* \hline
+        \textbf{Prompt lényegi része}
+        & \multicolumn{3}{|l|}{
+            \parbox{100mm}{
+                Saját szövegek nyelvi és stilisztikai
+                ellenőrzése, javítási javaslatok megfogalmazása
+                a műszaki tartalom megőrzésével.
+            }
+        } \\ \hline \hline
+
+        \shortstack{Egyéb: hardver- és\\szoftverellenőrzés}
+        & \shortstack{ChatGPT\\Codex}
+        & \shortstack{4. fejezet\\5. fejezet}
+        & \shortstack{Nem\\számszerűsíthető} \\* \hline
+        \textbf{Prompt lényegi része}
+        & \multicolumn{3}{|l|}{
+            \parbox{100mm}{
+                Saját kapcsolási rajzok és programkód
+                kiegészítő ellenőrzése, lehetséges tervezési
+                és logikai hibák azonosítása.
+            }
+        } \\ \hline \hline
+
+        \shortstack{Egyéb: UML-diagramok\\generálása}
+        & \shortstack{ChatGPT\\Codex}
+        & \shortstack{5. fejezet\\F.4. melléklet}
+        & \shortstack{100\%\\(PlantUML-kód)} \\* \hline
+        \textbf{Prompt lényegi része}
+        & \multicolumn{3}{|l|}{
+            \parbox{100mm}{
+                UML-diagramok leírókódjának generálása
+                a saját fejlesztésű programkód alapján.
+            }
+        } \\ \hline
+
+        \multicolumn{3}{|l|}{
+            \textbf{Összesített százalékos érték
+            (a feladat érdemi részére nézve):}
+        } & \textbf{15\%} \\ \hline
+
+        \multicolumn{4}{|l|}{
+            \textbf{Összesített érték rövid, szöveges indoklása:}
+        } \\
+        \multicolumn{4}{|l|}{
+            \parbox{0.94\linewidth}{
+                A generatív MI alkalmazása elsősorban az
+                irodalomkutatást, a komponenskeresést, az
+                elkészült hardver és szoftver ellenőrzését,
+                egyes programkódrészletek és ábrák elkészítését,
+                valamint a szöveg stilisztikai javítását támogatta.
+                A nyelvi módosítási javaslatok egyéni mérlegelés
+                alapján kerültek elfogadásra.
+                A követelmények meghatározásához szükséges
+                számítások, a rendszertervezés, az áramköri
+                méretezés, a kapcsolási rajzok és huzalozási
+                tervek elkészítése, a motorvezérlő szoftver
+                fő funkcióinak fejlesztése, valamint a hardver
+                élesztése és tesztelése önálló munkán alapult.
+                Az összesített érték a feladat elvégzéséhez
+                szükséges érdemi mérnöki munkára vonatkozó becslés.
+            }
+        } \\ \hline
+
+    \end{longtable*}
+\setcounter{table}{\savedTableNumber}
+\endgroup
 
 

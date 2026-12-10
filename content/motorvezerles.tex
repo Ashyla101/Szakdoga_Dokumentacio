@@ -114,9 +114,9 @@ illesztőprogramja a regiszterek kezelését,
 a vezérlőjelek beállítását és a diagnosztikai
 állapot kiolvasását kezeli.
 Az erre épülő MotorController osztály
-az indítást, a leállítást, a villamos fékezést,
+az indítást, a leállítást, a dinamikus fékezést,
 a kitöltési tényező rámpázását és az enkóderadatok
-feldolgozását valósítja meg.
+feldolgozását valósítja meg. 
 
 \subsubsection{A motorvezérlő integrált áramkör illesztőprogramja}
 A motorvezérlő integrált áramkör kezeléséhez saját fejlesztésű
@@ -255,7 +255,11 @@ Elektronikai fékezésnél a kimenetek engedélyezett
 állapotba maradnak, miközben  a kitöltési tényezőt nullára állítja.
 PH/EN módban ekkor a motor két kapcsa azonos potenciálra kerül,
 ami dinamikus fékezést eredményez \cite{drv8244}. A motor 
-ezután külön engedélyel indíthtató.\\
+ezután külön engedélyel indíthtató.
+A motorvezérlés logikai állapotait és az azok
+közötti átmeneteket a függelék
+\ref{fig:motor-vezerles-allapotdiagram}.~ábrája
+szemlélteti.\\
 
 \paragraph{A kitöltési tényező rámpázása}
 A szoftver rámpázással közelíti a a PWM kitöltési
@@ -310,7 +314,11 @@ kiértékelés esetén:
 A fordulatszám meghatározása legalább 20~ms-os
 időközönként történik. A számított értékeket
 a szoftver naplózásra és felhasználói lekérdezésre
-használja, zárt hurkú szabályozást nem valósít meg
+használja, zárt hurkú szabályozást nem valósít meg.
+Az enkóderadatok feldolgozásának részletes
+aktivitásdiagramja a függelék
+\ref{fig:enkoder-feldolgozas-aktivitasdiagram}.~ábráján
+látható.
 
 \subsection{Adatgyűjtési és védelmi funkciók}
 \label{subsec:motorteszt-vedelmi}
@@ -392,6 +400,10 @@ feltétele egy új, érvényes minta, amelynél
 a tápfeszültség 16~V, a motoráram pedig 2~A alatt van.
 A nyugtázás után a kimenetek letiltva maradnak,
 a motor működtetéséhez külön indítóparancs szükséges.
+A védelmi leállítás és a hiba nyugtázásának
+folyamatát a függelék
+\ref{fig:motorteszt-vedelem-szekvenciadiagram}.~ábrája
+szemlélteti.
 
 A mérési feladat minden ciklus végén 50~ms-ot vár.
 A védelem a hosszú mérésköze miatt
@@ -402,6 +414,9 @@ vizsgálatára, az akkumulátor töltöttségi
 állapotának feszültségalapú becslésére,
 valamint a tartós túláram és túlterhelés
 észlelésére használhatók fel.
+A mérési ciklus részletes aktivitásdiagramja
+a függelék \ref{fig:motor-meas-aktivitasdiagram}.~ábráján
+látható.
 
 \subsection{Parancskezelés és adatrögzítés}
 \label{subsec:motorteszt-kommunikacio-naplozas}
@@ -648,34 +663,42 @@ az előjel pedig a vezérlési iránytól függ.
     meghatározott idő- és feszültségjellemzők}
     \label{tab:motorkimenetek-motor-nelkul}
     \renewcommand{\arraystretch}{1.2}
-    \begin{tabular}{|c|c|c|c|c|c|}
-        \hline
-        \rowcolor{blue!15}
-        \textbf{Beállított}
-        & \textbf{Periódusidő}
-        & \textbf{Meghajtási idő}
-        & \textbf{Frekvencia}
-        & \textbf{Mért}
-        & \textbf{Számított átlagfesz.} \\
-        \rowcolor{blue!15}
-        \textbf{kitöltés}
-        & $T_{\mathrm{PWM}}$
-        & $t_{\mathrm{h}}$
-        & $f_{\mathrm{ki}}$
-        & \textbf{kitöltés}
-        & $\overline{U}_{\mathrm{motor}}$ \\
-        \rowcolor{blue!15}
-        {[\%]} & [$\mu$s] & [$\mu$s] & [kHz] & [\%] & [V] \\
-        \hline
-        40  & $\approx 50$ & $\approx 26$ & $\approx 20$ & $\approx 52$ & $\approx 6{,}24$ \\
-        \hline
-        60  & $\approx 50$ & $\approx 36$ & $\approx 20$ & $\approx 72$ & $\approx 8{,}64$ \\
-        \hline
-        80  & $\approx 50$ & $\approx 46$ & $\approx 20$ & $\approx 92$ & $\approx 11{,}04$ \\
-        \hline
-        100 & --- & --- & --- & $\approx 100$ & $\approx 12{,}00$ \\
-        \hline
-    \end{tabular}
+    \resizebox{\textwidth}{!}{%
+        \begin{tabular}{|c|c|c|c|c|c|}
+            \hline
+            \rowcolor{blue!15}
+            \textbf{Beállított}
+            & \textbf{Periódusidő}
+            & \textbf{Meghajtási}
+            & \textbf{Frekvencia}
+            & \textbf{Mért}
+            & \textbf{Számított} \\
+            \rowcolor{blue!15}
+            \textbf{kitöltés}
+            &
+            & \textbf{idő}
+            &
+            & \textbf{kitöltés}
+            & \textbf{átlagfesz.} \\
+            \rowcolor{blue!15}
+            & $T_{\mathrm{PWM}}$
+            & $t_{\mathrm{h}}$
+            & $f_{\mathrm{ki}}$
+            &
+            & $\overline{U}_{\mathrm{motor}}$ \\
+            \rowcolor{blue!15}
+            {[\%]} & [$\mu$s] & [$\mu$s] & [kHz] & [\%] & [V] \\
+            \hline
+            40  & $\approx 50$ & $\approx 26$ & $\approx 20$ & $\approx 52$ & $\approx 6{,}24$ \\
+            \hline
+            60  & $\approx 50$ & $\approx 36$ & $\approx 20$ & $\approx 72$ & $\approx 8{,}64$ \\
+            \hline
+            80  & $\approx 50$ & $\approx 46$ & $\approx 20$ & $\approx 92$ & $\approx 11{,}04$ \\
+            \hline
+            100 & $-$ & $-$ & $-$ & $\approx 100$ & $\approx 12{,}00$ \\
+            \hline
+        \end{tabular}%
+    }
 \end{table}
 
 A mért kapcsolási frekvencia megegyezik a

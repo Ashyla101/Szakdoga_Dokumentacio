@@ -8,8 +8,60 @@
 %----------------------------------------------------------------------------
 \chapter*{Kivonat}\addcontentsline{toc}{chapter}{Kivonat}
 
-Jelen dokumentum egy diplomaterv sablon, amely formai keretet ad a BME Villamosmérnöki és Informatikai Karán végző hallgatók által elkészítendő szakdolgozatnak és diplomatervnek. A sablon használata opcionális. Ez a sablon \LaTeX~alapú, a \emph{TeXLive} \TeX-implementációval és a PDF-\LaTeX~fordítóval működőképes.
+A szakdolgozat célja egy kéttengelyes antennakövető 
+rendszer elektronikai hardverének tervezése és megvalósítása, 
+valamint a működésének ellenőrzéséhez szükséges 
+tesztszoftver fejlesztése.
 
+A tervezést a meglévő antennakövető rendszerek, az 
+alkalmazható követési módszerek, érzékelők és 
+motorvezérlési megoldások szakirodalmi áttekintése előzte meg.
+A rendszerrel szemben támasztott követelmények meghatározása
+korábbi  rakétarepülések mérési adatainak feldolgozásán, 
+valamint az antennák mozgatásához  szükséges nyomaték 
+becslésén alapult.\\
+
+A meghatározott követelmények alapján két nyomtatott 
+áramköri panel került megtervezésre. 
+A teljesítményelektronikai panel a rendszer 
+tápellátásáért, a védelmi funkciókért és a 
+motorok meghajtásáért, míg a központi vezérlőpanel 
+az adatfeldolgozásért, a kommunikációért és az 
+adattárolásért felelős. 
+
+Az első hardververzió legyártását követően
+az élesztéssel és teszteléssel párhuzamosan
+megkezdődött a második hardververzió tervezése.
+Ennek során az élesztéskor feltárt tervezési
+hibák javítására, valamint az első verzióból
+kimaradt áramköri funkciók megvalósítására
+került sor. \\
+
+Az elektronika működésének ellenőrzéséhez 
+FreeRTOS alapú tesztszoftver készült, amely 
+biztosítja a  motorvezérlő konfigurálását, 
+a motor működtetését, az enkóderjelek 
+feldolgozását, a mérési adatok gyűjtését és rögzítését, 
+valamint a  szoftveres védelmi funkciókat. 
+A megépített elektronika működésének  vizsgálata oszcilloszkópos 
+mérésekkel és a naplózott adatok kiértékelésével történt.
+
+Az üresjárati vizsgálatok igazolták a motor
+kétirányú meghajtásának és fordulatszám vezérlésének
+működését.
+Az enkóderjelekből szoftveresen
+meghatározott fordulatszámok jó egyezést mutattak
+az oszcilloszkópos mérések eredményeivel.
+A vizsgálatok során ugyanakkor eltérések
+mutatkoztak a motorvezérlő kimeneti kitöltési
+tényezőjénél, amelyek további vizsgálatot igényelnek.
+\textcolor{red}{Vizsgalat utan ujranezni} \\
+
+Az elért eredmények alapot biztosítanak az
+elektronikai rendszer további teszteléséhez és
+fejlesztéséhez, a mechanikai rendszer integrálásához,
+valamint a pozíciószabályozási és automatikus
+antennakövetési algoritmusok megvalósításához.
 
 \vfill
 \selectenglish
@@ -19,13 +71,64 @@ Jelen dokumentum egy diplomaterv sablon, amely formai keretet ad a BME Villamosm
 % Abstract in English
 %----------------------------------------------------------------------------
 \chapter*{Abstract}\addcontentsline{toc}{chapter}{Abstract}
-
-This document is a \LaTeX-based skeleton for BSc/MSc~theses of students at the Electrical Engineering and Informatics Faculty, Budapest University of Technology and Economics. The usage of this skeleton is optional. It has been tested with the \emph{TeXLive} \TeX~implementation, and it requires the PDF-\LaTeX~compiler.
-
-
 \vfill
 \selectthesislanguage
 
 \newcounter{romanPage}
 \setcounter{romanPage}{\value{page}}
 \stepcounter{romanPage}
+
+The aim of this thesis is to design and implement
+the electronic hardware of a dual-axis antenna
+tracking system and to develop the test software
+required to verify its operation.
+
+The design process was preceded by a literature
+review of existing antenna tracking systems,
+applicable tracking methods, sensors, and motor
+control solutions.
+The system requirements were determined by
+processing measurement data from previous rocket
+flights and estimating the torque required to
+drive the antennas.\\
+
+Based on the defined requirements, two printed
+circuit boards were designed.
+The power electronics board is responsible for
+the system's power supply, protection functions,
+and motor driving, while the central control board
+is responsible for data processing, communication,
+and data storage.
+
+Following the manufacturing of the first hardware
+revision, the design of the second hardware revision
+began in parallel with hardware bring-up and testing.
+This involved correcting design errors identified
+during the bring-up process and incorporating
+circuit functions omitted from the first revision.\\
+
+FreeRTOS-based test software was developed to verify
+the operation of the electronics. The software
+provides motor driver configuration, motor control,
+encoder signal processing, measurement data
+acquisition and logging, and software-based
+protection functions.
+The operation of the assembled electronics was
+evaluated through oscilloscope measurements and
+analysis of the logged data.
+
+The no-load tests verified the operation of
+bidirectional motor drive and motor speed control.
+The rotational speeds calculated from the encoder
+signals by the software showed good agreement
+with the results of the oscilloscope measurements.
+However, discrepancies were observed in the motor
+driver's output PWM duty cycle, requiring further
+investigation.
+\textcolor{red}{Revise after further testing.}\\
+
+The results provide a foundation for further
+testing and development of the electronic system,
+integration of the mechanical system, and
+implementation of position control and automatic
+antenna tracking algorithms.

@@ -10,12 +10,15 @@
 
 \input{include/\AIdeclaration}
 
+\newenvironment{schematicpage}
+    {\newgeometry{left=18mm,right=18mm,top=15mm,bottom=18mm}\begin{landscape}}
+    {\end{landscape}\restoregeometry}
+
 
 %----------------------------------------------------------------------------
 % TELJESÍTMÉNYELEKTRONIKAI PANEL
 %----------------------------------------------------------------------------
 
-\clearpage
 \begin{landscape}
 
 \section{A teljesítményelektronikai panel hardverdokumentációja}
@@ -31,7 +34,7 @@
     \centering
     \includesvg[
         width=\linewidth,
-        height=0.80\textwidth,
+        height=0.75\textwidth,
         keepaspectratio,
         inkscapelatex=false,
         inkscapearea=page
@@ -41,12 +44,13 @@
     \label{fig:pcsu-architektura}
 \end{figure}
 
-\clearpage
+\end{landscape}
+\begin{schematicpage}
 \begin{figure}[H]
     \centering
     \includesvg[
         width=\linewidth,
-        height=0.70\textwidth,
+        height=0.91\textwidth,
         keepaspectratio,
         inkscapelatex=false,
         inkscapearea=page
@@ -56,7 +60,7 @@
     \label{fig:pcsu2-teljes-kapcsolasi-rajz}
 \end{figure}
 
-\end{landscape}
+\end{schematicpage}
 
 
 %----------------------------------------------------------------------------
@@ -126,7 +130,6 @@
 % Második hardververzió funkcionális elrendezése
 %----------------------------------------------------------------------------
 
-\clearpage
 \begin{landscape}
 
 \begin{figure}[H]
@@ -150,8 +153,7 @@
 % Első hardververzió
 %----------------------------------------------------------------------------
 
-\clearpage
-\begin{landscape}
+\begin{schematicpage}
 
 \subsection{Első hardververzió}
 \label{sec:pcsu-hardver-fuggelek}
@@ -160,7 +162,7 @@
     \centering
     \includesvg[
         width=\linewidth,
-        height=0.76\textwidth,
+        height=0.83\textwidth,
         keepaspectratio,
         inkscapelatex=false,
         inkscapearea=page
@@ -170,7 +172,7 @@
     \label{fig:pcsu-teljes-kapcsolasi-rajz}
 \end{figure}
 
-\end{landscape}
+\end{schematicpage}
 
 
 %----------------------------------------------------------------------------
@@ -241,7 +243,6 @@
 % KÖZPONTI VEZÉRLŐPANEL
 %----------------------------------------------------------------------------
 
-\clearpage
 \begin{landscape}
 
 \section{A központi vezérlőpanel hardverdokumentációja}
@@ -253,7 +254,7 @@
     \centering
     \includesvg[
         width=\linewidth,
-        height=0.80\textwidth,
+        height=0.75\textwidth,
         keepaspectratio,
         inkscapelatex=false,
         inkscapearea=page
@@ -266,12 +267,13 @@
 %----------------------------------------------------------------------------
 % Második hardververzió schematic
 %----------------------------------------------------------------------------
-\clearpage
+\end{landscape}
+\begin{schematicpage}
 \begin{figure}[H]
     \centering
     \includesvg[
         width=\linewidth,
-        height=0.70\textwidth,
+        height=0.91\textwidth,
         keepaspectratio,
         inkscapelatex=false,
         inkscapearea=page
@@ -281,7 +283,7 @@
     \label{fig:cu2-teljes-kapcsolasi-rajz}
 \end{figure}
 
-\end{landscape}
+\end{schematicpage}
 
 
 %----------------------------------------------------------------------------
@@ -352,7 +354,6 @@
 % Második hardververzió funkcionális elrendezése
 %----------------------------------------------------------------------------
 
-\clearpage
 \begin{landscape}
 
 \begin{figure}[H]
@@ -376,8 +377,7 @@
 % Első hardververzió
 %----------------------------------------------------------------------------
 
-\clearpage
-\begin{landscape}
+\begin{schematicpage}
 
 \subsection{Első hardververzió}
 \label{sec:cu-hardver-fuggelek}
@@ -386,7 +386,7 @@
     \centering
     \includesvg[
         width=\linewidth,
-        height=0.76\textwidth,
+        height=0.83\textwidth,
         keepaspectratio,
         inkscapelatex=false,
         inkscapearea=page
@@ -396,7 +396,7 @@
     \label{fig:cu-teljes-kapcsolasi-rajz}
 \end{figure}
 
-\end{landscape}
+\end{schematicpage}
 
 
 %----------------------------------------------------------------------------
@@ -467,7 +467,6 @@
 % TESZTSZOFTVER RÉSZLETES DIAGRAMJAI
 %----------------------------------------------------------------------------
 
-\clearpage
 \begin{landscape}
 
 \section{A tesztszoftver részletes diagramjai}
@@ -480,7 +479,7 @@
     \centering
     \includesvg[
         width=\linewidth,
-        height=0.78\textwidth,
+        height=0.72\textwidth,
         keepaspectratio,
         inkscapelatex=false
     ]{figures/Fuggelek/motor_driver_teljes}
@@ -498,7 +497,6 @@
 % Felsorolástípusok
 %----------------------------------------------------------------------------
 
-\clearpage
 \begin{landscape}
 
 \subsubsection*{Az illesztőprogram felsorolástípusai}
@@ -549,14 +547,11 @@
 
 
 %----------------------------------------------------------------------------
-% MotorController osztály
+%Motorcontroller osztály
 %----------------------------------------------------------------------------
-
 \clearpage
-
-\subsection{A MotorController osztály}
+\subsection*{A MotorController osztály}
 \label{sec:motor-controller-diagramok}
-
 \begin{figure}[H]
     \centering
     \includesvg[
@@ -564,39 +559,96 @@
         height=0.78\textheight,
         keepaspectratio,
         inkscapelatex=false
-    ]{figures/Fuggelek/motor_controller.svg}
-    \caption{A motorvezérlő osztálydiagramja}
+    ]{figures/Fuggelek/motor_controller}
+    \caption{A MotorController osztálydiagramja}
     \label{fig:motor-controller-osztalydiagram}
 \end{figure}
 
-
-%----------------------------------------------------------------------------
-% MotorController aktivitásdiagram
-%----------------------------------------------------------------------------
-
 \clearpage
-
+\subsection*{A motorvezérlés logikai állapotai}
 \begin{figure}[H]
     \centering
     \includesvg[
         width=\textwidth,
-        height=0.78\textheight,
         keepaspectratio,
         inkscapelatex=false
-    ]{figures/Fuggelek/motor_controller_update.svg}
-    \caption{A motorvezérlő sebességváltoztatásának
-    aktivitásdiagramja}
+    ]{figures/Fuggelek/motor_allapotok}
+    \caption{A motorvezérlés logikai állapotai
+    és állapotátmenetei}
+    \label{fig:motor-vezerles-allapotdiagram}
+\end{figure}
+
+\clearpage
+\subsection*{A PWM-kitöltési tényező rámpázása}
+\begin{figure}[H]
+    \centering
+    \includesvg[
+        width=\textwidth,
+        height=0.85\textheight,
+        keepaspectratio,
+        inkscapelatex=false
+    ]{figures/Fuggelek/motor_controller_update}
+    \caption{A PWM-kitöltési tényező rámpázásának
+    és frissítésének aktivitásdiagramja}
     \label{fig:motor-controller-update-aktivitasdiagram}
 \end{figure}
 
 \clearpage
+\subsection*{Az enkóderadatok feldolgozása}
+\begin{figure}[H]
+    \centering
+    \includesvg[
+        width=\textwidth,
+        height=0.85\textheight,
+        keepaspectratio,
+        inkscapelatex=false
+    ]{figures/Fuggelek/enkoder_feldolgozas}
+    \caption{Az enkóderadatok feldolgozásának és a
+    fordulatszám meghatározásának aktivitásdiagramja}
+    \label{fig:enkoder-feldolgozas-aktivitasdiagram}
+\end{figure}
+
+%----------------------------------------------------------------------------
+% Adatgyűjtés és szoftveres védelem
+%----------------------------------------------------------------------------
+\clearpage
+\subsection*{A mérési ciklus működése}
+\begin{figure}[H]
+    \centering
+    \includesvg[
+        width=\textwidth,
+        height=0.78\textheight,
+        keepaspectratio,
+        inkscapelatex=false
+    ]{figures/Fuggelek/motor_meas_ciklus}
+    \caption{A motoráram- és tápfeszültség-mérés
+    aktivitásdiagramja}
+    \label{fig:motor-meas-aktivitasdiagram}
+\end{figure}
+
+\begin{landscape}
+\subsection*{Védelmi leállítás és nyugtázás}
+\begin{figure}[H]
+    \centering
+    \includesvg[
+        width=\linewidth,
+        height=0.80\textwidth,
+        keepaspectratio,
+        inkscapelatex=false
+    ]{figures/Fuggelek/motorteszt_vedelem}
+    \caption{A szoftveres védelmi leállítás és
+    a hiba nyugtázásának szekvenciadiagramja}
+    \label{fig:motorteszt-vedelem-szekvenciadiagram}
+\end{figure}
+\end{landscape}
+
 \section{A tesztszoftver parancsai}
 
 \begin{table}[H]
     \centering
     \caption{A tesztszoftver parancsai}
     \label{tab:motorteszt-parancsok}
-    \renewcommand{\arraystretch}{1.2}
+    \renewcommand{\arraystretch}{1.10}
     \begin{tabular}{|p{0.40\textwidth}|p{0.53\textwidth}|}
         \hline
         \rowcolor{blue!15}

@@ -13,6 +13,12 @@
 %\sectionfont{\large\upshape\bfseries}
 \setcounter{secnumdepth}{3}
 
+\makeatletter
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}%
+  {3.25ex \@plus 1ex \@minus .2ex}{.5ex}%
+  {\normalfont\normalsize\bfseries}}
+\makeatother
+
 \sloppy % Margón túllógó sorok tiltása.
 \widowpenalty=10000 \clubpenalty=10000 %A fattyú- és árvasorok elkerülése
 \def\hyph{-\penalty0\hskip0pt\relax} % Kötőjeles szavak elválasztásának engedélyezése
