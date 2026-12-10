@@ -121,9 +121,9 @@ feldolgozását valósítja meg.
 \subsubsection{A motorvezérlő integrált áramkör illesztőprogramja}
 A motorvezérlő integrált áramkör kezeléséhez saját fejlesztésű
 C++ illesztőprogram készült. Feladata az IC konfigurációs regiszterek
-beállítsa és visszaellenőrzése, a motor
-vezérlőjeleinek beállítása valamint a működésközben
-felléphető IC által jelzett hibák kiolvasása.
+beállítása és visszaellenőrzése, a motor
+vezérlőjeleinek beállítása, valamint a működés közben
+fellépő, az IC által jelzett hibák kiolvasása.
 A regiszterműveletek megvalósítása a gyártó műszaki
 adatlapján alapul~\cite{drv8244}.
 
@@ -243,7 +243,7 @@ engedélyezett, ezért leállítás és újraindítás
 szükséges. A tengely tényleges megállását
 a szoftver nem ellenőrzi.
 
-\paragraph{Leaállítás és fékezés}
+\paragraph{Leállítás és fékezés}
 
 Az osztály külön leállítási és fékezési műveletet
 biztosít.
@@ -431,7 +431,7 @@ UART periférián keresztül történt amely egy külső UART--USB átalakító
 segítségével csatlakozott a számítógéphez. 
 
 A felhasználói parancsok kezelését és értelmezését a \texttt{CliTask} feladat
-végzi embededd-cli könyvtár segítségével~\cite{embedded-cli}.
+végzi embedded-cli könyvtár segítségével~\cite{embedded-cli}.
 A karakterek vétele megszakításvezérelten történik.
 A beérkező karakterek körpufferbe kerülnek,
 amelyből a feladat ciklikusan olvassa ki őket.
@@ -819,7 +819,7 @@ a \ref{fig:enkoder-forditott}.~ábra mutatja be:
         \par\smallskip {\small (c) 80\%}
     \end{minipage}
     \caption{Az enkóder jelei előre irányú forgásnál:
-    az 40\%, 60\% és 80\% jelölésű felvételek}
+    a 40\%, 60\% és 80\% jelölésű felvételek}
     \label{fig:enkoder-elore}
 \end{figure}
 
@@ -841,7 +841,7 @@ a \ref{fig:enkoder-forditott}.~ábra mutatja be:
         \par\smallskip {\small (c) 80\%}
     \end{minipage}
     \caption{Az enkóder jelei fordított forgásiránynál:
-    az 40\%, 60\% és 80\% jelölésű felvételek}
+    a 40\%, 60\% és 80\% jelölésű felvételek}
     \label{fig:enkoder-forditott}
 \end{figure}
 Az ábrákon az enkóder két csatornájának egymáshoz

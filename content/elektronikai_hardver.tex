@@ -606,8 +606,8 @@ határértékét a MOSFET-eknek 175~$^\circ$C,
 
 A hűtés maximális 40 fokos környezeti hőmérséklet 
 és maximális 100 fokos csomóponti hőmérsékletre lett méretezve. 
-A MOSFETek vezetési ellenállása 100$^\circ$C fokon az adatlabból 
-kiolvas 8 m$\Omega$-nak felel meg, így a teljesítményveszteség
+A MOSFET-ek vezetési ellenállása 100$^\circ$C fokon az adatlabból 
+kiolvasva 8 m$\Omega$-nak felel meg, így a teljesítményveszteség
 egy MOSFET-en:
 \begin{equation}
     \label{eq:vedelem-mosfet-meleg-veszteseg}
@@ -671,8 +671,10 @@ a D7 LED jelzi. \\
 A MOSFET-ek kapujához egy-egy 10~$\Omega$-os soros ellenállás, 
 R15 és R16 kapcsolódik. A bekapcsolási feszültségfelfutatás 
 lassítását a GATE kimenet és a föld közé kapcsolt R17
-és C16 alkotta soros ág biztosítja. A védett kimeneti tápágon a C17-es 100~$\mu$F puffereli
-a bekapcsoláskor fellépő áramlökést. \\
+és C16 alkotta soros ág biztosítja. 
+A védett kimeneti tápág feszültségének
+pufferelését a C17 jelű, 100~$\mu$F-os
+kondenzátor biztosítja. \\
 
 Az alul és túlfeszültségi kapcsolási küszöböket a feszültségosztó 
 R11, R12 és R13 ellenállások határozzák meg.
@@ -1197,11 +1199,11 @@ A \eqref{eq:buck-effektiv-aram} szerinti effektív áramérték a névleges
 A konverter huzalozási terve követte a gyártói adatlapban [10.1]~alfejezben levő irányelvek
 és a [10.2]~alfejezetben bemutatott áramköri kialakítást~\cite{tps54628}. 
 
-A bemeneti szűrőkondenzátorak az IC-hez minnél közelebbi elhelyezését,
-így csökkentve a kapcsolási áramhurkokat. Emellett a teljesítményágban minnél szélesebb rézfelületek alkalmazását,
+A bemeneti szűrőkondenzátorok az IC-hez minél közelebbi elhelyezését,
+így csökkentve a kapcsolási áramhurkokat. Emellett a teljesítményágban minél szélesebb rézfelületek alkalmazását,
 a vezetési ellenállás és parazita induktivitás csökkentésére, valamint a hővezetés segítéséhez.
 Az IC középső hővezető padját viákon keresztül további földrétegekhez kapcsolódva segíti az IC
-hőelvezetését. A nagyteljesítmenyű GNDPWR földhálózatból, a visszacsatoló és 
+hőelvezetését. A nagy teljesítményű GNDPWR földhálózatból, a visszacsatoló és 
 lágyindító kondenzátorok GND visszavezetését, valamint az 5~V-os fogyasztók
 földhálózatát egy pontból lettek visszavezetve, így elkerülve a földhurok kialakulását. \\
 
@@ -1264,7 +1266,7 @@ Az aktív alacsony, open drain nFAULT kimenetek felhúzóellenállásai a közpo
 vezérlőpanelen kaptak helyet (lásd a \ref{fig:cu-csatlakozok}.~ábrát). \\
 
 Mindkét meghajtó tápbemenetéhez a gyártó által ajánlott, az adatlap
-[10]~fejezetben alapján a 100~nF-oskerámai szűrőkondenzátort, valamint 470~uF-ospuffferkondenzátor lett kapcsolva 
+[10]~fejezete alapján a 100~nF-os kerámia szűrőkondenzátor, valamint 470~$\mu$F-os pufferkondenzátor lett kapcsolva 
 \cite{drv8244}. A választott pufferkapacitás megfelelőségét a motorok terhelés alatti 
 indításakor és fékezésekor végzett tápfeszültségméréssel
 szükséges ellenőrizni, a feszültségesések és túlfeszültségek vizsgálatával.
