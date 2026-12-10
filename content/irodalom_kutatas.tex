@@ -21,7 +21,7 @@ vizsgálatára is sor került.
 Az automatikus antennakövető rendszerekben az antenna kívánt irányának 
 meghatározására többféle módszer alkalmazható. Ezek három főcsoportra 
 oszthatóak: pozícióadatokon, rádiófrekvenciás jeleken valamint
-képfeldolgozáson alapuló követés. \cite{TUM-WARR}
+képfeldolgozáson alapuló követés~\cite{TUM-WARR}.
 
 \subsection{Pozícióadatokon alapuló követés}
 \label{pozicio-adatokon-alapulo-kovetes}
@@ -35,16 +35,16 @@ GNSS-adatokból határozható meg.
 A TUM WARR antennakövető rendszerében a megvalósítás 
 egyszerűsége miatt a GNSS-alapú követést választották. 
 A NASA kutatórakétáinál a repülés során továbbított GPS-adatok 
-szintén használták a földi telemetriai antennák irányítására. 
-\cite{TUM-WARR,NASA-Sounding-Rockets}
+szintén használták a földi telemetriai antennák irányítására 
+\cite{TUM-WARR,NASA-Sounding-Rockets}.
 
 A TU Wien és a SatNOGS műholdkövető rendszerében ezzel 
 szemben a műholdak pályaadataiból számítják ki az objektum 
 aktuális helyzetét, így a követéshez nincs szükség a műhold által
 továbbított pozícióadatokra, azonban ez a módszer a jelenlegi fejlesztéshez
 nem használható, mivel a repülő rakéta pályaadatainak előzetes 
-ismerete nem áll rendelkezésre. 
-\cite{TU-Wien-Ground-Station,SatNOGS-Setup}
+ismerete nem áll rendelkezésre 
+\cite{TU-Wien-Ground-Station,SatNOGS-Setup}.
 
 \subsection{Rádiófrekvenciás jelen alapuló követés}
 \label{radiofrekvencias-jelen-alapulo-kovetes}
@@ -53,16 +53,16 @@ vett jel tulajdonságai alapján határozzák meg a
 követett objektum irányát. 
 Az iránymeghatározás történhet a vett jelerősség 
 változásának vizsgálatával vagy több antenna 
-által vett jel amplitúdó- és fázisviszonyainak kiértékelésével.
-\cite{TUM-WARR,Monopulse-Rocket-Tracker}
+által vett jel amplitúdó- és fázisviszonyainak kiértékelésével
+\cite{TUM-WARR,Monopulse-Rocket-Tracker}.
 
 Rakétakövetés esetében alkalmazható a passzív,
 fáziskülönbségen alapuló monopulzusos iránymeghatározás.
 A módszer megvalósítása során kiemelt jelentősége van
 a vevőcsatornák szinkronizálásának és kalibrálásának,
 mivel ezek közvetlenül befolyásolják az iránymeghatározás
-pontosságát.
-\cite{Monopulse-Rocket-Tracker}
+pontosságát
+\cite{Monopulse-Rocket-Tracker}.
 
 
 A rádiófrekvenciás követés előnye, 
@@ -78,8 +78,8 @@ rádiófrekvenciás környezet is befolyásolja.
 A képfeldolgozáson alapuló követés során kamerafelvételek 
 feldolgozásával határozzák meg a követett objektum irányát. 
 A módszer alkalmazhatóságát befolyásolja a kamera felbontása, 
-az optikai rendszer kialakítása, az objektum mérete és a légköri viszonyok.
-\cite{TUM-WARR}
+az optikai rendszer kialakítása, az objektum mérete és a légköri viszonyok
+\cite{TUM-WARR}.
 
 A nagy követési távolságok esetén jelentkező kis 
 látszólagos objektumméret megnehezíti az objektum 
@@ -94,8 +94,8 @@ A fejlesztés első szakaszában a GNSS-pozícióadatokon
 alapuló követés alkalmazása indokolt, 
 elsősorban annak kisebb hardveres és szoftveres komplexitása miatt. 
 Hasonló megfontolás alapján választották ezt a követési 
-módszert a TUM WARR rendszerének tervezése során is.
-\cite{TUM-WARR}
+módszert a TUM WARR rendszerének tervezése során is
+\cite{TUM-WARR}.
 
 A megfelelő optikai és képfeldolgozó hardver magas költsége,
 a valós idejű képfeldolgozás szoftveres komplexitása, 
@@ -122,14 +122,14 @@ u-blox M8Q Mini GNSS-modult választottak.
 A koordináták manuális megadását az alacsonyabb
 pontosság, a nagyobb felhasználói beavatkozás és a
 telepítési hely változtatásából adódó nehézségek
-miatt vetették el.
-\cite{TUM-WARR}
+miatt vetették el
+\cite{TUM-WARR}.
 
 A SatNOGS rendszerében a földi állomás földrajzi
 koordinátáit manuálisan adják meg. A TU Wien
 állandó telepítésű műholdkövető rendszerében
-szintén előre ismert koordinátákat használnak.
-\cite{SatNOGS-Setup, SatNOGS-Locator, TU-Wien-Ground-Station}
+szintén előre ismert koordinátákat használnak
+\cite{SatNOGS-Setup, SatNOGS-Locator, TU-Wien-Ground-Station}.
 
 A vizsgált dokumentációk a földi állomás helyzetmeghatározásával 
 szemben nem fogalmaznak meg számszerű pontossági követelményt.
@@ -147,7 +147,7 @@ A szerző az elektromos magnetométer alkalmazást a
 környező elektronikai által okozott mágneses interferencia 
 miatt nem tartja megfelelőnek. Azonban
 a dokumnetáció sem a mágneses zavarás mértékéről, sem manuális
-tájolással elért pontosságról nem ad információt. \cite{TUM-WARR}
+tájolással elért pontosságról nem ad információt~\cite{TUM-WARR}.
 
 A SatNOGS dokumentációjában a kezdeti tájoláshoz 
 végállásjelzők és manuális beállítás segítségével 
@@ -157,28 +157,28 @@ vízszintes helyzetbe állítják, majd  mechanikusan rögzítik.
 A fejlesztés kezdetén IMU alkalmazásával próbálták
 meghatározni az antenna tájolását, azonban az
 érzékelő zajossága és a többi komponens zavaró
-hatása miatt ezt a megoldást elvetették.
-\cite{SatNOGS-Homing,SatNOGS-Rotator-Controller}
+hatása miatt ezt a megoldást elvetették
+\cite{SatNOGS-Homing,SatNOGS-Rotator-Controller}.
 
 A TU Wien műholdkövető rendszerében a kezdeti
 vizuális tájolást az antenna sugárzási
 karakterisztikájának mérésével pontosítják.
 Ehhez a Napot használják ismert helyzetű
-rádiófrekvenciás referenciapontként.
-\cite{TU-Wien-Ground-Station}
+rádiófrekvenciás referenciapontként
+\cite{TU-Wien-Ground-Station}.
 
 \subsection{Antenna irányának meghatározása és szögfelbontása}
 \label{antenna-irany-meghatarozasa-szogfelbontasa}
 A NASA Sounding Rockets User Handbook alapján a
 telemetriai követőantennák jellemző szögfelbontása
-$0{,}01^{\circ}$.
-\cite{NASA-Sounding-Rockets}
+$0{,}01^{\circ}$
+\cite{NASA-Sounding-Rockets}.
 
 A TUM WARR antennakövető rendszerében 
 AMT203 típusú, kapacitív mérési elven működő abszolút 
 szögjeladókat alkalmaznak a közvetlen hajtás tengelyein, 
 amelyek 12 bites felbontása $0{,}088^{\circ}$-os szögfelbontásnak 
-felel meg. \cite{TUM-WARR}
+felel meg~\cite{TUM-WARR}.
 
 A SatNOGS antennakövető rendszerében AS5601 típusú 
 mágneses abszolút szögjeladókat alkalmaznak. A szögjeladókat 
@@ -186,27 +186,27 @@ a hajtómű utáni tengelyekhez kapcsolják. A fejlesztés
 során a pozicionálási hiba
 $1^{\circ}$ alá csökkentésére törekednek
 a mechanikai holtjáték mérséklésével és
-a tengelyek szöghelyzetének mérésével.
-\cite{SatNOGS-Rotator,SatNOGS-Rotator-Controller}
+a tengelyek szöghelyzetének mérésével
+\cite{SatNOGS-Rotator,SatNOGS-Rotator-Controller}.
 
 A TU Wien műholdkövető rendszerében $0{,}1^{\circ}$-os 
 felbontású szöghelyzet-érzékelőt alkalmaznak, 
 amelynek típusát a dokumentáció nem részletezi. A vizsgált 2760 
 műholdáthaladás 91,3\%-ában az átlagos követési 
-hiba $1^{\circ}$ alatt maradt. \cite{TU-Wien-Ground-Station}
+hiba $1^{\circ}$ alatt maradt~\cite{TU-Wien-Ground-Station}.
 
 Az RF HAMDESIGN SPX-06 antennakövető rendszerében az azimutszög 
 meghatározásához abszolút szögjeladót, az elevációs szög meghatározásához 
 inklinométert alkalmaznak. A gyártó által 
-megadott szögfelbontás $0{,}1^{\circ}$ vagy annál finomabb.
-\cite{RF-HAMDESIGN-SPX06}
+megadott szögfelbontás $0{,}1^{\circ}$ vagy annál finomabb
+\cite{RF-HAMDESIGN-SPX06}.
 
 A hajtómű kimeneti tengelyének közvetlen szöghelyzetmérése lehetővé 
 teszi a hajtómű holtjátékából eredő pozicionálási hibák érzékelését 
 és szabályozással történő kompenzálását. 
 Ezzel szemben a motoroldali szögjeladók alkalmazása esetén 
-ezek a szögeltérések közvetlenül nem érzékelhetők.
-\cite{RF-HAMDESIGN-SPX06}
+ezek a szögeltérések közvetlenül nem érzékelhetők
+\cite{RF-HAMDESIGN-SPX06}.
 
 \section{Motorok és motorvezérlési megoldások}
 
@@ -235,8 +235,8 @@ Ez lehetővé teszi a nyílt hurkú pozicionálást,
 szögjeladó alkalmazása nélkül.
 Túlterhelés vagy túl nagy gyorsítás esetén azonban
 lépésvesztés következhet be, amely visszacsatolás
-nélkül nem érzékelhető.
-\cite{Stepper-Fundamentals,Stepper-Microstepping} \\
+nélkül nem érzékelhető
+\cite{Stepper-Fundamentals,Stepper-Microstepping}. \\
 
 A léptetőmotorok további előnye a gerjesztett állapotban
 rendelkezésre álló tartónyomaték. Változatlan tekercsgerjesztés
@@ -245,16 +245,16 @@ A motor külső terhelés esetén is képes megtartani a
 szöghelyzetét a tartónyomaték határáig, aktív
 pozíciószabályozás nélkül. A terhelés hatására
 azonban statikus pozícióshiba alakulhat ki a terheletlen 
-szögpozícióhoz képest.
-\cite{Stepper-Fundamentals,Stepper-Microstepping} \\
+szögpozícióhoz képest
+\cite{Stepper-Fundamentals,Stepper-Microstepping}. \\
 
 A léptetőmotorok nyomaték-fordulatszám jelleggörbéjére
 jellemző, hogy a fordulatszám növekedésével csökken
 a rendelkezésre álló nyomaték. A motor kiválasztása
 és vezérlése során ezért a tartónyomaték mellett
 a fordulatszámfüggő dinamikus nyomatékhatárokat
-is figyelembe kell venni.
-\cite{Stepper-Fundamentals} 
+is figyelembe kell venni
+\cite{Stepper-Fundamentals}. 
 
 A teljes lépésekben történő vezérlés kis fordulatszámon
 egyenetlen mozgást és mechanikai rezgéseket eredményezhet.
@@ -264,8 +264,8 @@ A szögfelbontás növelése azonban nem eredményezi
 a pozicionálási pontosság arányos javulását, mivel
 a tényleges szöghelyzetet a súrlódás, a külső
 terhelőnyomaték, a motor mágneses tulajdonságai
-és az áramszabályozás pontossága is befolyásolja.
-\cite{Stepper-Fundamentals,Stepper-Microstepping} \\
+és az áramszabályozás pontossága is befolyásolja
+\cite{Stepper-Fundamentals,Stepper-Microstepping}. \\
 
 A léptetőmotorok meghajtása a tekercsek megfelelő
 sorrendű gerjesztésével és a tekercsáramok szabályozásával
@@ -273,7 +273,7 @@ valósítható meg. Az erre a célra elérhető integrált
 motorvezérlők a vezérlési feladatok jelentős részét
 átveszik, egyszerűsítve a hardveres és szoftveres
 megvalósítást. A léptetőmotorok további előnye a
-jellemzően alacsony beszerzési költség.
+jellemzően alacsony beszerzési költség
 \cite{TUM-WARR}.
 
 \subsubsection{Kefés egyenáramú motorok}
@@ -283,20 +283,20 @@ a mechanikus kommutációból adódó egyszerű meghajtás.
 A kommutáció a kefék és a kommutátor segítségével
 mechanikusan történik, így annak megvalósításához
 nincs szükség a forgórész szöghelyzetének elektronikus
-meghatározására vagy külön kommutációs algoritmusra.
-\cite{Brushed-DC-Fundamentals}
+meghatározására vagy külön kommutációs algoritmusra
+\cite{Brushed-DC-Fundamentals}.
 
 Az állandó mágneses gerjesztésű kefés egyenáramú motorok
 további előnye a nyomaték egyszerű szabályozhatósága,
 mivel a kifejtett elektromágneses nyomaték közel egyenesen
 arányos a motorárammal:
 \begin{equation}
-    M = k_M I,
+    M = k_M I
 \end{equation}
 
 ahol $k_M$ a motor nyomatékállandója, $I$ pedig
-a motoráram.
-\cite{Maxon-Motor-Characteristics} \\
+a motoráram
+\cite{Maxon-Motor-Characteristics}. \\
 
 A motor álló helyzetben is képes nyomatékot kifejteni,
 azonban a léptetőmotorokkal ellentétben állandó
@@ -309,8 +309,8 @@ a külső terhelőnyomaték ellensúlyozását.
 A pontos pozicionálás és pozíciótartás így
 szöghelyzet-visszacsatolást igényel, ami a
 léptetőmotorok nyílt hurkú vezérléséhez képest
-növeli a szabályozás szoftveres komplexitását.
-\cite{DC-Servo-Control} \\
+növeli a szabályozás szoftveres komplexitását
+\cite{DC-Servo-Control}. \\
 
 Állandó kapocsfeszültség mellett a motor
 nyomaték-fordulatszám jelleggörbéje közel lineáris.
@@ -323,24 +323,24 @@ Ebben az üzemállapotban a forgásból eredő indukált
 feszültség hiánya miatt jelentős motoráram alakulhat ki.
 A blokkolási nyomaték tartós fenntartása ezért
 a motor termikus terhelhetősége miatt általában
-nem lehetséges.
-\cite{Maxon-Motor-Characteristics}
+nem lehetséges
+\cite{Maxon-Motor-Characteristics}.
 
 A motor fordulatszáma a kapocsfeszültség
 változtatásával befolyásolható, forgásiránya pedig
 a feszültség polaritásának megfordításával
 módosítható. A kétirányú meghajtás egyetlen
 H-híddal megvalósítható, ami viszonylag egyszerű
-motorvezérlő elektronika kialakítását teszi lehetővé.
-\cite{Brushed-DC-Fundamentals} \\
+motorvezérlő elektronika kialakítását teszi lehetővé
+\cite{Brushed-DC-Fundamentals}. \\
 
 A kefés egyenáramú motorok előnye a jellemzően
 alacsony beszerzési költség és a széles körű elérhetőség.
 Hátrányuk azonban a mechanikus kommutációból eredő
 elektromágneses zavarkibocsátás, amely az antennakövető
 rendszer rádiókommunikációs egységeinek és érzékelőinek
-működését is befolyásolhatja.
-\cite{Brushed-DC-Fundamentals,BLDC-Fundamentals-Comparison}
+működését is befolyásolhatja
+\cite{Brushed-DC-Fundamentals,BLDC-Fundamentals-Comparison}.
 
 \subsubsection{Kefe nélküli egyenáramú motorok és
 állandó mágneses szinkronmotorok}
@@ -353,8 +353,8 @@ az állórész tekercseinek elektronikus gerjesztésével
 létrehozott forgó mágneses teret követik.
 A két motortípus elsősorban az indukált feszültség
 jelalakjában és az alkalmazott vezérlési módszerekben
-különbözik.
-\cite{BLDC-Fundamentals-Comparison,PMSM-Sensorless-FOC} \\
+különbözik
+\cite{BLDC-Fundamentals-Comparison,PMSM-Sensorless-FOC}. \\
 
 A kefés egyenáramú motorokhoz hasonlóan a BLDC
 és PMSM motorok is képesek álló helyzetben
@@ -369,8 +369,8 @@ tartósan képesek a névleges nyomaték leadására,
 felette azonban a rendelkezésre álló nyomaték csökken.
 A széles üzemi fordulatszám-tartomány
 és a kis forgórész-tehetetlenség kedvező dinamikai
-tulajdonságokat biztosít.
-\cite{BLDC-Fundamentals-Comparison} \\
+tulajdonságokat biztosít
+\cite{BLDC-Fundamentals-Comparison}. \\
 
 A BLDC és PMSM motorok jellemzően háromfázisú
 kialakításúak, amelyekben az állórész három
@@ -396,14 +396,14 @@ mezőorientált szabályozással (FOC) csökkenthető,
 egyenletesebb motormozgást biztosítva. Ennek megvalósítása
 azonban a fázisáramok mérését és összetettebb szabályozási
 algoritmust igényel, tovább növelve a motorvezérlés
-hardveres és szoftveres komplexitását.
-\cite{BLDC-Fundamentals-Comparison,PMSM-Sensorless-FOC} \\
+hardveres és szoftveres komplexitását
+\cite{BLDC-Fundamentals-Comparison,PMSM-Sensorless-FOC}. \\
 
 A BLDC és PMSM motorok további hátránya, hogy
 a motor és a hozzá tartozó vezérlőelektronika
 együttes beszerzési költsége jellemzően magasabb
-a kefés egyenáramú motorokénál.
-\cite{BLDC-Fundamentals-Comparison}
+a kefés egyenáramú motorokénál
+\cite{BLDC-Fundamentals-Comparison}.
 
 \subsubsection{Motortípus kiválasztása}
 \label{subsec:motor-valasztas-irkut}
@@ -518,7 +518,7 @@ alkalmas a H-híd, amely két félhídból, összesen négy
 teljesítménykapcsolóból áll. A teljesítménykapcsolók
 általában MOSFET-ek, amelyek segítségével a motor
 mindkét kivezetése a pozitív tápfeszültségre vagy
-a földpotenciálra kapcsolható. \cite{Brushed-DC-Fundamentals}
+a földpotenciálra kapcsolható~\cite{Brushed-DC-Fundamentals}.
 
 A H-híd felépítését és a különböző kapcsolási
 állapotokhoz tartozó áramutakat a \ref{fig:h-bridge}.
@@ -576,8 +576,8 @@ A motor tekercseinek induktivitása miatt a motoráram
 a teljesítménykapcsolók kikapcsolásakor nem szűnik meg
 pillanatszerűen. Emiatt a kapcsolási állapotok közötti
 átmenet során is biztosítani kell az áram folytonos
-útját. Erre szolgálnak a MOSFET-ek testiódái.
-\cite{TI-Current-Recirculation}
+útját. Erre szolgálnak a MOSFET-ek testiódái
+\cite{TI-Current-Recirculation}.
 
 A H-híd vezérlése során el kell kerülni az azonos
 félhídban elhelyezkedő felső és alsó tranzisztor
@@ -590,8 +590,8 @@ véges kapcsolási ideje miatt az egyik tranzisztor
 kikapcsolása és a másik bekapcsolása között holtidőt
 (dead time) kell biztosítani. Ez idő alatt az adott
 félhíd mindkét tranzisztora kikapcsolt állapotban van,
-a motoráram pedig a diódákon keresztül folyhat tovább.
-\cite{TI-Current-Recirculation}
+a motoráram pedig a diódákon keresztül folyhat tovább
+\cite{TI-Current-Recirculation}.
 
 \subsubsection{PWM-vezérlés}
 
@@ -606,7 +606,7 @@ A PWM-jel kitöltési tényezője az aktív állapot
 időtartamának és a periódusidőnek a hányadosa:
 
 \begin{equation}
-    D = \frac{t_{\mathrm{ON}}}{T},
+    D = \frac{t_{\mathrm{ON}}}{T}
 \end{equation}
 ahol $t_{\mathrm{ON}}$ az aktív állapot időtartama,
 $T$ pedig a PWM-jel periódusideje.\\
@@ -615,10 +615,10 @@ Amennyiben a motor kapocsfeszültsége a tápfeszültség
 és a nulla feszültség között váltakozik, a kapcsolási
 veszteségeket elhanyagolva az átlagos kapocsfeszültség:
 \begin{equation}
-    U_{\mathrm{avg}} = D \cdot U_{\mathrm{táp}}.
+    U_{\mathrm{avg}} = D \cdot U_{\mathrm{táp}}
 \end{equation}
 A kitöltési tényező változtatásával így befolyásolható
-a motor fordulatszáma\cite{Brushed-DC-Fundamentals}. \\
+a motor fordulatszáma~\cite{Brushed-DC-Fundamentals}. \\
 
 A motor tekercseinek induktivitása miatt a periodikusan
 változó kapocsfeszültség ellenére a motoráram nem
@@ -629,7 +629,7 @@ egyenlete:
 \begin{equation}
 \label{eq:brushed_dc_motor_voltage_equation}
     u_M = R_M i_M + L_M \frac{\mathrm{d}i_M}{\mathrm{d}t}
-    + k_E \omega,
+    + k_E \omega
 \end{equation}
 ahol $R_M$ a motor tekercselésének ellenállása,
 $L_M$ az induktivitása, $i_M$ a motoráram,
@@ -646,8 +646,8 @@ A motoráram leépülésének sebessége a H-híd inaktív
 szakaszban alkalmazott kapcsolási állapotától függ.
 Az áram-visszavezetés két alapvető módja a lassú
 áramleépítés (slow decay) és a gyors áramleépítés
-(fast decay).
-\cite{TI-Current-Recirculation}
+(fast decay)
+\cite{TI-Current-Recirculation}.
 
 Lassú áramleépítés esetén a H-híd két felső vagy két
 alsó tranzisztorának bekapcsolásával a motor kapcsai
@@ -663,8 +663,8 @@ a motor kapcsain, amely gyorsabb áramcsökkenést
 eredményez. Az áram a megfelelő tranzisztorokon
 vagy azok testdiódáin keresztül folyik tovább,
 miközben energia kerülhet vissza a tápellátásba.
-Ezzel nyomaték gyors változtatása valóstható meg.
-\cite{TI-Current-Recirculation}
+Ezzel nyomaték gyors változtatása valóstható meg
+\cite{TI-Current-Recirculation}.
 
 A H-híd áramlecsengési módjait a \ref{fig:h-bridge-decay} ábra szemlélteti:
 \begin{figure}[H]
@@ -698,8 +698,8 @@ Kefés egyenáramú motorok esetében a szakirodalom
 4--20~kHz közötti PWM-frekvenciát javasol.
 Az optimális kapcsolási frekvencia azonban az alkalmazott
 motor villamos paramétereitől, valamint a motorvezérlő
-áramkör kapcsolási és termikus tulajdonságaitól függ.
-\cite{Brushed-DC-Fundamentals}
+áramkör kapcsolási és termikus tulajdonságaitól függ
+\cite{Brushed-DC-Fundamentals}.
 
 \subsubsection{Motorindítás és áramkorlátozás}
 A kefés egyenáramú motorok indításakor a forgórész
@@ -725,8 +725,8 @@ eredő indukált feszültség, amelynek hatására
 a motoráram csökken. Az indítás során kialakuló
 áramcsúcs azonban jelentősen meghaladhatja a motor
 névleges áramát, jelentős igénybevételnek téve ki
-a motorvezérlő áramkört és a tápellátást.
-\cite{TI-Integrated-Current-Sensing}
+a motorvezérlő áramkört és a tápellátást
+\cite{TI-Integrated-Current-Sensing}.
 
 Az indítási áram csökkentésének egyik lehetősége
 a PWM-jel kitöltési tényezőjének fokozatos növelése
@@ -764,8 +764,8 @@ integrált áramméréssel rendelkező motorvezérlő
 áramkörökkel. Ezek alkalmazásával csökkenthető
 a külső alkatrészek száma, az árammérésből
 adódó teljesítményveszteség és az áramkör
-helyigénye.
-\cite{TI-Integrated-Current-Sensing}
+helyigénye
+\cite{TI-Integrated-Current-Sensing}.
 
 A motoráram korlátozása hardveresen és szoftveresen
 egyaránt megvalósítható. Hardveres áramkorlátozás
@@ -774,8 +774,8 @@ referenciaértékkel hasonlítják össze. A beállított
 áramhatár elérésekor a motorvezérlő automatikusan
 áramleépítési állapotba kapcsolja a H-hidat.
 Az áram csökkenését követően a meghajtás ismét
-aktívvá válik.
-\cite{TI-Current-Regulation}
+aktívvá válik
+\cite{TI-Current-Regulation}.
 
 Szoftveres áramkorlátozás esetén a mikrokontroller
 feldolgozza az árammérésből származó jelet, és
@@ -801,8 +801,8 @@ motor forgásirányával ellentétes elektromágneses
 nyomatékot kell létrehozni.
 
 A villamos fékezés három alapvető módja a generátoros,
-a dinamikus és az ellenáramú fékezés.
-\cite{DC-Machines-and-Drives}
+a dinamikus és az ellenáramú fékezés
+\cite{DC-Machines-and-Drives}.
 
 A motor meghajtásának megszüntetésével szabadonfutás
 (coast) valósítható meg. Ebben az esetben a H-híd
@@ -810,8 +810,8 @@ mind a négy tranzisztora kikapcsolt állapotba kerül.
 A motoráram leépülését követően a motor lassulását
 elsősorban a súrlódás és a külső terhelőnyomaték
 határozza meg. A szabadonfutás során nem történik
-aktív villamos fékezés.
-\cite{Brushed-DC-Fundamentals}
+aktív villamos fékezés
+\cite{Brushed-DC-Fundamentals}.
 
 \paragraph{Dinamikus fékezés}
 
@@ -819,8 +819,8 @@ Dinamikus fékezés során a motor kapcsait leválasztják
 a tápfeszültségről, majd ellenálláson keresztül
 összekapcsolják. H-hidas meghajtás esetén ez külső
 ellenállás nélkül, a két felső vagy a két alsó
-tranzisztor egyidejű bekapcsolásával is megvalósítható.
-\cite{Brushed-DC-Fundamentals,TI-Current-Recirculation}
+tranzisztor egyidejű bekapcsolásával is megvalósítható
+\cite{Brushed-DC-Fundamentals,TI-Current-Recirculation}.
 
 A forgó motorban keletkező indukált feszültség
 áramot hoz létre a kialakuló zárt áramhurokban.
@@ -832,10 +832,10 @@ Az induktív tranziens lezajlását követően a
 fékezőáram közelítő értéke:
 
 \begin{equation}
-    I_M = -\frac{k_E \omega}{R_M + R_{\mathrm{fék}}},
+    I_M = -\frac{k_E \omega}{R_M + R_{\mathrm{fék}}}
 \end{equation}
 ahol $R_{\mathrm{fék}}$ a motor tekercselésén kívüli
-áramhurok eredő ellenállása. \cite{DC-Machines-and-Drives}
+áramhurok eredő ellenállása~\cite{DC-Machines-and-Drives}.
 
 A fordulatszám csökkenésével az indukált feszültség,
 ezáltal a fékezőáram és a fékezőnyomaték is csökken, 
@@ -854,8 +854,8 @@ ellenállásain alakul hővé.
 Ellenáramú fékezés során a motor forgása közben
 a kapocsfeszültség polaritását megfordítják.
 Az áram irányának megváltozását követően a motor
-a forgásirányával ellentétes nyomatékot fejt ki.
-\cite{DC-Machines-and-Drives}
+a forgásirányával ellentétes nyomatékot fejt ki
+\cite{DC-Machines-and-Drives}.
 
 A motorra kapcsolt feszültség és a forgásból eredő
 indukált feszültség ebben az üzemállapotban együttesen
@@ -863,7 +863,7 @@ növeli a fékezőáram nagyságát. Az induktív tranziens
 elhanyagolásával a motoráram közelítő értéke:
 
 \begin{equation}
-    I_M = \frac{-U_M - k_E \omega}{R_M}.
+    I_M = \frac{-U_M - k_E \omega}{R_M}
 \end{equation}
 A kialakuló áram nagysága akár a motor blokkolási
 áramát is meghaladhatja, ezért ellenáramú fékezés
@@ -883,8 +883,8 @@ ami jelentős termikus igénybevételt eredményezhet.
 \paragraph{Generátoros fékezés}
 Generátoros fékezés során a motor mechanikai
 energiájának egy része villamos energiává alakul,
-amely visszatáplálható a tápellátásba.
-\cite{DC-Machines-and-Drives}
+amely visszatáplálható a tápellátásba
+\cite{DC-Machines-and-Drives}.
 
 Amennyiben a motorban keletkező indukált feszültség
 meghaladja a motorra kapcsolt átlagos kapocsfeszültséget,
@@ -899,13 +899,13 @@ megemelkedhet, veszélyeztetve az elektronikai
 alkatrészek működését. A motorvezérlő elektronika
 és a tápellátás kialakítása során ezért figyelembe
 kell venni a visszatáplálásból eredő túlfeszültség
-lehetőségét.
-\cite{TI-Motor-Voltage-Surge}
+lehetőségét
+\cite{TI-Motor-Voltage-Surge}.
 
 \paragraph{Összesítés}
 
 A bemutatott fékezési módok nyomaték-fordulatszám
-jelleggörbéit a \ref{fig:fekezesi-modok}. ábra szemlélteti.
+jelleggörbéit a \ref{fig:fekezesi-modok}. ábra szemlélteti:
 
 \begin{figure}[H]
     \centering
@@ -1073,8 +1073,8 @@ Ezek gyakran integrált árammérési, áramkorlátozási
 és diagnosztikai funkciókkal is rendelkeznek,
 csökkentve az áramkör helyigényét és komplexitását.
 Alkalmazhatóságukat elsősorban a megengedett
-áramterhelés és a termikus tulajdonságok határozzák meg.
-\cite{TI-Motor-Driver-Integration}
+áramterhelés és a termikus tulajdonságok határozzák meg
+\cite{TI-Motor-Driver-Integration}.
 
 \subsubsection{Elektromágneses zavarok csökkentése}
 
@@ -1087,5 +1087,5 @@ kommunikációs áramkörök megbízható működése érdekében.
 
 A zavarok a motor kapcsai közé kapcsolt kondenzátorral,
 a motorvezetékek sodrásával, valamint megfelelő
-áramköri huzalozással és szűréssel mérsékelhetők.
-\cite{TI-Motor-EMI,TI-Motor-Driver-Layout}
+áramköri huzalozással és szűréssel mérsékelhetők
+\cite{TI-Motor-EMI,TI-Motor-Driver-Layout}.

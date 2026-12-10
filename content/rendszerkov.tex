@@ -13,7 +13,7 @@ az azimuth és az elevációs tengelyekre.
 A követlemények becslésének alapját két rakétarepülés
 adatai képezik: az Aurora rakéta 2025-ös EuRoC veresenyen végrehajtott repülése,
 valamint az Eclipse rakéte integrált repülési teszte (Integrated Flight Test, IFT).
-Az adatokat a CATS fedélzeti elektronika rögzítette.\cite{cats-vega}
+Az adatokat a CATS fedélzeti elektronika rögzítette. \cite{cats-vega}
 
 A rendelkezésre álló magasság, sebesség, GNSS és inerciális adatokból
 lett a rakéta pályája megbecsülve, majd különböző földiállomások
@@ -40,9 +40,9 @@ Az alábbi közelítés lett alkalmazva a vizsgált távolságokon:
 
 \begin{align}
     E(t) &= R_{\mathrm{F}}\cos\varphi_0
-    \bigl(\lambda(t)-\lambda_0\bigr), \\
+    \bigl(\lambda(t)-\lambda_0\bigr) \\
     N(t) &= R_{\mathrm{F}}
-    \bigl(\varphi(t)-\varphi_0\bigr),
+    \bigl(\varphi(t)-\varphi_0\bigr)
 \end{align}
 
 ahol $\lambda$ és $\varphi$ a radiánban megadott
@@ -173,7 +173,7 @@ relatív helyvektor:
         x_{\mathrm{rel}}(t) \\
         y_{\mathrm{rel}}(t) \\
         z_{\mathrm{rel}}(t)
-      \end{bmatrix}.
+      \end{bmatrix}
     \label{eq:kovetes-relativ-pozicio}
 \end{equation}
 
@@ -192,11 +192,11 @@ A rakéta és a földi állomás közötti vízszintes
 távolság, valamint annak idő szerinti deriváltja:
 \begin{align}
     d_{\mathrm{rel}}
-    &= \sqrt{x_{\mathrm{rel}}^2+y_{\mathrm{rel}}^2},
+    &= \sqrt{x_{\mathrm{rel}}^2+y_{\mathrm{rel}}^2}
     \label{eq:kovetes-vizszintes-tavolsag}\\
     \dot{d}_{\mathrm{rel}}
     &= \frac{x_{\mathrm{rel}}v_x+y_{\mathrm{rel}}v_y}
-    {d_{\mathrm{rel}}}.
+    {d_{\mathrm{rel}}}
     \label{eq:kovetes-vizszintes-sebesseg}
 \end{align}
 
@@ -209,11 +209,11 @@ A két szög $d_{\mathrm{rel}}>0$ esetén:
 \begin{align}
     \theta
     &= \arctan\left(\frac{z_{\mathrm{rel}}}
-    {d_{\mathrm{rel}}}\right),
+    {d_{\mathrm{rel}}}\right)
     \label{eq:kovetes-elevacio}\\
     \psi
     &= \operatorname{atan2}
-    (y_{\mathrm{rel}},x_{\mathrm{rel}}).
+    (y_{\mathrm{rel}},x_{\mathrm{rel}})
     \label{eq:kovetes-azimut}
 \end{align}
 
@@ -223,11 +223,11 @@ a követéshez szükséges szögsebességek:
     \dot{\theta}
     &= \frac{d_{\mathrm{rel}}v_z-
     z_{\mathrm{rel}}\dot{d}_{\mathrm{rel}}}
-    {d_{\mathrm{rel}}^2+z_{\mathrm{rel}}^2},
+    {d_{\mathrm{rel}}^2+z_{\mathrm{rel}}^2}
     \label{eq:kovetes-elevacios-szogsebesseg}\\
     \dot{\psi}
     &= \frac{x_{\mathrm{rel}}v_y-y_{\mathrm{rel}}v_x}
-    {x_{\mathrm{rel}}^2+y_{\mathrm{rel}}^2}.
+    {x_{\mathrm{rel}}^2+y_{\mathrm{rel}}^2}
     \label{eq:kovetes-azimut-szogsebesseg}
 \end{align}
 
@@ -238,12 +238,12 @@ differencia alkalmazásával határozhatók meg:
     \ddot{\theta}(t)
     &\approx
     \frac{\dot{\theta}(t+\Delta t)-
-    \dot{\theta}(t-\Delta t)}{2\Delta t},
+    \dot{\theta}(t-\Delta t)}{2\Delta t}
     \label{eq:kovetes-elevacios-szoggyorsulas}\\
     \ddot{\psi}(t)
     &\approx
     \frac{\dot{\psi}(t+\Delta t)-
-    \dot{\psi}(t-\Delta t)}{2\Delta t}.
+    \dot{\psi}(t-\Delta t)}{2\Delta t}
     \label{eq:kovetes-azimut-szoggyorsulas}
 \end{align}
 
@@ -400,7 +400,7 @@ gyorsítónyomaték a tehetetlenségi nyomaték és
 a szöggyorsulás szorzata:
 
 \begin{equation}
-    M_{\mathrm{gyors}}=J\alpha,
+    M_{\mathrm{gyors}}=J\alpha
 \end{equation}
 
 ahol $J$ az adott forgástengelyre vonatkozó
@@ -411,7 +411,7 @@ A gravitációs nyomaték akkor maximális, amikor
 a súlyerő merőleges az erőkarra:
 
 \begin{equation}
-    M_{\mathrm{grav,max}}=mgd,
+    M_{\mathrm{grav,max}}=mgd
 \end{equation}
 
 ahol $m$ az antenna tömege, $g$ a gravitációs
@@ -428,8 +428,8 @@ szélnyomaték:
 
 \begin{align}
     F_{\mathrm{szél}} &=
-    \frac{1}{2}\rho v^2 C_d A_{\mathrm{eff}}, \\
-    M_{\mathrm{szél}} &= F_{\mathrm{szél}}l,
+    \frac{1}{2}\rho v^2 C_d A_{\mathrm{eff}} \\
+    M_{\mathrm{szél}} &= F_{\mathrm{szél}}l
 \end{align}
 ahol $\rho$ a levegő sűrűsége, $v$ a szélsebesség,
 $C_d$ a légellenállási tényező, $A_{\mathrm{eff}}$
@@ -446,9 +446,8 @@ az alábbi értékek szolgálnak alapul:
     \item Levegősűrűség: $\rho=1{,}225~\mathrm{kg/m^3}$,
           standard légköri viszonyokat feltételezve.
     \item Légellenállási tényező: $C_d=1{,}28$,
-          az áramlásra merőleges síklap közelítésével.
+          az áramlásra merőleges síklap közelítésével. \cite{nasa-drag-coefficient}
 \end{itemize}
-\textcolor{red}{ide link?}
 
 \subsubsection{Yagi antenna nyomatékigényének becslése}
 A DIPOL ATK~10 antenna adatai és a számításhoz
@@ -643,7 +642,6 @@ hozzá. Az érzékelésből származó hibákat ezért a megengedett
 követési hibához képest kis értéken kell tartani,
 hogy a mechanikai és szabályozási pontatlanságokra
 is elegendő tartalék maradjon.
-\textcolor{red}{egyertelmu h a max hiba a felnyilasszog?}
 
 \subsubsection{Antenna orientációjának érzékelése}
 \label{Req-Antenna-Orientacio}
@@ -673,8 +671,8 @@ megoldásokhoz hasonlóan ezért biztosítani kell az antenna
 forgástengelyeinek közvetlen szöghelyzetméréséhez
 szükséges érzékelők csatlakoztatási lehetőségét,
 amennyiben a motoroldali visszacsatolással nem
-érhető el a szükséges pozicionálási pontosság. 
-\ref{antenna-irany-meghatarozasa-szogfelbontasa}
+érhető el a szükséges pozicionálási pontosság
+(\ref{antenna-irany-meghatarozasa-szogfelbontasa}).
 
 \subsubsection{A követőállomás helyének meghatározása}
 A \ref{kezdeti-helyzet-szenzor-irodalom} alfejezetben
@@ -695,13 +693,12 @@ adódó szögeltérés:
 \begin{equation}
     \Delta\gamma =
     \arctan\left(\frac{5}{750}\right)
-    \approx 0{,}38^\circ.
+    \approx 0{,}38^\circ
 \end{equation}
 Ez az eltérés az antenna félnyílásszögeihez képest
 kis érték, ezért a követőállomás helymeghatározásának
 megengedett hibája vízszintes és függőleges irányban
 egyaránt 5~m.
-\textcolor{red}{ez megfelelp indok?}
 
 \subsubsection{Követelmények összefoglalása}
 
@@ -823,7 +820,6 @@ adattároló hiányában is rendelkezésre álljanak.
 A belső memóriának emellett a kivehető adattároló
 hiányában is lehetővé kell tennie korlátozott
 mennyiségű adat mentését.
-\textcolor{red}{konkrét mennyiséget meghatározni?}
 
 \subsection{Tápellátási követelmények}
 \label{subsec:req-aramfelvetel}
@@ -867,7 +863,7 @@ méretezési áram:
     = 2 \cdot 10~\mathrm{A}
     + \frac{5~\mathrm{V} \cdot 5~\mathrm{A}}
            {12~\mathrm{V} \cdot 0{,}9}
-    \approx 22{,}31~\mathrm{A}.
+    \approx 22{,}31~\mathrm{A}
 \end{equation}
 
 A 12~V-os bemeneti tápút rövid idejű méretezési

@@ -21,13 +21,11 @@ elektronikai egységek csatlakoztatását.
 
 A hardvertervezés eredményeként mindkét
 nyomtatott áramköri panel két változatának
-terve elkészült. Az első hardververzió
-legyártása, beültetése és élesztése során
-feltárt hibákat és hiányosságokat
-a második hardververzió tervezése során
-sikerült javítani. A második hardververzió
-gyártására, élesztésére és tesztelésére
-azonban a szakdolgozat keretében nem került sor.
+terve elkészült. Az első hardververzió legyártása, 
+beültetése és élesztése során feltárt 
+hibák és hiányosságok javítására készült el a második 
+hardververzió, amelynek gyártása
+nem valósult meg a szakdolgozat keretében.
 
 Az első hardververzión a kifejlesztett tesztszoftver
 segítségével végzett vizsgálatok igazolták az egyik
@@ -39,15 +37,19 @@ adatok rögzítésére. Emellett kialakításra
 került a motoráram és a tápfeszültség mérése,
 valamint az ezekre épülő szoftveres védelem.
 
-A tesztelés során feltárt hibák és mérési
-eltérések további vizsgálatokat igényelnek,
-különös tekintettel a motorvezérlő kimeneti
-PWM-kitöltési tényezőjére és a motorárammérés
-pontosságára.
-
-\textcolor{red}{A konkrét mérési eredmények,
-az elért értékek és a tapasztalt eltérések
-értékelése.}
+A tesztek során a motorvezérlő kimeneti és bemeneti
+PWM-kitöltési tényezője között eltérés mutatkozott.
+Adott kapcsolási frekvencia mellett közel állandó
+pozitív eltérés volt megfigyelhető, amelynek mértéke
+a kapcsolási frekvencia csökkentésével mérséklődött.
+A jelenség pontos okának meghatározása további
+vizsgálatokat igényel.
+Az oszcilloszkópos mérésekből meghatározott és
+a szoftver által számított fordulatszámértékek
+jó egyezést mutattak. Az árammérési lánc
+alapvető működése ellenőrizhető volt,
+pontosságának meghatározása azonban további
+vizsgálatokat igényel.
 
 Összességében a szakdolgozat eredményeként elkészült
 az antennakövető rendszer elektronikai prototípusa,
@@ -63,9 +65,11 @@ antennakövetés megvalósításához.
 
 A fejlesztés következő lépése az első hardververzión
 tapasztalt mérési eltérések és működési hibák
-további vizsgálata, azok okainak feltárása,
-valamint a szükséges hardveres és szoftveres
-javítások elvégzése.
+okainak feltárása, valamint a szükséges hardveres
+és szoftveres javítások elvégzése.
+Ennek része a kimeneti PWM-kitöltési tényező
+eltérésének részletesebb vizsgálata, az árammérési
+lánc kalibrálása és pontosságának ellenőrzése.
 
 Ezt követően kerülhet sor a második hardververzió
 legyártására, beültetésére és élesztésére.
@@ -89,7 +93,7 @@ pontossága.
 Az automatikus antennakövetés megvalósításához
 szükséges továbbá a földi állomás földrajzi
 helyzetének és az antenna kezdeti tájolásának
-meghatározása. A mechanikai integrációját követően 
+meghatározása. A mechanikai integrációt követően
 ellenőrizhető az érzékelők
 és a kommunikációs egységek működése, valamint
 vizsgálható a motorok által keltett elektromágneses

@@ -47,15 +47,18 @@ A megépített elektronika működésének  vizsgálata oszcilloszkópos
 mérésekkel és a naplózott adatok kiértékelésével történt.
 
 Az üresjárati vizsgálatok igazolták a motor
-kétirányú meghajtásának és fordulatszám vezérlésének
+kétirányú meghajtásának és fordulatszám-vezérlésének
 működését.
-Az enkóderjelekből szoftveresen
-meghatározott fordulatszámok jó egyezést mutattak
-az oszcilloszkópos mérések eredményeivel.
-A vizsgálatok során ugyanakkor eltérések
-mutatkoztak a motorvezérlő kimeneti kitöltési
-tényezőjénél, amelyek további vizsgálatot igényelnek.
-\textcolor{red}{Vizsgalat utan ujranezni} \\
+Az enkóderjelekből szoftveresen meghatározott
+fordulatszámok jó egyezést mutattak az oszcilloszkópos
+mérések eredményeivel.
+A motorvezérlő kimeneti kitöltési tényezőjénél
+tapasztalt pozitív eltérés a kapcsolási frekvencia
+csökkentésével mérsékelhető volt.
+Az árammérési lánc alapvető működése ellenőrizhető
+volt, azonban az árammérés pontosságának meghatározása
+és a kimeneti kitöltési tényező eltérésének okfeltárása
+további vizsgálatokat igényel. \\
 
 Az elért eredmények alapot biztosítanak az
 elektronikai rendszer további teszteléséhez és
@@ -71,7 +74,6 @@ antennakövetési algoritmusok megvalósításához.
 % Abstract in English
 %----------------------------------------------------------------------------
 \chapter*{Abstract}\addcontentsline{toc}{chapter}{Abstract}
-\vfill
 \selectthesislanguage
 
 \newcounter{romanPage}
@@ -122,10 +124,14 @@ bidirectional motor drive and motor speed control.
 The rotational speeds calculated from the encoder
 signals by the software showed good agreement
 with the results of the oscilloscope measurements.
-However, discrepancies were observed in the motor
-driver's output PWM duty cycle, requiring further
-investigation.
-\textcolor{red}{Revise after further testing.}\\
+The positive deviation observed in the motor
+driver's output PWM duty cycle was reduced
+by decreasing the switching frequency.
+The basic operation of the current measurement
+chain was verified. However, determining the
+accuracy of the current measurement and identifying
+the cause of the output duty cycle deviation
+require further investigation.\\
 
 The results provide a foundation for further
 testing and development of the electronic system,

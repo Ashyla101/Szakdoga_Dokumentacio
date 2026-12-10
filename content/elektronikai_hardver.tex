@@ -33,7 +33,7 @@ rendelkező változata került kiválasztásra.
 Az azonos motorok alkalmazása lehetővé teszi
 a meghajtó és vezérlőinterfészek egységes
 kialakítását, egyszerűsítve az elektronikai rendszer
-tervezését. \cite{nfp36gp555}\\
+tervezését~\cite{nfp36gp555}.\\
 
 
 A kiválasztott motor főbb műszaki jellemzőit a
@@ -104,7 +104,7 @@ DRV8244-Q1 típusú integrált H-hidas motorvezérlője
 került kiválasztásra. A motorvezérlő család
 változatai közül a beszerzés időpontjában elérhető,
 SPI interfésszel rendelkező DRV8244SQDGQRQ1
-változat lett alkalmazva \cite{drv8244}.
+változat lett alkalmazva~\cite{drv8244}.
 
 Az áramkör főbb műszaki jellemzőit a
 \ref{tab:drv8244-parameterek}. táblázat foglalja össze:
@@ -291,7 +291,6 @@ táblázat foglalja össze:
         \hline
     \end{tabular}
 \end{table}
-\textcolor{red}{ennyi eleg?}
 
 
 \subsection{Visszacsatoláshoz használt érzékelők kiválasztása}
@@ -338,7 +337,7 @@ csatlakoztatását is biztosítani kell (lásd a \ref{Req-Antenna-Orientacio}.~a
 A kiválasztott motorok kétcsatornás, Hall-effektuson
 alapuló inkrementális enkóderrel rendelkeznek,
 amelyek felbontása a motor tengelyén fordulatonként
-17 impulzus \cite{nfp36gp555}.
+17 impulzus~\cite{nfp36gp555}.
 
 Négyszeres kvadratúra-kiértékelést és a beépített
 264:1 áttételű hajtóművet figyelembe véve a
@@ -348,7 +347,7 @@ szögfelbontás:
 \begin{equation}
     \Delta\varphi =
     \frac{360^\circ}{4\cdot17\cdot264}
-    \approx 0{,}0201^\circ.
+    \approx 0{,}0201^\circ
 \end{equation}
 
 A számított szögfelbontás teljesíti a korábban
@@ -416,7 +415,6 @@ mindkét forgástengely előírt mozgástartományát.
 Az alacsonyabb beszerzési költség miatt elsődlegesen
 az AS5048A típusú mágneses enkóder alkalmazása
 tervezett.
-\textcolor{red}{LINK?}
 
 Amennyiben a motorok és a teljesítményelektronika
 által keltett mágneses tér a mérés pontosságát
@@ -446,7 +444,7 @@ Az antenna kezdeti tájolásának automatikus
 meghatározásához az MPU-9250 típusú, kilenctengelyes
 IMU-modul került kiválasztásra, amely háromtengelyes
 gyorsulásmérőt, giroszkópot és magnetométert
-tartalmaz \cite{mpu9250}.
+tartalmaz~\cite{mpu9250}.
 
 Az antennára rögzített érzékelő gyorsulásmérője
 a gravitációs gyorsulás iránya alapján az eleváció,
@@ -465,7 +463,7 @@ A GNSS modul kiválasztásánál a fő szempont, hogy egy megbízható és könn
 beszerezhető modul legyen választva.
 A BME Suborbitals műhelyében egy korábbi projektből
 már rendelkezésre állt egy BZGNSS BZ251 típusú
-modul\cite{BZ251_datasheet}.
+modul~\cite{BZ251_datasheet}.
 
 A modul pontossága 1,5 méter, amely teljesíti a követőaállomás
 földrajzi helyzetének meghatározására vonatkozó követelményt.
@@ -507,7 +505,7 @@ polaritás védelmet biztosító áramkört és a hozzá tartozó komponenseket 
 A bemeneti tápágba egy SF-1206HHA3000R-2 típusú
 biztosíték került beépítésre, amelynek névleges
 árama 30~A, névleges egyenfeszültsége pedig
-50~V \cite{sf-1206}.
+50~V~\cite{sf-1206}.
 Feladata a tápellátás megszakítása rövidzár esetén így védve a teljesítményelektronikai áramkört és a motorokat. \\
 A magas névleges áram lehetővé teszi, hogy a rendszer tervezett maximális áramfelvételét 
 (\ref{subsec:req-aramfelvetel}. alfejezet)
@@ -525,7 +523,7 @@ egy külső MOSFET-eket vezérlő IC biztosítja. \\
 
 A rövid idejű feszültségtranziensek korlátozására
 SMCJ18CA típusú, kétirányú TVS-dióda került
-kiválasztásra \cite{smcj18}.
+kiválasztásra~\cite{smcj18}.
 A dióda kiegészítő védelmet biztosít
 a bemeneten, alkalmazását a vezérlő gyártója is
 javasolja bizonyos felhasználási esetekben
@@ -534,14 +532,14 @@ javasolja bizonyos felhasználási esetekben
 A kiválasztott dióda záróirányú üzemi feszültsége 18~V,
  letörési feszültségtartomán pedig 20--22,1~V. 
 Megengedett impulzus csúcsteljesítménye 1500~W  
-10/1000~$\mu$s impulzusforma mellett \cite{smcj18}.
+10/1000~$\mu$s impulzusforma mellett~\cite{smcj18}.
 A kétirányú kivitel fordított polaritású,
 névleges nagyságú tápfeszültség esetén sem hoz
 létre nyitóirányú diódaáramot, így nem akadályozza
 a MOSFET-es polaritásvédelem működését \\
 
 A bemeneti alul- és túlfeszültség, valamint a fordított polaritás elleni 
-védelmet az LTC4365ITS8-1 integrált áramkör biztosítja \cite{ltc4365}.
+védelmet az LTC4365ITS8-1 integrált áramkör biztosítja~\cite{ltc4365}.
 
 Az IC két külső, N-csatornás MOSFET-et vezérel, közös source 
 csatlakoztatással,  így biztosítva a polaritás védelmet. 
@@ -570,7 +568,7 @@ Ennek alapját a \ref{subsec:req-aramfelvetel}. alfejezetben
 12~V-on meghatározott 23~A-es rövid idejű méretezési áram adta.
 A kiválasztott STP130N6F7 típusú MOSFETEK  drain--source 
 feszültsége 60~V, adatalap szerintfi folyamatos drain áramuk
-pedig 80~A szobahőmérsékleten \cite{STP130N6F7}. 
+pedig 80~A szobahőmérsékleten~\cite{STP130N6F7}. 
 Az alkalmazás áramterhelhetőségének vizsgálata
 a vezetési veszteségekre és az ezekből eredő
 hőmérséklet-emelkedésre is kiterjedt. \\
@@ -578,14 +576,14 @@ hőmérséklet-emelkedésre is kiterjedt. \\
 A MOSFET-ek vezetési ellenállásának adatlap szerinti 
 maximális értéke $R_{\mathrm{DS(on)}}=5{,}0$~m$\Omega$,
 10~V-os gate--source feszültség és 25~$^\circ$C 
-tokhőmérséklet mellett \cite{STP130N6F7}.
+tokhőmérséklet mellett~\cite{STP130N6F7}.
 A 23~A-es méretezési áramhoz tartozó, MOSFET-enkénti 
 teljesítményveszteség: 
 \begin{equation}
     \label{eq:vedelem-mosfet-veszteseg}
     P_{\mathrm{Q}} = I_{\mathrm{max}}^2 R_{\mathrm{DS(on)}}
     = (23~\mathrm{A})^2\cdot5{,}0~\mathrm{m}\Omega
-    \approx2{,}65~\mathrm{W}.
+    \approx2{,}65~\mathrm{W}
 \end{equation}
 
 Az adatlap szerinti csomópont--környezet
@@ -597,7 +595,7 @@ szerinti veszteséggel becsült hőmérséklet-emelkedés:
     \label{eq:vedelem-mosfet-homersekletemelkedes}
     \Delta T_{\mathrm{J}} = P_{\mathrm{Q}} R_{\theta\mathrm{JA}}
     \approx2{,}65~\mathrm{W}\cdot62{,}5~\mathrm{K/W}
-    \approx165{,}6~\mathrm{K}.
+    \approx165{,}6~\mathrm{K}
 \end{equation}
 
 Ez 25~$^\circ$C környezeti hőmérséklet mellett 190.6~$^\circ$C 
@@ -615,7 +613,7 @@ egy MOSFET-en:
     \label{eq:vedelem-mosfet-meleg-veszteseg}
     P_{\mathrm{Q,100}} = I_{\mathrm{max}}^2 R_{\mathrm{DS(on)}}(100~^\circ\mathrm{C})
     = (23~\mathrm{A})^2\cdot8~\mathrm{m}\Omega
-    \approx4{,}23~\mathrm{W}.
+    \approx4{,}23~\mathrm{W}
 \end{equation}
 
 Ebből a megengedett teljes csomóponti--környezeti hőellenállás:
@@ -624,7 +622,7 @@ Ebből a megengedett teljes csomóponti--környezeti hőellenállás:
     R_{\theta\mathrm{JA,max}}
     =\frac{T_{\mathrm{J,cel}}-T_{\mathrm{A,max}}}{P_{\mathrm{Q,100}}}
     =\frac{(100-40)~\mathrm{K}}{4{,}23~\mathrm{W}}
-    \approx14{,}2~\mathrm{K/W}.
+    \approx14{,}2~\mathrm{K/W}
 \end{equation}
 
 A teljes hőút a csomópont--tok, a tok--hűtőborda és a 
@@ -638,7 +636,7 @@ hűtőborda alkalmazása esetén:
        -R_{\theta\mathrm{JC}}
        -R_{\theta\mathrm{CS}}
     = 13{,}26~\mathrm{K/W}
-       -R_{\theta\mathrm{CS}}.
+       -R_{\theta\mathrm{CS}}
 \end{equation}
 Ahol az $R_{\theta\mathrm{CS}}$ a tok--hűtőborda hőellenállása, 
 ami a hűtőborda rögzítésének módjától függően változik. 
@@ -673,7 +671,7 @@ a D7 LED jelzi. \\
 A MOSFET-ek kapujához egy-egy 10~$\Omega$-os soros ellenállás, 
 R15 és R16 kapcsolódik. A bekapcsolási feszültségfelfutatás 
 lassítását a GATE kimenet és a föld közé kapcsolt R17
-és C16 alkotta soros ág biztosítja. A védett kimeneti tápágon a C17-es 100~$\mu$F mérsékeli
+és C16 alkotta soros ág biztosítja. A védett kimeneti tápágon a C17-es 100~$\mu$F puffereli
 a bekapcsoláskor fellépő áramlökést. \\
 
 Az alul és túlfeszültségi kapcsolási küszöböket a feszültségosztó 
@@ -689,7 +687,7 @@ Ezek az alsó két ellenállás összehének felső határa:
 \begin{equation}
 R_{12}+R_{13}
     \leq\dfrac{V_{\mathrm{hiba,max}}}{I_{\mathrm{UV,max}}} =\dfrac{3~\mathrm{mV}}{10~\mathrm{nA}}
-    =300~\mathrm{k}\Omega.
+    =300~\mathrm{k}\Omega
     \label{eq:vedelem-oszto-hibakeret}
 \end{equation}
 
@@ -710,7 +708,7 @@ teljesítő 129~k$\Omega$ ellenállásösszeget választva:
            {V_{\mathrm{REF}}}
     =129~\mathrm{k}\Omega\cdot
       \frac{9-0{,}5}{0{,}5}
-    =2{,}193~\mathrm{M}\Omega.
+    =2{,}193~\mathrm{M}\Omega
     \label{eq:vedelem-r11}
 \end{equation}
 A választott szabványos ellenállásérték
@@ -727,7 +725,7 @@ a következőképpen számítható:
     =\frac{V_{\mathrm{REF}}}{V_{\mathrm{OV}}}
       (R_{11}+R_{12}+R_{13})
     =\frac{0{,}5}{14}\cdot2329~\mathrm{k}\Omega
-    \approx83{,}18~\mathrm{k}\Omega.
+    \approx83{,}18~\mathrm{k}\Omega
     \label{eq:vedelem-r13}
 \end{equation}
 A választott szabványos ellenállásérték
@@ -740,7 +738,7 @@ választott összegből és az R13 választott
 \begin{equation}
     R_{12}=(R_{12}+R_{13})-R_{13}
     =(129-82)~\mathrm{k}\Omega
-    =47~\mathrm{k}\Omega.
+    =47~\mathrm{k}\Omega
     \label{eq:vedelem-r12}
 \end{equation}
 
@@ -764,7 +762,7 @@ a következőképpen számítható \cite{ltc4365}:
     =\frac{\Delta V_{\mathrm{OUT}}}{\Delta t}
     \approx\frac{I_{\mathrm{GATE}}}{C_{16}}
     =\frac{20~\mu\mathrm{A}}{10~\mathrm{nF}}
-    =2~\mathrm{V/ms}.
+    =2~\mathrm{V/ms}
     \label{eq:vedelem-felfutasi-meredekseg}
 \end{equation}
 
@@ -773,7 +771,7 @@ Az ehhez tartozó kapacitív töltőáram:
     I_{\mathrm{inrush}}
     =C_{\mathrm{OUT,ossz}}s_{\mathrm{OUT}}
     \approx\frac{C_{\mathrm{OUT,ossz}}}{C_{16}}
-    I_{\mathrm{GATE}},
+    I_{\mathrm{GATE}}
     \label{eq:vedelem-inrush-altalanos}
 \end{equation}
 ahol $C_{\mathrm{OUT,ossz}}$ az adott
@@ -794,7 +792,7 @@ egyenletbe helyettesítve az 1040~$\mu$F-os
     \frac{(100+2\cdot470)~\mu\mathrm{F}}
          {10~\mathrm{nF}}
     \cdot20~\mu\mathrm{A}
-    =2{,}08~\mathrm{A}.
+    =2{,}08~\mathrm{A}
     \label{eq:vedelem-inrush-becsles}
 \end{equation}
 
@@ -813,7 +811,7 @@ alapján becsült felfutási idő:
     t_{\mathrm{rise}}
     \approx\frac{V_{\mathrm{IN}}}{s_{\mathrm{OUT}}}
     =\frac{12{,}6~\mathrm{V}}{2~\mathrm{V/ms}}
-    =6{,}3~\mathrm{ms}.
+    =6{,}3~\mathrm{ms}
     \label{eq:vedelem-felfutasi-ido}
 \end{equation}
 
@@ -863,7 +861,7 @@ hatása a tranzienskorlátozásra.
 
 Az LTC4365 vezérlőhöz tartozó alkatrészek
 elrendezése a gyártói adatlap ajánlásai
-alapján készült \cite{ltc4365}.
+alapján készült~\cite{ltc4365}.
 A MOSFET-ek a vezérlő közelében helyezkednek el,
 tájolásuk lehetővé teszi a hozzájuk tartozó
 hűtőbordák elhelyezését a panel azonos oldala felé.
@@ -884,14 +882,14 @@ közvetlen közelében kapott helyet.
 \label{subsec:motorok-visszataplalasa}
 A motorok fékezés közben generátoros üzemben
 működhetnek, és energiát táplálhatnak vissza
-a motorvezérlők közös tápágára \cite{drv8244}.
+a motorvezérlők közös tápágára~\cite{drv8244}.
 
 A panel blokkolja a tápforrás felé irányuló
 visszáramot, mivel a visszatáplált energia fogadására
 nem alkalmas tápforrás károsodhat. A visszatáplált
 áram ekkor a motorbusz pufferkondenzátorait tölti,
 növelve a buszfeszültséget. A feszültség korlátozására
-ezért külön fékezőág szolgál \cite{drv8244}.
+ezért külön fékezőág szolgál~\cite{drv8244}.
 
 \subsubsection{A tápforrás felé irányuló visszáram blokkolása}
 A tápforrás felé irányuló visszáram blokkolását
@@ -909,7 +907,7 @@ STP130N6F7 típusú MOSFET került kiválasztásra.
 A 60~V-os drain--source feszültséghatár tartalékot biztosít
 a névleges tápfeszültséghez képest. Az azonos típus
 alkalmazása csökkenti a panelen használt
-alkatrésztípusok számát \cite{STP130N6F7}.
+alkatrésztípusok számát~\cite{STP130N6F7}.
 
 \subsubsection{A motorbusz túlfeszültség-védelme}
 
@@ -919,7 +917,7 @@ tápfeszültség-tartománya lehetővé teszi a motorbuszról
 történő közvetlen táplálást. A beépített
 referenciafeszültség és hiszterézis egyszerűsíti
 a küszöbérzékelő áramkört. A kapcsolási határérték
-külső feszültségosztóval állítható be \cite{tlv6713}.
+külső feszültségosztóval állítható be~\cite{tlv6713}.
 
 A külső fékezőellenállás kapcsolására szintén
 STP130N6F7 típusú MOSFET szolgál, amelynek meghajtását
@@ -927,7 +925,7 @@ az UCC27511A alsó oldali kapumeghajtó végzi.
 A meghajtó biztosítja a MOSFET kapujának gyors
 töltését és kisütését, ezáltal rövidítve a
 kapcsolási átmeneteket és mérsékelve a kapcsolási
-veszteségeket \cite{STP130N6F7,ucc27511a}.
+veszteségeket~\cite{STP130N6F7,ucc27511a}.
 
 A kapumeghajtó segédtápját a TPS7A1601 állítható
 kimenetű feszültségszabályozó állítja elő. A
@@ -941,7 +939,7 @@ gate--source feszültséghez megadott vezetési
 ellenállása szolgált alapul. A motorbuszról történő
 táplálás lehetővé teszi a fékezőág működését a
 bemeneti tápforrás leválasztása után is, amíg a
-buszfeszültség elegendő \cite{tps7a16,ucc27511a,STP130N6F7}.
+buszfeszültség elegendő~\cite{tps7a16,ucc27511a,STP130N6F7}.
 
 
 \subsubsection{Kapcsolási rajz}
@@ -976,7 +974,7 @@ meg \cite{tlv6713}:
 
 \begin{equation}
     V_{\mathrm{kap}}
-    = \left(1+\frac{R_{23}}{R_{21}}\right)V_{\mathrm{IT}},
+    = \left(1+\frac{R_{23}}{R_{21}}\right)V_{\mathrm{IT}}
     \label{eq:fekezes-oszto}
 \end{equation}
 
@@ -994,7 +992,7 @@ egyenlet átrendezésével számítható:
     = R_{21}\left(\frac{V_{\mathrm{BE,cél}}}{V_{\mathrm{IT+}}}-1\right)
     = 10~\mathrm{k}\Omega
       \left(\frac{16~\mathrm{V}}{0{,}4055~\mathrm{V}}-1\right)
-    \approx 384{,}6~\mathrm{k}\Omega.
+    \approx 384{,}6~\mathrm{k}\Omega
     \label{eq:fekezes-r23}
 \end{equation}
 
@@ -1008,11 +1006,11 @@ feszültsége \cite{tlv6713}:
 \begin{align}
     V_{\mathrm{BE}}
     &= \left(1+\frac{383}{10}\right)0{,}4055~\mathrm{V}
-     \approx 15{,}94~\mathrm{V},
+     \approx 15{,}94~\mathrm{V}
     \label{eq:fekezes-bekapcsolasi-kuszob}\\
     V_{\mathrm{KI}}
     &= \left(1+\frac{383}{10}\right)0{,}400~\mathrm{V}
-     = 15{,}72~\mathrm{V}.
+     = 15{,}72~\mathrm{V}
     \label{eq:fekezes-kikapcsolasi-kuszob}
 \end{align}
 
@@ -1035,7 +1033,7 @@ csatlakozik. A töltő- és kisütőkimenetek az egyenként
 kapcsolódnak a MOSFET kapujához, korlátozva a kapu
 töltési és kisütési áramát. Az R29 jelű
 10~k$\Omega$-os lehúzóellenállás meghajtás hiányában
-biztosítja a MOSFET kikapcsolt állapotát.
+biztosítja a MOSFET kikapcsolt állapotát
 \cite{tlv6713,ucc27511a}. \\
 
 A kapumeghajtó tápellátását biztosító VDR segédtápot
@@ -1048,7 +1046,7 @@ határozható meg \cite{tps7a16}:
     V_{\mathrm{DR}}
     = 1{,}193~\mathrm{V}\left(1+\frac{R_{24}}{R_{25}}\right)
     = 1{,}193~\mathrm{V}\left(1+\frac{80{,}6}{10}\right)
-    \approx 10{,}81~\mathrm{V}.
+    \approx 10{,}81~\mathrm{V}
     \label{eq:fekezes-segedtap}
 \end{equation}
 
@@ -1094,13 +1092,13 @@ Az LM74700-Q1 vezérlő a Q4 MOSFET közelében
 helyezkedik el, így az ANODE, CATHODE és GATE
 összeköttetések rövidek. A C2 és C14 pufferkondenzátor
 a hozzá tartozó motorvezérlő közelében csatlakozik
-a motorbuszhoz \cite{lm74700,drv8244}.
+a motorbuszhoz~\cite{lm74700,drv8244}.
 
 A fékezőellenállás J9 sorkapcsa a panel szélére,
 Q3 pedig a csatlakozó közelébe került. Az IC7
 kapumeghajtó Q3 mellett helyezkedik el, így
 rövid a MOSFET kapujának töltési és kisütési
-áramútja \cite{ucc27511a}.
+áramútja~\cite{ucc27511a}.
 
 A visszáramblokkoló és a fékezőáramkör huzalozási
 tervét a \ref{fig:visszaaram-fekezo-huzalozasi-terv}. ábra szemlélteti:
@@ -1129,7 +1127,7 @@ tervét a \ref{fig:visszaaram-fekezo-huzalozasi-terv}. ábra szemlélteti:
 \subsection{5V-os tápfeszültség előálltása}
 A vezérlőpanel tápellátásához szükséges 5~V-os feszültséga 12~V-os
 bemeneti tápfeszültségből egy TPS54628 szinkron buck konverter segítségével
-állítja elő \cite{tps54628}.
+állítja elő~\cite{tps54628}.
 Az integrált áramkör 4.5--18~V bemeneti feszültségtartományba használható és
 0.76--5.5~V-ig kimeneti feszültséget képes előállítani. Legfeljebb
 6~A áram biztosítására alkalmas. Ez meghaladja az 5~V-os tápágra
@@ -1138,7 +1136,7 @@ a \ref{subsec:req-aramfelvetel}.~alfejezetben előírt 5~A-t.
 \subsubsection{Kapcsolási rajz}
 A buck konverter kapcsolási bekötésének kialakítási alapját a gyártói 
 [8.2]~ alfejezetében bemutatott tipikus alkalmazás valamint az [1. Table] megadott
-alkatrészek és értékeik adták \cite{tps54628}. A megvalósított kapcsolást a
+alkatrészek és értékeik adták~\cite{tps54628}. A megvalósított kapcsolást a
 \ref{fig:buck-konverter-kapcsolasi-rajz}. ~ábra mutatja be.
 
 Az EN engedélyező bemenet az R3 ellenálláson keresztül a bemeneti
@@ -1153,7 +1151,7 @@ A gyártó az induktivitás áramának csúcstól csúcsig mért hullámosságá
 a következő képletet adta meg \cite{tps54628}: 
 \begin{equation}
     \Delta I_{\mathrm{L}} = \frac{V_{\mathrm{OUT}}}{V_{\mathrm{IN}}}
-    \frac{V_{\mathrm{IN}}-V_{\mathrm{OUT}}}{L f_{\mathrm{SW}}}.
+    \frac{V_{\mathrm{IN}}-V_{\mathrm{OUT}}}{L f_{\mathrm{SW}}}
     \label{eq:buck-aramhullamossag}
 \end{equation}
 ahol $L$ az induktivitás értéke, $f_\mathrm{SW}$ pedig a kapcsolási frekvencia.
@@ -1162,7 +1160,7 @@ A névleges 12~V-os bemeneti és 5~V-os kimeneti feszültség,
 mellett az \eqref{eq:buck-aramhullamossag} alapján:
 \begin{equation}
     \Delta I_{\mathrm{L}} = \frac{5}{12}\frac{12-5}{3{,}3\cdot10^{-6}\cdot650000}
-    \approx1{,}36~\mathrm{A}.
+    \approx1{,}36~\mathrm{A}
     \label{eq:buck-aramhullamossag-ertek}
 \end{equation}
 
@@ -1171,7 +1169,7 @@ kimeneti terhelés a következő:
 \begin{equation}
     I_{\mathrm{L,peak}}=I_{\mathrm{OUT}}+\frac{\Delta I_{\mathrm{L}}}{2}
     =\left(5+\frac{1{,}36}{2}\right)~\mathrm{A}
-    \approx5{,}68~\mathrm{A}.
+    \approx5{,}68~\mathrm{A}
     \label{eq:buck-csucsaram}
 \end{equation}
 
@@ -1179,7 +1177,7 @@ Háromszög alakú hullámosságot feltételezve, az induktivitáson folyó ára
 \begin{equation}
     I_{\mathrm{L,RMS}}=\sqrt{I_{\mathrm{OUT}}^2+\frac{\Delta I_{\mathrm{L}}^2}{12}}
     =\sqrt{5^2+\frac{1{,}36^2}{12}}~\mathrm{A}
-    \approx5{,}02~\mathrm{A}.
+    \approx5{,}02~\mathrm{A}
     \label{eq:buck-effektiv-aram}
 \end{equation}
 
@@ -1197,7 +1195,7 @@ A \eqref{eq:buck-effektiv-aram} szerinti effektív áramérték a névleges
 
 \subsubsection{Huzalozási terv}
 A konverter huzalozási terve követte a gyártói adatlapban [10.1]~alfejezben levő irányelvek
-és a [10.2]~alfejezetben bemutatott áramköri kialakítást \cite{tps54628}. 
+és a [10.2]~alfejezetben bemutatott áramköri kialakítást~\cite{tps54628}. 
 
 A bemeneti szűrőkondenzátorak az IC-hez minnél közelebbi elhelyezését,
 így csökkentve a kapcsolási áramhurkokat. Emellett a teljesítményágban minnél szélesebb rézfelületek alkalmazását,
@@ -1217,7 +1215,7 @@ földhálózatát egy pontból lettek visszavezetve, így elkerülve a földhuro
 \subsection{Motorvezérlés}
 A két tengelynek motorjának meghajtásához a kiválasztott DRV8244SQDGQRQ1 
 (\ref{subsec:motorvezerlok-kiválasztas}) típusú integrált áramkörök kerültek 
-kiválasztásra \cite{drv8244}. 
+kiválasztásra~\cite{drv8244}. 
 A két motorvezérlő felépítése azonos és elrendezése hasonló. A meghajtók konfigurálására
 és diagnosztikai adatok kiolvasását a központi vezérlőpanel SPI-on végzi.
 Azonban a motork irányítását a további lábakon keresztül
@@ -1226,7 +1224,7 @@ történik GPIO és PWM jelek segítségével.
 \subsubsection{Kapcsolási rajz}
 Az IC-k schematikja követte a gyártói adatlapban [8.3.1.2]~alfejezetben lévő
 passzív alkatrész ajánlásokat és a [9.2]~alfejezetben bemutatott tipikus alkalmazás kapcsolási
-rajzát \cite{drv8244}. A megvalósított áramkört
+rajzát~\cite{drv8244}. A megvalósított áramkört
 a \ref{fig:drv8244-q1-kapcsolasi-rajz}.~ábra mutatja be. \\
 
 
@@ -1236,14 +1234,14 @@ Az ellenállások méretezéséhez a gyártó által [7.5.8]-ban meghatározott 
 amellyel a következő módon számolható ki az ellenálláson megjelenő feszültség:
 \begin{equation}
     V_{\mathrm{IPROPI}}=\frac{I_{\mathrm{MOTOR}}R_{\mathrm{IPROPI}}}{A_{\mathrm{IPROPI}}},
-    \qquad A_{\mathrm{IPROPI}}=4570.
+    \qquad A_{\mathrm{IPROPI}}=4570
     \label{eq:motor-ipropi-feszultseg}
 \end{equation}
 Az \eqref{eq:motor-ipropi-feszultseg} alapján $R_{\mathrm{IPROPI}}$ felső határa 10~A motoráramnál és 3,3~V névleges mérési határnál:
 \begin{equation}
     R_{\mathrm{IPROPI}}\leq\frac{V_{\mathrm{IPROPI,max}}A_{\mathrm{IPROPI}}}{I_{\mathrm{MOTOR,max}}}
     =\frac{3{,}3\cdot4570}{10}~\Omega
-    \approx1{,}51~\mathrm{k}\Omega.
+    \approx1{,}51~\mathrm{k}\Omega
     \label{eq:motor-ipropi-ellenallas}
 \end{equation}
 A számított felső határnál kisebb, 1~k$\Omega$ névleges ellenállást 
@@ -1251,7 +1249,7 @@ választottam. Ezzel a maximum10~A motoráramnál a várható névleges IPROPI-f
 \begin{equation}
     V_{\mathrm{IPROPI}}=\frac{I_{\mathrm{MOTOR}}R_{\mathrm{IPROPI}}}{A_{\mathrm{IPROPI}}}
     =\frac{10\cdot1000}{4570}~\mathrm{V}
-    \approx2{,}19~\mathrm{V}.
+    \approx2{,}19~\mathrm{V}
     \label{eq:motor-ipropi-ertek}
 \end{equation}
 amely érték megfelelő feszültségtartalékot hagy a motoráram méréshez a mikrovezérlőn. 
@@ -1282,7 +1280,7 @@ szükséges ellenőrizni, a feszültségesések és túlfeszültségek vizsgála
 
 \subsubsection{Huzalozási terv}
 A motorvezérlők huzalozási terve a gyártói [11]~fejezetében található
-irányelveket és bemutatott tipikus alkalmazás huzalozási tervét figyelembe véve készült \cite{drv8244}. 
+irányelveket és bemutatott tipikus alkalmazás huzalozási tervét figyelembe véve készült~\cite{drv8244}. 
 
 A 100~nF-os kerámia szűrökondenzátorok az IC-k tápbemenetéhez közel lettek elhelyezve,
 valamint pufferkondenzátorok szintúgy a motorvezérlőkhöz kozel kaptak helyet.  
@@ -1319,7 +1317,7 @@ Az R19-es ellenállás 100~k$\Omega$-os, az R20-as ellenállás pedig 18~k$\Omeg
 \begin{equation}
     V_{\mathrm{BAT,ADC}}=V_{\mathrm{IN}}\frac{R_{20}}{R_{19}+R_{20}}
     =14{,}20\frac{18}{100+18}~\mathrm{V}
-    \approx2{,}17~\mathrm{V}.
+    \approx2{,}17~\mathrm{V}
     \label{eq:vedelem-feszultseg-osztas}
 \end{equation}
 
@@ -1396,7 +1394,7 @@ A NYÁK rétegei a következőképpen lettek kialakítva:
     az 5~V-os tápfeszültség földhálózata szétválasztva található.
 \end{itemize}
 A teljesítményelektronikai NYÁK rézrétegeit és huzalozásukat
-a függelék \ref{fig:teljesitmeny-panel-rezretegek}.~ábrája 
+a függelék \ref{fig:pcsu2-rezretegek}.~ábrája 
 szemlélteti.
 
 \subsubsection{NYÁK elrendezése}
@@ -1466,7 +1464,7 @@ Az elsődleges tápforrás a teljesítményelektronikai
 panel 5~V-os kimenete. Ha ennek feszültsége a
 beállított küszöb alá csökken, a tápforrásválasztó
 az USB felőli bemenetre vált, amennyiben az
-USB-tápfeszültség rendelkezésre áll \cite{tps2117}.
+USB-tápfeszültség rendelkezésre áll~\cite{tps2117}.
 
 Az USB-s táplálás lehetővé teszi a vezérlőpanel
 és az \texttt{5V\_SYS} ághoz kapcsolódó érzékelők
@@ -1478,16 +1476,15 @@ kapnak tápot, ezért a rádiós vételhez ennek az
 
 A tápforrásválasztó maximum 4~A áramot 
 képes biztosítani, ami elegendő az 5V\_System tápágra
-csatlakoztatott fogyasztók kiszolgálására.
-\textcolor{red}{ide szamitas??}
+csatlakoztatott fogyasztók fogyasztók várható áramfelvételéhez 
+megfelelő tartalékot biztosít.
 
 \subsubsection{3,3~V-os tápellátás}
 A 3,3~V-os tápfeszültséget a TLV75533 típusú
 lineáris feszültségszabályozó állítja elő az
 5V\_SYS tápágból. A szabályozó fix
 3,3~V-os kimenetű, névleges kimeneti árama
-500~mA \cite{tlv755p}.
-\textcolor{red}{ide szamitas a fogyasztokrol??}
+500~mA~\cite{tlv755p}.
 
 Ha az LDO kimeneti feszültsége meghaladja a bemeneti
 feszültségét, a külső Schottky-dióda áramutat biztosít
@@ -1495,7 +1492,7 @@ a kimenet felől a bemenet felé, csökkentve az LDO-n
 keresztül folyó visszáramot. Ilyen helyzet alakulhat
 ki, ha a programozócsatlakozó felől külső 3,3~V-os
 feszültség kerül a tápágra, miközben az LDO bemeneti
-tápfeszültsége hiányzik \cite{tlv755p}.
+tápfeszültsége hiányzik~\cite{tlv755p}.
 
 
 
@@ -1515,7 +1512,7 @@ R6 és R7 ellenállásosztó határozza meg. A tipikus
     V_{\mathrm{valt}}
     = V_{\mathrm{REF}}\frac{R_6+R_7}{R_7}
     = 1~\mathrm{V}\frac{47+15{,}4}{15{,}4}
-    \approx 4{,}05~\mathrm{V}.
+    \approx 4{,}05~\mathrm{V}
     \label{eq:cu-mux-valtas-kuszob}
 \end{equation}
 
@@ -1531,11 +1528,11 @@ egy-egy 1~$\mu$F-os kerámia kondenzátor biztosítja.
 A D4 Schottky-dióda anódja a 3V3,
 katódja az 5V\_SYS tápághoz kapcsolódik.
 A két hidegítőkondenzátor és a D4 dióda a
-szabályozó közelében lett elhelyezve.
+szabályozó közelében lett elhelyezve
 \cite{tps2117,tlv755p}.
 \begin{figure}[H]
     \centering
-    \includesvg[width=\textwidth,inkscapelatex=false,inkscapearea=page]{figures/Hardware/Power_Supply_CU_Schematic}
+    \includesvg[width=0.85\textwidth,inkscapelatex=false,inkscapearea=page]{figures/Hardware/Power_Supply_CU_Schematic}
     \caption{Központi vezérlőpanel tápvonalanalai kapcsolási rajza}
     \label{fig:cu-tapvonalak-kapcsolasi-rajz}
 \end{figure}
@@ -1546,18 +1543,18 @@ A központi vezérlőpanel a \ref{subsec:mikrovez-kivalasztas}.~alfejezetben
 bemutatott STM32F446VET6 mikrovezérlő köré épül.
 A mikrovezérlő tápellátását, órajel-előállítását,
 indítását és programozását biztosító áramköröket
-a \ref{fig:mcu-rajz}.~ábra mutatja be. \\
+a \ref{fig:mcu-rajz}.~ábra mutatja be: \\
 
 \begin{figure}[H]
     \centering
-    \includesvg[width=\textwidth,inkscapelatex=false,inkscapearea=page]{figures/Hardware/MCU_Schematic}
+    \includesvg[width=0.85\textwidth,inkscapelatex=false,inkscapearea=page]{figures/Hardware/MCU_Schematic}
     \caption{Mikrovezérlő és hozzátartozó alkatrészek kapcsolási rajza}
     \label{fig:mcu-rajz}
 \end{figure}
 
 \subsubsection{Táp és analóg szűrőkondenzátorok}
 A mirovezérlő tápellátásához tartozó kondenzátorokat
-a gyártói adatlap ajánlása alapján lettek kiválasztva\cite{stm32f446re}.
+a gyártói adatlap ajánlása alapján lettek kiválasztva~\cite{stm32f446re}.
 
 A digitális tápág szűrését 100~nF-os kerámia kondenzátorok biztosítják, 
 tápbemenetenként egy-egy. Ezeket egy 4,7~$\mu$F-os pufferkerámia egésziti ki.
@@ -1573,12 +1570,12 @@ A VDDA analóg tápbemenet és a VREF+ referenciafeszültség-
 bemenet közös analóg tápágra csatlakozik. Ez az ág
 az FB1 ferritgyöngyön keresztül kap tápot a 3,3~V-os
 tápágról. Szűrését egy 100~nF-os és egy 1~$\mu$F-os
-kerámia kondenzátor biztosítja \cite{stm32f446re}. 
+kerámia kondenzátor biztosítja~\cite{stm32f446re}. 
 
 \subsubsection{Külső kvarcoszcillátor}
 A mikrovezérlő külső órajelét az Y1 jelű
 ECS-80-8-30BQ-JES-TR típusú, 8~MHz-es kvarckristály
-biztosítja \cite{ecx-53bq}. Az USB-kommunikációhoz
+biztosítja~\cite{ecx-53bq}. Az USB-kommunikációhoz
 szükséges 48~MHz-es órajelet a mikrovezérlő belső
 órajelrendszere a külső órajelből állítja elő.
 
@@ -1595,14 +1592,14 @@ soros eredőjük $(5\cdot5)/(5+5)=2{,}5$~pF
 kapacitás értéke: \cite{an2867}
 
 \begin{equation}
-    C_2=C_5=2(8-2{,}5)~\mathrm{pF}=11~\mathrm{pF}.
+    C_2=C_5=2(8-2{,}5)~\mathrm{pF}=11~\mathrm{pF}
     \label{eq:cu-kristaly-terhelo}
 \end{equation}
 
 A kvarc és a két terhelőkondenzátor a mikrovezérlő
 közelében helyezkedik el. Az órajelvezetékek a felső
 rétegen futnak, a kvarckört pedig a belső földsíkhoz
-csatlakozó földvezeték árnyékolja \cite{an2867}.
+csatlakozó földvezeték árnyékolja~\cite{an2867}.
 
 \subsubsection{Programozó interfész}
 
@@ -1681,10 +1678,7 @@ vezérlőpanel beépített flash memóriát és kivehető
 microSD-kártyát tartalmaz.
 
 A beépített adattároláshoz  W25Q256JVEIM típusú, 256~Mbit
-kapacitású SPI NOR flash lett kiválasztva \cite{w25q256jv}.
-A memória az IMU-val közös SPI2 buszhoz csatlakozik,
-külön kiválasztójellel. A beépített memória W25Q256JVEIM típusú, 
-256~Mbit kapacitású SPI NOR flash \cite{w25q256jv}.
+kapacitású SPI NOR flash lett kiválasztva~\cite{w25q256jv}.
 A memória az IMU-val közös SPI2 buszhoz csatlakozik,
 külön kiválasztójellel. Az aktív alacsony CS, WP
 és HOLD jeleket egyenként 10~k$\Omega$-os ellenállás
@@ -1813,12 +1807,12 @@ szerint 5,5~V, ami meghaladja a mikrovezérlő
 ADC-jének 3,3~V-os mérési tartományát. Ezért
 mindkét IPROPI jel két 47~k$\Omega$-os
 ellenállásból álló feszültségosztón keresztül
-jut az ADC-bemenetre \cite{drv8244}.
+jut az ADC-bemenetre~\cite{drv8244}.
 
 \begin{equation}
     V_{\mathrm{ADC,max}}
     = 5{,}5~\mathrm{V}\frac{47}{47+47}
-    = 2{,}75~\mathrm{V}.
+    = 2{,}75~\mathrm{V}
 \end{equation}
 
 A számított 2,75~V a mérési tartományon belül
@@ -1867,7 +1861,7 @@ A NYÁK rétegei a következőképpen kerültek kialakításra:
 \end{itemize}
 
 A központi vezérlőpanel rézrétegeit a függelék
-\ref{fig:cu-panel-rezretegek}.~ábrája mutatja.
+\ref{fig:cu2-rezretegek}.~ábrája mutatja.
 
 
 \subsubsection{NYÁK elrendezése}
@@ -1978,7 +1972,6 @@ A két azonos felépítésű motorvezérlő áramkör közül
 csak az M2 jelű került beültetésre és élesztésre.
 A motorvezérléshez kapcsolódó tesztek és mérések
 ezen az áramkörön történtek.
-\textcolor{red}{ennyi elég?}
 
 A központi vezérlőpanelen az IMU-modul csatlakozója
 alkatrészhiány miatt nem került beültetésre. \\
@@ -1995,8 +1988,8 @@ A tesztelés során a flash memória és a microSD-kártya
 kommunikációja, valamint a motorvezérlőkkel kialakított
 kommunikációs kapcsolat került ellenőrzésre. 
 
-Az beültett panelektesztelések utáni 
-állapotban
+A beültetett panelek tesztelést követő
+állapotát a \ref{fig:beultetett-panelek}.~ábra mutatja be:
 \begin{figure}[H]
     \centering
     \begin{subfigure}[t]{0.48\textwidth}

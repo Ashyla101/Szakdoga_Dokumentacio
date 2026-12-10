@@ -31,7 +31,7 @@ teszi két motorcsatornás bővítést is.
 \label{subsec:motorteszt-architektura}
 A szoftver FreeRTOS valós idejú operációs rendszerre épül,
 amely eszközöket biztosít  feladatok ütemezéséhez és szinkronizálásához,
-valamint a feladatok közötti biztonságos adatátadáshoz\cite{free-rtos}.
+valamint a feladatok közötti biztonságos adatátadáshoz~\cite{free-rtos}.
 
 A tesztszoftverben működését négy fő FreeRTOS feladat valósítja meg:
 \begin{itemize}
@@ -50,7 +50,7 @@ A szoftver felépítésénél célja a feladatkörök elkülönítése
 és a közös erőforrásokhoz való hozzáférés védelme és összehangolása.
 
 A szoftver főbb elemeit és adatkapcsolatait
-a \ref{fig:motorteszt-architektura}.~ábra mutatja be.
+a \ref{fig:motorteszt-architektura}.~ábra mutatja be:
 \begin{figure}[H]
     \centering
     \includesvg[
@@ -125,7 +125,7 @@ beállítsa és visszaellenőrzése, a motor
 vezérlőjeleinek beállítása valamint a működésközben
 felléphető IC által jelzett hibák kiolvasása.
 A regiszterműveletek megvalósítása a gyártó műszaki
-adatlapján alapul\cite{drv8244}.
+adatlapján alapul~\cite{drv8244}.
 
 Az illesztőprogramot a \texttt{DRV88244SQDQRQ1}
 osztály valósítja meg.
@@ -254,7 +254,7 @@ A motor ilyenkor szabadon kifuthat.
 Elektronikai fékezésnél a kimenetek engedélyezett
 állapotba maradnak, miközben  a kitöltési tényezőt nullára állítja.
 PH/EN módban ekkor a motor két kapcsa azonos potenciálra kerül,
-ami dinamikus fékezést eredményez \cite{drv8244}. A motor 
+ami dinamikus fékezést eredményez~\cite{drv8244}. A motor 
 ezután külön engedélyel indíthtató.
 A motorvezérlés logikai állapotait és az azok
 közötti átmeneteket a függelék
@@ -431,7 +431,7 @@ UART periférián keresztül történt amely egy külső UART--USB átalakító
 segítségével csatlakozott a számítógéphez. 
 
 A felhasználói parancsok kezelését és értelmezését a \texttt{CliTask} feladat
-végzi embededd-cli könyvtár segítségével \textcolor{red}{LINK}.
+végzi embededd-cli könyvtár segítségével~\cite{embedded-cli}.
 A karakterek vétele megszakításvezérelten történik.
 A beérkező karakterek körpufferbe kerülnek,
 amelyből a feladat ciklikusan olvassa ki őket.
@@ -446,7 +446,7 @@ foglalja össze. A parancsnevekben szereplő
 azonosítja. \\
 
 Az SD kártyára mentést \texttt{SdTask} feladat végzi a FatFs 
-fájlrendszer-kezelő könyvtár segítségével \cite{sd-card-file-code}.
+fájlrendszer-kezelő könyvtár segítségével~\cite{sd-card-file-code}.
 
 \paragraph{Adatrögzítés}
 A naplózás programindításkor külön sorszámazott könyvtárat
@@ -505,7 +505,7 @@ A szakdolgozat célja a hardver és a tesztszoftver
 alapvető működésének ellenőrzése volt. \\
 
 A panelek tápellátását egy SPD3303X-E típusú
-laboratóriumi tápegység biztosította \cite{spd3303x-e}.
+laboratóriumi tápegység biztosította~\cite{spd3303x-e}.
 A jelalakok vizsgálatához egy RIGOL DHO914 típusú
 digitális oszcilloszkóp került alkalmazásra
 \cite{dho9000}. A tesztelés során a számítógéppel történő
@@ -537,7 +537,7 @@ nem biztosítja.
 
 A visszafolyó áram elnyelésére a panelre fékezőellenállsáok kerültek.
 Két soroan jötött 15~$\Omega$-os, 15~W teljesítményű ellenállás 
-a már védett tápellátás és a föld közé \cite{arcol-hs25}. Ezek 
+a már védett tápellátás és a föld közé~\cite{arcol-hs25}. Ezek 
 a be nem forrasztott motor tápkondenzátor földje 
 és tápellátása közé lettek elhelyezve.
 Az ellenállások folyamatos terhelést jelentenek, így
@@ -550,7 +550,7 @@ az összes disszipált teljesítmény:
     P_{\mathrm{össz}}
     = \frac{U^2}{R_{\mathrm{össz}}}
     = \frac{(12~\mathrm{V})^2}{30~\Omega}
-    = 4{,}8~\mathrm{W}.
+    = 4{,}8~\mathrm{W}
 \end{equation}
 Az azonos értékű ellenállásokon a teljesítmény
 egyenlően oszlik meg, így egy ellenállásra
@@ -560,10 +560,8 @@ Az ág által felvett áram ugyanezen a feszültségen:
     I
     = \frac{U}{R_{\mathrm{össz}}}
     = \frac{12~\mathrm{V}}{30~\Omega}
-    = 0{,}4~\mathrm{A}.
+    = 0{,}4~\mathrm{A}
 \end{equation}
-Így maximálisan 0{,}4~A áramot képesek disszipálni a motorok visszatápláló áramából. 
-\textcolor{red}{Ez eleg?} 
 
 A folyamatos teljesítményveszteség miatt az ellenállások
 a tesztek során melegedtek. Ez a kialakítás ideiglenes
@@ -573,7 +571,7 @@ kimeneti feszültsége 12,5~V-ra lett beállítva,
 így a panel tápfeszültsége megközelítőleg
 12~V volt.
 
-A mérési összeállítás a \ref{fig:motor-teszt-osszeallitas}.~ábrán látható.
+A mérési összeállítás a \ref{fig:motor-teszt-osszeallitas}.~ábrán látható:
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.6\textwidth]{figures/Teszteles/Motormeres_setup.jpeg}
@@ -632,13 +630,13 @@ mutatja be:
 A motorra jutó feszültség a két kimeneti lábközötti feszültségkülönbség:
 \begin{equation}
     u_{\mathrm{motor}}(t)
-    = u_{\mathrm{OUT1}}(t)-u_{\mathrm{OUT2}}(t).
+    = u_{\mathrm{OUT1}}(t)-u_{\mathrm{OUT2}}(t)
 \end{equation}
 A kimeneti jel azonos irányú, egymást követő élei
 között meghatározható a periódusidő, amelyből
 a kapcsolási frekvencia számítható:
 \begin{equation}
-    f_{\mathrm{PWM}}=\frac{1}{T_{\mathrm{PWM}}}.
+    f_{\mathrm{PWM}}=\frac{1}{T_{\mathrm{PWM}}}
 \end{equation}
 
 A különböző kitöltési tényezőkhöz tartozó átlagos
@@ -649,7 +647,7 @@ egy teljes periódusra vett átlagából adódik:
     = \frac{1}{T_{\mathrm{PWM}}}
       \int_0^{T_{\mathrm{PWM}}}
       \left[u_{\mathrm{OUT1}}(t)-u_{\mathrm{OUT2}}(t)\right]
-      \,\mathrm{d}t.
+      \,\mathrm{d}t
 \end{equation}
 A jelenlegi vezérlésnél ez ideális kapcsolást feltételezve
 $\overline{U}_{\mathrm{motor}}\approx\pm D\,U_{\mathrm{táp}}$
@@ -704,15 +702,19 @@ az előjel pedig a vezérlési iránytól függ.
 A mért kapcsolási frekvencia megegyezik a
 beállított 20~kHz-es értékkel. A motorvezérlő
 kimeneti kitöltési tényezője a vezérlésnek
-megfelelően, arányosan változik, azonban a
+megfelelően  lineárisan változik, azonban a
 vizsgált 40\%, 60\% és 80\%-os beállításoknál
 közel állandó, 12 százalékpontos pozitív eltérés
-figyelhető meg. A motorvezérlő IC bemenetén
-végzett mérések igazolták a mikrovezérlő által
-előállított PWM-jel helyességét. Az eltérés
-pontos okának meghatározása további vizsgálatot
-igényel.
-\textcolor{red}{EZ IGY JO? UJRAMERNI?}
+figyelhető meg. A panelek közötti csatlakozón
+végzett oszcilloszkópos mérések igazolták a
+mikrovezérlő által előállított vezérlő PWM-jel helyességét. 
+
+A kapcsolási frekvencia csökkentésével a kimeneten
+tapasztalt eltérés mérsékelhető volt. 8~kHz-es
+kapcsolási frekvencia mellett az eltérés
+megközelítőleg 5 százalékpontra csökkent.
+Az eltérés pontos okának meghatározása
+további vizsgálatokat igényel. \\
 
 
 A motor nélküli vizsgálatot követően a kimeneti
@@ -749,22 +751,21 @@ a kimeneti feszültségre és a kapcsolási átmenetekre:
     \caption{A motorvezérlő kimeneti jelalakjai üresjáró motorral}
     \label{fig:motorkimenetek-uresjaro-motorral}
 \end{figure}
-Az ábrákról üresjáró motor mellett
+Az ábrákon üresjáró motor mellett
 is megfigyelhető a kimeneti feszültség PWM szerinti
 kapcsolása.
-Itt is megfigyelhető hogy a kitöltési tényező növelésével
-csökken az időszak, amely alatt a két motor azonos potenciálon van,
-ezáltal növekszik a motorra jutó átlagos feszültség.
-csökkentésére szolgáló kimenet fenntálklása,
-100\%-os kitöltésnél pedig a kapocsfeszültség
-állandóvá válik. A motor forgott a tesztek során. \\
+A kitöltési tényező növelésével csökken az az
+időtartam, amely alatt a motorvezérlő két kimenete
+azonos potenciálon van, ezáltal növekszik a
+motorra jutó átlagos feszültség.
+A motor forgott a tesztek során. \\
 
 Az irányváltás hatását a
 \ref{fig:motorkimenetek-ellentetes}.~ábra mutatja be
 60\%-os kitöltési tényező mellett, motor nélkül
 és üresjáró motorral. A vizsgálat célja annak ellenőrzése,
 hogy az irányváltással megfordul-e a két kimenet
-közötti átlagos feszültség 
+közötti átlagos feszültség:
 \begin{figure}[H]
     \centering
     \begin{minipage}[t]{0.48\textwidth}
@@ -783,7 +784,7 @@ közötti átlagos feszültség
 \end{figure}
 
 A képeken ltátható hogy a kimeneti jelalfeszültséges
-és periódusidők megegyeznek a \ref{fig:motorkimenetek-motor-nelkul} 
+és periódusidők megközeletílőleg megegyeznek a \ref{fig:motorkimenetek-motor-nelkul} 
 és a \ref{fig:motorkimenetek-uresjaro-motorral} ábrákon láthatóakkal,
 csak az ellentétes lábakon jelennek meg.
 
@@ -798,7 +799,7 @@ meghatározása.
 Az előre irányú forgáshoz tartozó jelalakokat
 a \ref{fig:enkoder-elore}.~ábra,
 az ellenkező forgásirányhoz tartozó felvételeket
-a \ref{fig:enkoder-forditott}.~ábra mutatja be.
+a \ref{fig:enkoder-forditott}.~ábra mutatja be:
 
 \begin{figure}[H]
     \centering
@@ -843,7 +844,6 @@ a \ref{fig:enkoder-forditott}.~ábra mutatja be.
     az 40\%, 60\% és 80\% jelölésű felvételek}
     \label{fig:enkoder-forditott}
 \end{figure}
-\textcolor{red}{UJRAMERNI MERT U AZ LETT MINT AZ LOTTE VELETLENUL}
 Az ábrákon az enkóder két csatornájának egymáshoz
 képest eltolt négyszögjelei láthatók. A forgásirány
 megváltoztatásakor megfordul a két csatorna azonos
@@ -858,7 +858,7 @@ fordulatszámának nagysága. Mivel a motor 17 póluspárú
 \begin{equation}
     n = \frac{60 f_{\mathrm{enc}}}{17\cdot 264}
       = \frac{60}{17\cdot 264\cdot T_{\mathrm{enc}}}
-      \quad [\mathrm{min^{-1}}],
+      \quad [\mathrm{min^{-1}}]
 \end{equation}
 ahol $f_{\mathrm{enc}} = 1/T_{\mathrm{enc}}$,
 
@@ -885,23 +885,21 @@ ahol $f_{\mathrm{enc}} = 1/T_{\mathrm{enc}}$,
         Előre & 60   & $\approx 830$ & $\approx 1205$ & $\approx 16{,}1$ \\ \hline
         Előre & 80  & $\approx 610$ & $\approx 1639$ & $\approx 21{,}9$ \\ \hline
         Hátra & 40   & $\approx 1200$ & $\approx 833$ & $\approx 11{,}1$ \\ \hline
-        Hátra & 60   & $\approx 1200$ & $\approx 833$ & $\approx 11{,}1$ \\ \hline
-        Hátra & 80  & $\approx 850$ & $\approx 1176$ & $\approx 15{,}7$ \\ \hline
+        Hátra & 60   & $\approx 850$ & $\approx 1176$ & $\approx 15{,}7$ \\ \hline
+        Hátra & 80 & $\approx 620$ & $\approx 1613$ & $\approx 21{,}6$ \\ \hline
     \end{tabular}
 \end{table}
 
-\textcolor{red}{UJRAMERNI EZEKET; nagy kulonsbeg +
-nincs kulonbseg a kiolvasott jelek kozott}
-
-Az SD-kártyára naplózott fordulatszámadatok
-kiértékelése mindkét forgásirányban, 40\%, 60\%,
-80\% és 100\%-os PWM-kitöltési tényezők mellett
-történt. A \ref{fig:sd-fordulatszam-elore}. és
+Az SD-kártyára naplózott fordulatszámadatok kiértékelése
+mindkét forgásirányban, 30\% és 100\% közötti
+PWM-kitöltési tényezők mellett, 10 százalékpontos
+lépésekben történt.
+A \ref{fig:sd-fordulatszam-elore}. és
 \ref{fig:sd-fordulatszam-hatra}.~ábrákon szereplő
-fordulatszámértékek az állandósult szakaszokból
-kiválasztott 5~s-os időintervallumok átlagai.
+fordulatszámértékek az állandósult szakaszok utolsó
+2,5~s-os időintervallumának átlagai.
 A hibasávok az egyes időintervallumokon belül
-számított öt, 1~s-os fordulatszámátlag szórását
+számított öt, 0,5~s-os fordulatszámátlag szórását
 jelölik.
 
 \begin{figure}[H]
@@ -923,7 +921,6 @@ jelölik.
     a PWM-kitöltés függvényében a mentett adatok alapján}
     \label{fig:sd-fordulatszam}
 \end{figure}
-\textcolor{red}{10-es duty cyclel ujramerni!}
 
 Az oszcilloszkópos mérésekből meghatározott és
 az SD-kártyára naplózott fordulatszámok jó
@@ -932,15 +929,17 @@ a periódusidő leolvasási pontatlanságából
 adódhatnak.
 
 A kitöltési tényező növelésével mindkét
-forgásirányban növekszik a fordulatszám,
-azonban 80\% és 100\% között a növekedés
-mértéke jelentősen csökken.Ennek egyik
-lehetséges oka a kimeneti kitöltési tényezőnél
-korábban tapasztalt pozitív eltérés, amely miatt
-a motorra jutó átlagfeszültség már 80\%-os
-beállításnál megközelíti a maximális értékét.
-\textcolor{red}{Ez igy jo?}
-
+forgásirányban hasonlóan növekszik a fordulatszám,
+azonban 80\% felett a növekedés mértéke jelentősen
+csökken. A kitöltési tényező 80\%-ról 100\%-ra
+történő növelése előre forgásirányban mindössze
+0,6~$\mathrm{min}^{-1}$, hátra forgásirányban pedig
+0,7~$\mathrm{min}^{-1}$ fordulatszám-növekedést
+eredményezett.
+Ennek egyik lehetséges oka a kimeneti kitöltési
+tényezőnél korábban tapasztalt pozitív eltérés,
+amely miatt a motorra jutó átlagfeszültség már
+80\%-os beállításnál megközelíti a maximális értékét.
 
 \subsection{Az üresjárati áramfelvétel vizsgálata}
 \label{subsec:motorteszt-naplozott-adatok}
@@ -949,8 +948,9 @@ meghatározása és a kialakított árammérő áramkör
 működésének ellenőrzése volt különböző
 PWM-kitöltési tényezők mellett.
 A vizsgálat alapját az SD-kártyára naplózott
-áramértékek és a laboratóriumi tápegységen
-leolvasott adatok adták.
+áramértékek, a laboratóriumi tápegységen
+leolvasott adatok és az árammérő áramkörön
+végzett multiméteres mérések adták.
 
 A laboratóriumi tápegységen leolvasott áram
 a teljes rendszer áramfelvételét tartalmazza.
@@ -967,13 +967,13 @@ motoráram a tápegységen leolvasott értékből
 az alábbi módon becsülhető:
 \begin{equation}
     I_{\mathrm{becs}}
-    \approx \frac{I_{\mathrm{táp}}-I_0}{D},
+    \approx \frac{I_{\mathrm{táp}}-I_0}{D}
 \end{equation}
 ahol $I_{\mathrm{táp}}$ a tápegységen leolvasott
 áram, $I_0$ a rendszer alapáramfelvétele,
 $D$ pedig a kimeneti PWM-kitöltési tényező.
 
-A számításhoz a
+A becsléshez a
 \ref{tab:motorkimenetek-motor-nelkul}.~táblázatban
 szereplő mért kitöltési tényezőket lettek felhasználva.
 A becsült és az SD-kártyára naplózott
@@ -983,7 +983,7 @@ motoráram közötti relatív eltérés:
     \delta_I =
     \frac{|I_{\mathrm{m}}-I_{\mathrm{becs}}|}
          {I_{\mathrm{becs}}}
-    \cdot 100\%.
+    \cdot 100\%
 \end{equation}
 
 \begin{table}[H]
@@ -1017,25 +1017,69 @@ motoráram közötti relatív eltérés:
     \end{tabular}
 \end{table}
 
-A becsült és a mért motoráram 40\%-os és
-60\%-os kitöltési tényező mellett jó egyezést
-mutat, nagyobb kitöltési tényezőknél azonban
-jelentősebb eltérés figyelhető meg.
+A becsült és a naplózott motoráram 40\%-os és
+60\%-os kitöltési tényező mellett kisebb
+eltérést mutat, nagyobb kitöltési tényezőknél
+azonban az eltérés jelentősen növekszik.
+A korrigált tápáram és a naplózott motoráram
+hasonló tendenciát mutat: 40\% és 80\% között
+növekszik, míg 80\% felett közel állandó marad.
+Hasonló tendencia figyelhető meg a fordulatszám
+alakulásában is. Ezzel szemben a becsült
+motoráram a kitöltési tényező növelésével
+csökken.
 
-A motorvezérlő IC adatlapja alapján az IPROPI
-áramátváltási tényező hibahatára a vizsgált
-áramtartományban $\pm 20\%$ \cite{drv8244}.
-Az eltérésekhez emellett a motoráram becslésének
-pontatlansága és az ADC-mintavétel időzítése
-is hozzájárulhat.
+Az analóg árammérő áramkör ellenőrzéséhez
+multiméteres feszültségmérések történtek az
+IPROPI kimenethez kapcsolódó áram--feszültség
+átalakító ellenálláson, valamint a központi
+vezérlőpanel feszültségosztójának kimenetén.
+Az ellenálláson megfigyelt 10--15~mV-os
+feszültségváltozás a feszültségosztó kimenetén
+megközelítőleg feleakkora értékkel jelent meg,
+ami megfelel a tervezett osztási aránynak.
+Nem meghajtott motor mellett is megfigyelhető
+volt néhány mV-os feszültség az
+áram--feszültség átalakító ellenálláson.
 
-A vizsgálat alapján az árammérő áramkör és
-a szoftveres adatfeldolgozás működik, azonban
-a mérési pontosság meghatározásához közvetlen
-motorárammérés szükséges.
+A tapasztalt eltéréseknek több oka is lehet:
+\begin{itemize}
+    \item A motorvezérlő IC adatlapja alapján
+    az IPROPI áramátváltási tényező hibahatára
+    a vizsgált áramtartományban $\pm 20\%$
+    \cite{drv8244}.
 
-\textcolor{red}{Ez igy meg nagyon gatya ezt meg atgondolni + LINK ide majd
-ha lesz}
+    \item Nulla motoráram esetén az IPROPI
+    kimeneten legfeljebb 15~$\mu$A offsetáram
+    jelenhet meg \cite{drv8244}, ami
+    megközelítőleg 69~mA látszólagos
+    motoráramnak felel meg.
+    A tesztszoftver offsetkompenzációt
+    nem valósít meg.
+
+    \item A PWM-vezérlésből származó
+    áramhullámosság befolyásolhatja a
+    motoráram becslését és a PWM-jelhez
+    nem szinkronizált ADC-mintavételt.
+\end{itemize}
+Mivel 100\%-os kitöltési tényező mellett is
+jelentős eltérés tapasztalható, az eltérések
+nem magyarázhatók kizárólag a PWM-kapcsolással.
+
+A motoráram közvetlen mérésére lakatfogóval is
+történt kísérlet, azonban a motor működése során
+tapasztalt mérési zavarok miatt nem sikerült
+megbízható referenciaértékeket meghatározni.
+Az IPROPI kimeneti jelalakjának oszcilloszkópos
+vizsgálatára sem került sor.
+
+A vizsgálatok során ellenőrizhető volt az analóg
+jelút és a szoftveres adatgyűjtés alapvető
+működése, azonban az árammérés pontosságát
+nem sikerült meghatározni.
+A mérési lánc kalibrálásához és a tapasztalt
+eltérések okainak feltárásához további
+vizsgálatok szükségesek.
 
 
 
